@@ -63,9 +63,7 @@ in
       config.users.groups.video.name
     ];
 
-    unitConfig = systemdLib.requisiteAfter [
-      "zfs.target"
-    ];
+    unitConfig = systemdLib.writableMountConditions [ "/mnt/external/data-library" ];
   };
 
   services.jellyfin = {

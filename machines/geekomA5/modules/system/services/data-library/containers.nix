@@ -158,9 +158,6 @@ in
           (systemdLib.bindsToAfter [
             containers.gluetun.ref
           ])
-          (systemdLib.requisiteAfter [
-            "zfs.target"
-          ])
         ];
 
         serviceConfig = {
@@ -229,10 +226,6 @@ in
           inherit networks;
           inherit (containerLib.containerIds) user;
         };
-
-        unitConfig = systemdLib.requisiteAfter [
-          "zfs.target"
-        ];
       };
 
       shelfmark = {
@@ -293,12 +286,7 @@ in
           inherit networks;
         };
 
-        unitConfig = lib.mkMerge [
-          afterDownloaders
-          (systemdLib.requisiteAfter [
-            "zfs.target"
-          ])
-        ];
+        unitConfig = afterDownloaders;
       };
     };
   };

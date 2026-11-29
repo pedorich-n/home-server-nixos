@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs-unstable,
   systemdLib,
   networkingLib,
@@ -32,14 +31,9 @@ in
   };
 
   systemd.services.sabnzbd = {
-    unitConfig = lib.mkMerge [
-      (systemdLib.requisiteAfter [
-        "zfs.target"
-      ])
-      (systemdLib.writableMountConditions [
-        "/mnt/store"
-        "/mnt/external/data-library"
-      ])
+    unitConfig = systemdLib.writableMountConditions [
+      "/mnt/store"
+      "/mnt/external/data-library"
     ];
   };
 

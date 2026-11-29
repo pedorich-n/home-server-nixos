@@ -156,9 +156,6 @@ in
             containers.immich-valkey.ref
             containers.immich-postgresql.ref
           ])
-          (systemdLib.requisiteAfter [
-            "zfs.target"
-          ])
         ];
       };
     };
