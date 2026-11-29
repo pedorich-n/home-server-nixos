@@ -61,11 +61,18 @@ in
 
                 serviceConfig = {
                   Restart = lib.mkDefault "on-failure";
+                  RestartSec = lib.mkDefault "10s";
                   TimeoutStopSec = lib.mkDefault 30;
                   TimeoutStartSec = lib.mkDefault 900;
                   SuccessExitStatus = [
                     143 # container shut down gracefully after receiving a SIGTERM
                   ];
+                };
+
+                unitConfig = {
+                  # The default 10s window never trips, because starting a podman container alone takes longer. Without this the unit restarts forever.
+                  StartLimitIntervalSec = lib.mkDefault "1h";
+                  StartLimitBurst = lib.mkDefault 5;
                 };
               }
 
