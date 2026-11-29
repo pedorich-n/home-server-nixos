@@ -29,18 +29,22 @@ in
               wantsAuthelia = lib.mkOption {
                 type = lib.types.bool;
                 default = false;
+                description = "Add a soft dependency (`Wants=`, `After=`) on Authelia.";
               };
               wantsCaddy = lib.mkOption {
                 type = lib.types.bool;
                 default = false;
+                description = "Add a soft dependency (`Wants=`, `After=`) on Caddy.";
               };
               useGlobalContainers = lib.mkOption {
                 type = lib.types.bool;
                 default = false;
+                description = "Take the image from `managed-files/containers.toml` instead of setting it by hand.";
               };
               useDigest = lib.mkOption {
                 type = lib.types.bool;
                 default = false;
+                description = "Pin the image by digest instead of by version tag. Only used with `useGlobalContainers`.";
               };
               usernsAuto = {
                 enable = lib.mkEnableOption "userns=auto";
@@ -48,7 +52,7 @@ in
                 size = lib.mkOption {
                   type = lib.types.nullOr lib.types.numbers.positive;
                   default = null;
-                  apply = value: lib.mapNullable builtins.toString value;
+                  description = "Number of UIDs/GIDs to reserve for the private namespace; podman picks a size when null.";
                 };
               };
               storageMounts = lib.mkOption {
@@ -98,7 +102,7 @@ in
               })
 
               (lib.mkIf config.usernsAuto.enable {
-                containerConfig.userns = "auto" + (lib.optionalString (config.usernsAuto.size != null) ":size=${config.usernsAuto.size}");
+                containerConfig.userns = "auto" + (lib.optionalString (config.usernsAuto.size != null) ":size=${toString config.usernsAuto.size}");
               })
             ];
           }
