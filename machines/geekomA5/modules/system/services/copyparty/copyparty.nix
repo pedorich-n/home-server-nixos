@@ -21,8 +21,11 @@ in
   ];
 
   systemd.services.copyparty = {
-    unitConfig = systemdLib.requisiteAfter [
-      "zfs.target"
+    unitConfig = lib.mkMerge [
+      (systemdLib.requisiteAfter [
+        "zfs.target"
+      ])
+      (systemdLib.writableMountConditions [ "/mnt/external/data-library" ])
     ];
 
     serviceConfig = {

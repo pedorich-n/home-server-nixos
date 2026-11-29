@@ -3,6 +3,7 @@
   config,
   networkingLib,
   pkgs-unstable,
+  systemdLib,
   ...
 }:
 let
@@ -87,6 +88,8 @@ in
       };
     };
   };
+
+  systemd.services.radicale.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
 
   systemd.services.radicale.serviceConfig = {
     LoadCredential = [

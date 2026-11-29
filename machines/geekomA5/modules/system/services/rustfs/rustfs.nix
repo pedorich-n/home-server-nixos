@@ -4,6 +4,7 @@
   pkgs,
   pkgs-unstable,
   lib,
+  systemdLib,
   ...
 }:
 
@@ -45,6 +46,8 @@ in
   };
 
   systemd.services.rustfs = {
+    unitConfig = systemdLib.writableMountConditions [ "/mnt/external/rustfs" ];
+
     serviceConfig = {
       StateDirectory = "rustfs";
     };
@@ -75,6 +78,8 @@ in
     requires = [ "rustfs.service" ];
     before = [ "grist.service" ];
     wantedBy = [ "multi-user.target" ];
+
+    unitConfig = systemdLib.writableMountConditions [ "/mnt/external/rustfs" ];
 
     serviceConfig = {
       Type = "oneshot";

@@ -40,6 +40,7 @@ in
       (systemdLib.requisiteAfter [
         "zfs.target"
       ])
+      (systemdLib.writableMountConditions [ "/mnt/store" ])
     ];
 
     serviceConfig = {

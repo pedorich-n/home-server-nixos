@@ -1,12 +1,16 @@
 {
   config,
+  lib,
   networkingLib,
   systemdLib,
   ...
 }:
 {
-  systemd.services.book-sync.unitConfig = systemdLib.requiresAfter [
-    "grist.service"
+  systemd.services.book-sync.unitConfig = lib.mkMerge [
+    (systemdLib.requiresAfter [
+      "grist.service"
+    ])
+    (systemdLib.writableMountConditions [ "/mnt/store" ])
   ];
 
   services.book-sync = {

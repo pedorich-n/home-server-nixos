@@ -29,6 +29,10 @@ in
       (systemdLib.requisiteAfter [
         "zfs.target"
       ])
+      (systemdLib.writableMountConditions [
+        "/mnt/store"
+        "/mnt/external/papra-library"
+      ])
     ];
   };
 

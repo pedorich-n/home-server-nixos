@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  systemdLib,
   ...
 }:
 let
@@ -34,6 +35,8 @@ in
 
       wants = [ "network-online.target" ];
       after = [ "network-online.target" ];
+
+      unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
 
       serviceConfig = {
         Type = "oneshot";

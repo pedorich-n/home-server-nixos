@@ -1,5 +1,6 @@
 {
   config,
+  systemdLib,
   ...
 }:
 {
@@ -20,4 +21,7 @@
     localMailboxes = [ "/mnt/store/mail/archive" ];
     verbose = true;
   };
+
+  systemd.services.mbsync.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+  systemd.services.mbsync-expunge.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
 }
