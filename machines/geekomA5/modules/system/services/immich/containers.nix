@@ -60,6 +60,7 @@ in
       immich-postgresql = {
         usernsAuto.enable = true;
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
 
         containerConfig = {
           environments = sharedEnvs;
@@ -76,6 +77,7 @@ in
       immich-valkey = {
         usernsAuto.enable = true;
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
 
         containerConfig = {
           volumes = [
@@ -88,6 +90,7 @@ in
 
       immich-machine-learning = {
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
         usernsAuto = {
           enable = true;
           size = 65535;
@@ -114,6 +117,10 @@ in
         wantsCaddy = true;
         wantsAuthelia = true;
         useGlobalContainers = true;
+        storageMounts = [
+          "/mnt/store"
+          "/mnt/external/immich-library"
+        ];
         usernsAuto = {
           enable = true;
           size = 65535;

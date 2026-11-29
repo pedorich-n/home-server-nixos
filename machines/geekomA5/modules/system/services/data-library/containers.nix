@@ -127,6 +127,10 @@ in
 
       qbittorrent = {
         useGlobalContainers = true;
+        storageMounts = [
+          "/mnt/store"
+          "/mnt/external/data-library"
+        ];
         usernsAuto = {
           enable = true;
           size = containerLib.containerIds.uid + 500;
@@ -167,6 +171,7 @@ in
       mousehole = {
         wantsCaddy = true;
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
         usernsAuto.enable = true;
         wantsAuthelia = true;
 
@@ -203,6 +208,10 @@ in
       audiobookshelf = {
         wantsCaddy = true;
         useGlobalContainers = true;
+        storageMounts = [
+          "/mnt/store"
+          "/mnt/external/data-library"
+        ];
         usernsAuto.enable = true;
         wantsAuthelia = true;
 
@@ -229,6 +238,10 @@ in
       shelfmark = {
         wantsCaddy = true;
         useGlobalContainers = true;
+        storageMounts = [
+          "/mnt/store"
+          "/mnt/external/data-library"
+        ];
         wantsAuthelia = true;
         usernsAuto = {
           enable = true;

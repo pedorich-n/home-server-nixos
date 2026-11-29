@@ -48,6 +48,7 @@ in
       multiscrobbler = {
         wantsCaddy = true;
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
         useDigest = true;
         usernsAuto = {
           enable = true;
@@ -73,6 +74,7 @@ in
 
       koito = {
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
         usernsAuto = {
           enable = true;
           size = 65535;

@@ -30,6 +30,7 @@ in
   virtualisation.quadlet = {
     containers.trawl = {
       useGlobalContainers = true;
+      storageMounts = [ "/mnt/store" ];
       usernsAuto = {
         enable = true;
         size = 65535;

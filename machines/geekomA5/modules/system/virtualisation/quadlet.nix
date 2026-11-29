@@ -51,6 +51,11 @@ in
                   apply = value: lib.mapNullable builtins.toString value;
                 };
               };
+              storageMounts = lib.mkOption {
+                type = lib.types.listOf lib.types.nonEmptyStr;
+                default = [ ];
+                description = "Mount points that must be mounted and writable for this container to start.";
+              };
             };
 
             config = lib.mkMerge [
@@ -75,6 +80,10 @@ in
                   StartLimitBurst = lib.mkDefault 5;
                 };
               }
+
+              (lib.mkIf (config.storageMounts != [ ]) {
+                unitConfig = systemdLib.writableMountConditions config.storageMounts;
+              })
 
               (lib.mkIf config.useGlobalContainers {
                 containerConfig.image = mkImage name config.useDigest;

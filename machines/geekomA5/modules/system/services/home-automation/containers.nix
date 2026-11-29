@@ -56,6 +56,7 @@ in
     containers = {
       homeassistant = {
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
         wantsCaddy = true;
         wantsAuthelia = true;
         usernsAuto = {

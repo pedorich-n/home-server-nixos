@@ -57,6 +57,7 @@ in
 
   virtualisation.quadlet.containers.searxng = {
     useGlobalContainers = true;
+    storageMounts = [ "/mnt/store" ];
     usernsAuto.enable = true;
 
     containerConfig = {

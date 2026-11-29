@@ -62,6 +62,7 @@ in
       librechat-mongodb = {
         usernsAuto.enable = true;
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
 
         containerConfig = {
           volumes = [
@@ -75,6 +76,7 @@ in
       librechat-postgresql = {
         usernsAuto.enable = true;
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
 
         containerConfig = {
           environmentFiles = [ config.sops.secrets."librechat/postgresql.env".path ];
@@ -118,6 +120,7 @@ in
         # - https://github.com/danny-avila/LibreChat/discussions/4735
         usernsAuto.enable = true;
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
         wantsCaddy = true;
         wantsAuthelia = true;
 
