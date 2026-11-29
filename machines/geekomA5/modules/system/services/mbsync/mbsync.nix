@@ -22,6 +22,8 @@
     verbose = true;
   };
 
-  systemd.services.mbsync.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
-  systemd.services.mbsync-expunge.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+  systemd.services = {
+    mbsync.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+    mbsync-expunge.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+  };
 }

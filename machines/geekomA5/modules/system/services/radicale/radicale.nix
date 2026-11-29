@@ -89,12 +89,14 @@ in
     };
   };
 
-  systemd.services.radicale.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+  systemd.services.radicale = {
+    unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
 
-  systemd.services.radicale.serviceConfig = {
-    LoadCredential = [
-      "ldap_secret:${config.sops.secrets."lldap/users/radicale/password".path}"
-      "sharing_csv:${config.sops.templates."radicale/sharing.csv".path}"
-    ];
+    serviceConfig = {
+      LoadCredential = [
+        "ldap_secret:${config.sops.secrets."lldap/users/radicale/password".path}"
+        "sharing_csv:${config.sops.templates."radicale/sharing.csv".path}"
+      ];
+    };
   };
 }
