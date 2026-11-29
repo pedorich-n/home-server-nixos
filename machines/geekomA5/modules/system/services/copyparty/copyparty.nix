@@ -21,9 +21,7 @@ in
   ];
 
   systemd.services.copyparty = {
-    unitConfig = systemdLib.requisiteAfter [
-      "zfs.target"
-    ];
+    unitConfig = systemdLib.writableMountConditions [ "/mnt/external/data-library" ];
 
     serviceConfig = {
       SupplementaryGroups = [

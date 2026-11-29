@@ -31,8 +31,9 @@ in
   };
 
   systemd.services.sabnzbd = {
-    unitConfig = systemdLib.requisiteAfter [
-      "zfs.target"
+    unitConfig = systemdLib.writableMountConditions [
+      "/mnt/store"
+      "/mnt/external/data-library"
     ];
   };
 

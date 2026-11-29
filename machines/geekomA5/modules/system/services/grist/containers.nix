@@ -25,6 +25,7 @@ in
     wantsCaddy = true;
     wantsAuthelia = true;
     useGlobalContainers = true;
+    storageMounts = [ "/mnt/store" ];
     usernsAuto = {
       enable = true;
       size = 65535;

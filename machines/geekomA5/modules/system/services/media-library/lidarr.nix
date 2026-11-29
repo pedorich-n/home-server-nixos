@@ -37,8 +37,9 @@ in
         "qbittorrent.service"
         config.systemd.services.sabnzbd.name
       ])
-      (systemdLib.requisiteAfter [
-        "zfs.target"
+      (systemdLib.writableMountConditions [
+        "/mnt/store"
+        "/mnt/external/data-library"
       ])
     ];
 

@@ -3,6 +3,7 @@
   config,
   networkingLib,
   pkgs-unstable,
+  systemdLib,
   ...
 }:
 let
@@ -88,10 +89,14 @@ in
     };
   };
 
-  systemd.services.radicale.serviceConfig = {
-    LoadCredential = [
-      "ldap_secret:${config.sops.secrets."lldap/users/radicale/password".path}"
-      "sharing_csv:${config.sops.templates."radicale/sharing.csv".path}"
-    ];
+  systemd.services.radicale = {
+    unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+
+    serviceConfig = {
+      LoadCredential = [
+        "ldap_secret:${config.sops.secrets."lldap/users/radicale/password".path}"
+        "sharing_csv:${config.sops.templates."radicale/sharing.csv".path}"
+      ];
+    };
   };
 }

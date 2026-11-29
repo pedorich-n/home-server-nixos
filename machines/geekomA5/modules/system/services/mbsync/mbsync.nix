@@ -1,5 +1,6 @@
 {
   config,
+  systemdLib,
   ...
 }:
 {
@@ -19,5 +20,10 @@
     configFile = config.sops.templates."mbsyncrc".path;
     localMailboxes = [ "/mnt/store/mail/archive" ];
     verbose = true;
+  };
+
+  systemd.services = {
+    mbsync.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+    mbsync-expunge.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
   };
 }

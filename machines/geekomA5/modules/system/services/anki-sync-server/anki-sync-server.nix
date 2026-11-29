@@ -1,5 +1,7 @@
 {
   config,
+  lib,
+  systemdLib,
   ...
 }:
 let
@@ -30,8 +32,9 @@ in
     ];
 
     services.anki-sync-server = {
-      unitConfig.RequiresMountsFor = [
-        privateState
+      unitConfig = lib.mkMerge [
+        (systemdLib.writableMountConditions [ "/mnt/store" ])
+        { RequiresMountsFor = [ privateState ]; }
       ];
 
       serviceConfig.StateDirectoryMode = "0750";

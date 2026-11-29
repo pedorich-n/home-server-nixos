@@ -1,7 +1,6 @@
 {
   inputs,
   config,
-  lib,
   systemdLib,
   networkingLib,
   ...
@@ -25,10 +24,9 @@ in
   };
 
   systemd.services.papra = {
-    unitConfig = lib.mkMerge [
-      (systemdLib.requisiteAfter [
-        "zfs.target"
-      ])
+    unitConfig = systemdLib.writableMountConditions [
+      "/mnt/store"
+      "/mnt/external/papra-library"
     ];
   };
 

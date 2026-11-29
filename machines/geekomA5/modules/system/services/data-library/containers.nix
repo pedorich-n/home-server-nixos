@@ -127,6 +127,10 @@ in
 
       qbittorrent = {
         useGlobalContainers = true;
+        storageMounts = [
+          "/mnt/store"
+          "/mnt/external/data-library"
+        ];
         usernsAuto = {
           enable = true;
           size = containerLib.containerIds.uid + 500;
@@ -154,9 +158,6 @@ in
           (systemdLib.bindsToAfter [
             containers.gluetun.ref
           ])
-          (systemdLib.requisiteAfter [
-            "zfs.target"
-          ])
         ];
 
         serviceConfig = {
@@ -167,6 +168,7 @@ in
       mousehole = {
         wantsCaddy = true;
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
         usernsAuto.enable = true;
         wantsAuthelia = true;
 
@@ -203,6 +205,10 @@ in
       audiobookshelf = {
         wantsCaddy = true;
         useGlobalContainers = true;
+        storageMounts = [
+          "/mnt/store"
+          "/mnt/external/data-library"
+        ];
         usernsAuto.enable = true;
         wantsAuthelia = true;
 
@@ -220,15 +226,15 @@ in
           inherit networks;
           inherit (containerLib.containerIds) user;
         };
-
-        unitConfig = systemdLib.requisiteAfter [
-          "zfs.target"
-        ];
       };
 
       shelfmark = {
         wantsCaddy = true;
         useGlobalContainers = true;
+        storageMounts = [
+          "/mnt/store"
+          "/mnt/external/data-library"
+        ];
         wantsAuthelia = true;
         usernsAuto = {
           enable = true;
@@ -280,12 +286,7 @@ in
           inherit networks;
         };
 
-        unitConfig = lib.mkMerge [
-          afterDownloaders
-          (systemdLib.requisiteAfter [
-            "zfs.target"
-          ])
-        ];
+        unitConfig = afterDownloaders;
       };
     };
   };

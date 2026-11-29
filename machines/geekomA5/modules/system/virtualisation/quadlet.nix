@@ -29,18 +29,22 @@ in
               wantsAuthelia = lib.mkOption {
                 type = lib.types.bool;
                 default = false;
+                description = "Add a soft dependency (`Wants=`, `After=`) on Authelia.";
               };
               wantsCaddy = lib.mkOption {
                 type = lib.types.bool;
                 default = false;
+                description = "Add a soft dependency (`Wants=`, `After=`) on Caddy.";
               };
               useGlobalContainers = lib.mkOption {
                 type = lib.types.bool;
                 default = false;
+                description = "Take the image from `managed-files/containers.toml` instead of setting it by hand.";
               };
               useDigest = lib.mkOption {
                 type = lib.types.bool;
                 default = false;
+                description = "Pin the image by digest instead of by version tag. Only used with `useGlobalContainers`.";
               };
               usernsAuto = {
                 enable = lib.mkEnableOption "userns=auto";
@@ -48,8 +52,13 @@ in
                 size = lib.mkOption {
                   type = lib.types.nullOr lib.types.numbers.positive;
                   default = null;
-                  apply = value: lib.mapNullable builtins.toString value;
+                  description = "Number of UIDs/GIDs to reserve for the private namespace; podman picks a size when null.";
                 };
+              };
+              storageMounts = lib.mkOption {
+                type = lib.types.listOf lib.types.nonEmptyStr;
+                default = [ ];
+                description = "Mount points that must be mounted and writable for this container to start.";
               };
             };
 
@@ -61,13 +70,24 @@ in
 
                 serviceConfig = {
                   Restart = lib.mkDefault "on-failure";
+                  RestartSec = lib.mkDefault "10s";
                   TimeoutStopSec = lib.mkDefault 30;
                   TimeoutStartSec = lib.mkDefault 900;
                   SuccessExitStatus = [
                     143 # container shut down gracefully after receiving a SIGTERM
                   ];
                 };
+
+                unitConfig = {
+                  # The default 10s window never trips, because starting a podman container alone takes longer. Without this the unit restarts forever.
+                  StartLimitIntervalSec = lib.mkDefault "1h";
+                  StartLimitBurst = lib.mkDefault 5;
+                };
               }
+
+              (lib.mkIf (config.storageMounts != [ ]) {
+                unitConfig = systemdLib.writableMountConditions config.storageMounts;
+              })
 
               (lib.mkIf config.useGlobalContainers {
                 containerConfig.image = mkImage name config.useDigest;
@@ -82,7 +102,7 @@ in
               })
 
               (lib.mkIf config.usernsAuto.enable {
-                containerConfig.userns = "auto" + (lib.optionalString (config.usernsAuto.size != null) ":size=${config.usernsAuto.size}");
+                containerConfig.userns = "auto" + (lib.optionalString (config.usernsAuto.size != null) ":size=${toString config.usernsAuto.size}");
               })
             ];
           }

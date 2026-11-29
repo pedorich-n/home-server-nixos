@@ -33,6 +33,7 @@ in
     containers = {
       airtrail-postgresql = {
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
         usernsAuto.enable = true;
 
         containerConfig = {
@@ -47,6 +48,7 @@ in
 
       airtrail-server = {
         useGlobalContainers = true;
+        storageMounts = [ "/mnt/store" ];
         wantsCaddy = true;
         wantsAuthelia = true;
         usernsAuto = {

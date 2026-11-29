@@ -3,6 +3,7 @@
   lib,
   networkingLib,
   pkgs,
+  systemdLib,
   ...
 }:
 let
@@ -20,6 +21,8 @@ in
   systemd.services.caddy.serviceConfig.SupplementaryGroups = [
     config.services.forgejo.group
   ];
+
+  systemd.services.forgejo.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
 
   services = {
     forgejo = {
