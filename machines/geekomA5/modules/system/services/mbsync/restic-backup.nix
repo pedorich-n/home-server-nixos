@@ -1,10 +1,14 @@
 {
+  storageLib,
+  ...
+}:
+{
   #NOTE - See also global config at
   #LINK - machines/geekomA5/modules/system/services/restic/restic.nix
   services.restic.backups = {
     mail = {
       paths = [
-        "/mnt/store/mail/archive"
+        (storageLib.storePath "mail/archive")
       ];
 
       pruneOpts = [

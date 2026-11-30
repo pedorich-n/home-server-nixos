@@ -3,6 +3,7 @@
   lib,
   pkgs,
   pkgs-unstable,
+  storageLib,
   ...
 }:
 let
@@ -14,7 +15,7 @@ in
   #LINK - machines/geekomA5/modules/system/services/restic/restic.nix
   services.restic.backups.grist = {
     paths = [
-      "/mnt/store/grist/persist" # metadata: users, workspaces, ACL, sharing, etc + cache
+      (storageLib.storePath "grist/persist") # metadata: users, workspaces, ACL, sharing, etc + cache
       mirrorDir # mirror of the S3 bucket (canonical document content)
     ];
 

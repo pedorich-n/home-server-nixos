@@ -1,4 +1,8 @@
 {
+  storageLib,
+  ...
+}:
+{
   # NOTE: https://wiki.archlinux.org/title/ZFS
 
   # LINK https://github.com/nix-community/disko/issues/581#issuecomment-2260602290
@@ -44,14 +48,14 @@
           compression = "zstd"; # ZSTD is based on LZ4
           atime = "off"; # Disable Access Time
           xattr = "sa"; # Store Linux attributes in inodes rather than files in hidden folders
-          mountpoint = "/mnt/external"; # ZFS prop: https://openzfs.github.io/openzfs-docs/man/v2.2/7/zfsprops.7.html#mountpoint
+          mountpoint = storageLib.external; # ZFS prop: https://openzfs.github.io/openzfs-docs/man/v2.2/7/zfsprops.7.html#mountpoint
         };
 
         datasets = {
           immich = {
             type = "zfs_fs";
             options = {
-              mountpoint = "/mnt/external/immich-library"; # ZFS prop: https://openzfs.github.io/openzfs-docs/man/v2.2/7/zfsprops.7.html#mountpoint
+              mountpoint = storageLib.externalDataset "immich-library"; # ZFS prop: https://openzfs.github.io/openzfs-docs/man/v2.2/7/zfsprops.7.html#mountpoint
               recordsize = "1M"; # Better read performance for "large" files like images, videos, etc.
               snapdir = "visible"; # Mounts snapshots directory under .zfs folder
             };
@@ -60,7 +64,7 @@
           paperless = {
             type = "zfs_fs";
             options = {
-              mountpoint = "/mnt/external/paperless-library";
+              mountpoint = storageLib.externalDataset "paperless-library";
               quota = "10G";
             };
           };
@@ -68,7 +72,7 @@
           papra = {
             type = "zfs_fs";
             options = {
-              mountpoint = "/mnt/external/papra-library";
+              mountpoint = storageLib.externalDataset "papra-library";
               quota = "10G";
               snapdir = "visible"; # Mounts snapshots directory under .zfs folder
             };
@@ -77,7 +81,7 @@
           data = {
             type = "zfs_fs";
             options = {
-              mountpoint = "/mnt/external/data-library";
+              mountpoint = storageLib.externalDataset "data-library";
               quota = "1T";
               recordsize = "1M"; # Better read performance for "large" files like images, videos, etc.
               snapdir = "visible"; # Mounts snapshots directory under .zfs folder
@@ -87,7 +91,7 @@
           rustfs = {
             type = "zfs_fs";
             options = {
-              mountpoint = "/mnt/external/rustfs";
+              mountpoint = storageLib.externalDataset "rustfs";
               quota = "500G";
             };
           };

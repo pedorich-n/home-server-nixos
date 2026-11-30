@@ -2,10 +2,11 @@
   config,
   containerLib,
   networkingLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/searxng";
+  storeRoot = storageLib.storePath "searxng";
 
   portsCfg = config.custom.networking.ports.tcp;
 
@@ -57,7 +58,7 @@ in
 
   virtualisation.quadlet.containers.searxng = {
     useGlobalContainers = true;
-    storageMounts = [ "/mnt/store" ];
+    storageMounts = [ storageLib.store ];
     usernsAuto.enable = true;
 
     containerConfig = {

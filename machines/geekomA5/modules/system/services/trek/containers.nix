@@ -3,10 +3,11 @@
   containerLib,
   autheliaLib,
   networkingLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/trek";
+  storeRoot = storageLib.storePath "trek";
   portsCfg = config.custom.networking.ports.tcp.trek;
 
   # Trek runs as 1000:1000 (node:node) in the container, with no real way to remap it,
@@ -51,7 +52,7 @@ in
     wantsCaddy = true;
     wantsAuthelia = true;
     useGlobalContainers = true;
-    storageMounts = [ "/mnt/store" ];
+    storageMounts = [ storageLib.store ];
     usernsAuto.enable = true;
 
     containerConfig = {

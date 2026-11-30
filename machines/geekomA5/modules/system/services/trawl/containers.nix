@@ -3,11 +3,12 @@
   lib,
   containerLib,
   networkingLib,
+  storageLib,
   ...
 }:
 let
   portsCfg = config.custom.networking.ports.tcp;
-  storeRoot = "/mnt/store/trawl";
+  storeRoot = storageLib.storePath "trawl";
 in
 {
   custom = {
@@ -30,7 +31,7 @@ in
   virtualisation.quadlet = {
     containers.trawl = {
       useGlobalContainers = true;
-      storageMounts = [ "/mnt/store" ];
+      storageMounts = [ storageLib.store ];
       usernsAuto = {
         enable = true;
         size = 65535;

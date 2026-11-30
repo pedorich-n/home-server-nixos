@@ -6,12 +6,13 @@
   networkingLib,
   autheliaLib,
   lib,
+  storageLib,
   ...
 }:
 let
   inherit (config.virtualisation.quadlet) containers;
 
-  storeRoot = "/mnt/store/librechat";
+  storeRoot = storageLib.storePath "librechat";
 
   networks = [ "librechat-internal.network" ];
 
@@ -62,7 +63,7 @@ in
       librechat-mongodb = {
         usernsAuto.enable = true;
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
 
         containerConfig = {
           volumes = [
@@ -76,7 +77,7 @@ in
       librechat-postgresql = {
         usernsAuto.enable = true;
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
 
         containerConfig = {
           environmentFiles = [ config.sops.secrets."librechat/postgresql.env".path ];
@@ -120,7 +121,7 @@ in
         # - https://github.com/danny-avila/LibreChat/discussions/4735
         usernsAuto.enable = true;
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
         wantsCaddy = true;
         wantsAuthelia = true;
 

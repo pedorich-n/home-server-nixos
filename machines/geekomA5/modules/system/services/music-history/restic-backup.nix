@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  storageLib,
   ...
 }:
 {
@@ -11,7 +12,7 @@
     # I don't use Maloja anymore, but I'll keep Restic config for a little longer, in case I ever need to restore from it
     maloja =
       let
-        backupFolder = "/mnt/store/music-history/maloja/data/backups";
+        backupFolder = storageLib.storePath "music-history/maloja/data/backups";
         preparedBackupFolder = "${backupFolder}/prepared";
       in
       {
@@ -58,7 +59,7 @@
     #LINK - machines/geekomA5/modules/system/services/restic/restic.nix
     koito =
       let
-        koitoDir = "/mnt/store/music-history/koito";
+        koitoDir = storageLib.storePath "music-history/koito";
         backupFolder = "${koitoDir}/backups";
       in
       {

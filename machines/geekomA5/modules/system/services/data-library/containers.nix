@@ -4,6 +4,7 @@
   containerLib,
   systemdLib,
   networkingLib,
+  storageLib,
   ...
 }:
 let
@@ -15,8 +16,8 @@ let
     TZ = "${config.time.timeZone}";
   };
 
-  storeRoot = "/mnt/store/data-library";
-  externalStoreRoot = "/mnt/external/data-library";
+  storeRoot = storageLib.storePath "data-library";
+  externalStoreRoot = storageLib.externalDataset "data-library";
 
   afterDownloaders = systemdLib.wantsAfter [
     containers.qbittorrent.ref
@@ -128,8 +129,8 @@ in
       qbittorrent = {
         useGlobalContainers = true;
         storageMounts = [
-          "/mnt/store"
-          "/mnt/external/data-library"
+          storageLib.store
+          (storageLib.externalDataset "data-library")
         ];
         usernsAuto = {
           enable = true;
@@ -168,7 +169,7 @@ in
       mousehole = {
         wantsCaddy = true;
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
         usernsAuto.enable = true;
         wantsAuthelia = true;
 
@@ -206,8 +207,8 @@ in
         wantsCaddy = true;
         useGlobalContainers = true;
         storageMounts = [
-          "/mnt/store"
-          "/mnt/external/data-library"
+          storageLib.store
+          (storageLib.externalDataset "data-library")
         ];
         usernsAuto.enable = true;
         wantsAuthelia = true;
@@ -232,8 +233,8 @@ in
         wantsCaddy = true;
         useGlobalContainers = true;
         storageMounts = [
-          "/mnt/store"
-          "/mnt/external/data-library"
+          storageLib.store
+          (storageLib.externalDataset "data-library")
         ];
         wantsAuthelia = true;
         usernsAuto = {

@@ -3,6 +3,7 @@
   networkingLib,
   systemdLib,
   lib,
+  storageLib,
   ...
 }:
 let
@@ -25,7 +26,7 @@ in
     unitConfig = lib.mkMerge [
       (systemdLib.requiresAfter [ config.systemd.services.mosquitto.name ])
       (systemdLib.bindsToAfter [ "dev-ttyZigbee.device" ])
-      (systemdLib.writableMountConditions [ "/mnt/store" ])
+      (systemdLib.writableMountConditions [ storageLib.store ])
     ];
 
     serviceConfig = {
@@ -46,7 +47,7 @@ in
 
   services.zigbee2mqtt = {
     enable = true;
-    dataDir = "/mnt/store/home-automation/zigbee2mqtt";
+    dataDir = storageLib.storePath "home-automation/zigbee2mqtt";
 
     settings = {
       homeassistant = {

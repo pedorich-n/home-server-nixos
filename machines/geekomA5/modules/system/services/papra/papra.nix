@@ -3,6 +3,7 @@
   config,
   systemdLib,
   networkingLib,
+  storageLib,
   ...
 }:
 let
@@ -25,8 +26,8 @@ in
 
   systemd.services.papra = {
     unitConfig = systemdLib.writableMountConditions [
-      "/mnt/store"
-      "/mnt/external/papra-library"
+      storageLib.store
+      (storageLib.externalDataset "papra-library")
     ];
   };
 
@@ -41,7 +42,7 @@ in
       DATABASE_URL = "file:/mnt/store/papra/data/db.sqlite";
 
       DOCUMENT_STORAGE_DRIVER = "filesystem";
-      DOCUMENT_STORAGE_FILESYSTEM_ROOT = "/mnt/external/papra-library";
+      DOCUMENT_STORAGE_FILESYSTEM_ROOT = storageLib.externalDataset "papra-library";
 
       CONTENT_EXTRACTION_STRATEGY = "internal";
       DOCUMENTS_OCR_LANGUAGES = "eng,ukr,jpn";

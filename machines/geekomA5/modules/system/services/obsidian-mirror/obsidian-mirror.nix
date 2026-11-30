@@ -3,10 +3,11 @@
   lib,
   pkgs,
   systemdLib,
+  storageLib,
   ...
 }:
 let
-  mirrorDir = "/mnt/store/obsidian-mirror";
+  mirrorDir = storageLib.storePath "obsidian-mirror";
 
   mirror = pkgs.writeShellApplication {
     name = "obsidian-mirror";
@@ -36,7 +37,7 @@ in
       wants = [ "network-online.target" ];
       after = [ "network-online.target" ];
 
-      unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+      unitConfig = systemdLib.writableMountConditions [ storageLib.store ];
 
       serviceConfig = {
         Type = "oneshot";

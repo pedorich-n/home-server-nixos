@@ -1,6 +1,7 @@
 {
   config,
   systemdLib,
+  storageLib,
   ...
 }:
 {
@@ -18,12 +19,12 @@
     };
 
     configFile = config.sops.templates."mbsyncrc".path;
-    localMailboxes = [ "/mnt/store/mail/archive" ];
+    localMailboxes = [ (storageLib.storePath "mail/archive") ];
     verbose = true;
   };
 
   systemd.services = {
-    mbsync.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
-    mbsync-expunge.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+    mbsync.unitConfig = systemdLib.writableMountConditions [ storageLib.store ];
+    mbsync-expunge.unitConfig = systemdLib.writableMountConditions [ storageLib.store ];
   };
 }

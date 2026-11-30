@@ -2,6 +2,7 @@
   config,
   lib,
   systemdLib,
+  storageLib,
   ...
 }:
 let
@@ -25,7 +26,7 @@ in
     # Similar to how Prowlarr does it: https://github.com/NixOS/nixpkgs/blob/c1a2b9132d6a9d870410ac642df7129abfa938e3/nixos/modules/services/misc/servarr/prowlarr.nix#L66-L71
     mounts = [
       {
-        what = "/mnt/store/anki-sync-server";
+        what = storageLib.storePath "anki-sync-server";
         where = privateState;
         options = "bind";
       }
@@ -33,7 +34,7 @@ in
 
     services.anki-sync-server = {
       unitConfig = lib.mkMerge [
-        (systemdLib.writableMountConditions [ "/mnt/store" ])
+        (systemdLib.writableMountConditions [ storageLib.store ])
         { RequiresMountsFor = [ privateState ]; }
       ];
 

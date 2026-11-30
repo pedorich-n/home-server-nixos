@@ -1,5 +1,6 @@
 {
   config,
+  storageLib,
   ...
 }:
 {
@@ -8,7 +9,7 @@
       enable = false;
       openFirewall = true;
       eula = true;
-      dataDir = "/mnt/store/minecraft";
+      dataDir = storageLib.storePath "minecraft";
       managementSystem = {
         systemd-socket.enable = true;
       };

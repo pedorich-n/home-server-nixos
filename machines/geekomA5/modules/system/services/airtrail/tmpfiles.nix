@@ -1,10 +1,11 @@
 {
   lib,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/airtrail";
+  storeRoot = storageLib.storePath "airtrail";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "postgresql"

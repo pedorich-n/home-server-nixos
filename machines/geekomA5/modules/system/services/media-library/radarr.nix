@@ -3,6 +3,7 @@
   systemdLib,
   lib,
   pkgs-unstable,
+  storageLib,
   ...
 }:
 let
@@ -37,7 +38,7 @@ in
         "qbittorrent.service"
         config.systemd.services.sabnzbd.name
       ])
-      (systemdLib.writableMountConditions [ "/mnt/external/data-library" ])
+      (systemdLib.writableMountConditions [ (storageLib.externalDataset "data-library") ])
     ];
 
     serviceConfig = {
@@ -49,7 +50,7 @@ in
     enable = true;
     package = pkgs-unstable.radarr;
     group = "media";
-    dataDir = "/mnt/store/media-library/radarr";
+    dataDir = storageLib.storePath "media-library/radarr";
 
     environmentFiles = [
       config.sops.secrets."media-library/radarr.env".path

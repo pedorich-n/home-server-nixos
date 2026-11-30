@@ -25,8 +25,9 @@ in
                 Persistent = lib.mkDefault true;
               };
 
-              extraBackupArgs = lib.mkDefault [
+              extraBackupArgs = [
                 "--tag auto"
+                "--one-file-system" # Skip nested mounts: .zfs/snapshot, btrfs subvolumes
               ];
 
               environmentFile = lib.mkDefault config.sops.templates."restic/${name}/environment".path;

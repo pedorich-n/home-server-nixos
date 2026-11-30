@@ -1,10 +1,11 @@
 {
   lib,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/music-history";
+  storeRoot = storageLib.storePath "music-history";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "multi-scrobbler/config"

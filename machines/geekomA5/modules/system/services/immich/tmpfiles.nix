@@ -1,11 +1,12 @@
 {
   lib,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/immich";
-  # externalRoot = "/mnt/external/immich-library";
+  storeRoot = storageLib.storePath "immich";
+  # externalRoot = storageLib.externalDataset "immich-library";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "cache/thumbnails"
