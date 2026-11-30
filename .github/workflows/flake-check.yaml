@@ -3,6 +3,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   nix-flake-check:
     uses: pedorich-n/github-workflows/.github/workflows/flake-check.yaml@8bed9a7971789e6670e57dc23d7fabfb36221326 # main

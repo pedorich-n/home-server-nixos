@@ -3,6 +3,9 @@ on:
   # TODO: come up with a better trigger. Maybe only for update_flake_lock branch?
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   eval-matrix:
     runs-on: ubuntu-latest
@@ -60,4 +63,6 @@ jobs:
       - name: Build ${{ matrix.attr }}
         id: build
         shell: bash
-        run: nix build --accept-flake-config --json .#"${{ matrix.attr }}"
+        env:
+          ATTR: ${{ matrix.attr }}
+        run: nix build --accept-flake-config --json .#"$ATTR"

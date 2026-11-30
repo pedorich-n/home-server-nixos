@@ -5,13 +5,13 @@
   ...
 }:
 let
-  keyValueFomat = pkgs.formats.keyValue { };
+  keyValueFormat = pkgs.formats.keyValue { };
 
   plh = config.sops.placeholder;
 
   mkResticSecrets = service: {
     "restic/${service}/environment" = {
-      file = keyValueFomat.generate "restic-${service}.env" {
+      file = keyValueFormat.generate "restic-${service}.env" {
         AWS_ACCESS_KEY_ID = plh."restic/${service}/access_key_id";
         AWS_SECRET_ACCESS_KEY = plh."restic/${service}/secret_access_key";
       };
