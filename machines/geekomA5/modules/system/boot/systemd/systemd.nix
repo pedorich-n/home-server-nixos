@@ -8,5 +8,8 @@
 
     # NOTE DefaultTimeoutStartSec is here to make sure no service halts the boot process by taking forever to start
     DefaultTimeoutStartSec = 120;
+
+    # NOTE Hardware watchdog for the shutdown in case anything stalls the process (like a failed umount).
+    ShutdownWatchdogSec = "3min";
   };
 }
