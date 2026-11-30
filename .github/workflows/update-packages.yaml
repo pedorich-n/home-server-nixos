@@ -1,9 +1,11 @@
 name: Update Packages' Sources
-
 on:
   workflow_dispatch:
   schedule:
     - cron: "0 10 1 * *"
+
+permissions:
+  contents: write
 
 jobs:
   update-packages:
