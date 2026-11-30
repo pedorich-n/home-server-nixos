@@ -30,7 +30,7 @@ in
         config.services.caddy.group
       ];
       UMask = lib.mkForce "002"; # rwx rwx r-x
-      RuntimeDirectoryMode = lib.mkForce "0750"; # Default is 0700, but we need caddy to acccess the socket.
+      RuntimeDirectoryMode = lib.mkForce "0750"; # Default is 0700, but we need caddy to access the socket.
     };
   };
 

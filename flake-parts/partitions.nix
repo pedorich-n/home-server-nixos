@@ -58,12 +58,11 @@
 
             programs = {
               shellcheck = {
-                enable = true;
                 excludes = [ "**/.envrc" ];
               };
 
-              terraform = {
-                enable = true;
+              typos = {
+                configFile = "typos.toml";
               };
             };
           };

@@ -1,0 +1,2 @@
+[default.extend-words]
+mosquitto = "mosquitto" # The app name is with two t's

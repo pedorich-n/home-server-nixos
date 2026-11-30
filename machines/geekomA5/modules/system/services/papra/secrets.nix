@@ -5,14 +5,14 @@
   ...
 }:
 let
-  keyValueFomat = pkgs.formats.keyValue { };
+  keyValueFormat = pkgs.formats.keyValue { };
 in
 {
   sops.templates = {
     "papra/oidc.env" = {
       owner = config.services.papra.user;
       group = config.services.papra.group;
-      file = keyValueFomat.generate "papra-oidc.env" {
+      file = keyValueFormat.generate "papra-oidc.env" {
         AUTH_PROVIDERS_CUSTOMS = builtins.toJSON [
           {
             providerId = "authelia";
