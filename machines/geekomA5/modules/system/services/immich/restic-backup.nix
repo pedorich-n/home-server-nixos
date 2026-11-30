@@ -6,6 +6,7 @@
 }:
 let
   dbBackupFolder = storageLib.storePath "immich/db-backup";
+  externalLibraryRoot = storageLib.externalDataset "immich-library";
 in
 {
   #NOTE - See also global config at
@@ -13,8 +14,8 @@ in
   services.restic.backups = {
     immich = {
       paths = [
-        "/mnt/external/immich-library/upload" # Original assets
-        "/mnt/external/immich-library/library" # Organized assets
+        "${externalLibraryRoot}/upload" # Original assets
+        "${externalLibraryRoot}/library" # Organized assets
         (storageLib.storePath "immich/cache/thumbnails") # Thumbnails also include facial recognition, so it's better to keep it
         (storageLib.storePath "immich/cache/profile") # Profile pictures
         dbBackupFolder # DB backup
