@@ -81,7 +81,7 @@ in
         };
 
         "/switch-saves" = {
-          path = "/mnt/store/manual-backup/switch/saves/jksv";
+          path = storageLib.storePath "manual-backup/switch/saves/jksv";
           access = {
             # Read: all logged in users can read
             "r" = "@acct";

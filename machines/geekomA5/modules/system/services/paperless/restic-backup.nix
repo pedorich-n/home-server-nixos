@@ -1,10 +1,11 @@
 {
   config,
   lib,
+  storageLib,
   ...
 }:
 let
-  backupFolder = "/mnt/store/paperless/export";
+  backupFolder = storageLib.storePath "paperless/export";
 in
 {
   #NOTE - See also global config at

@@ -47,7 +47,7 @@ in
 
   services.zigbee2mqtt = {
     enable = true;
-    dataDir = "/mnt/store/home-automation/zigbee2mqtt";
+    dataDir = storageLib.storePath "home-automation/zigbee2mqtt";
 
     settings = {
       homeassistant = {

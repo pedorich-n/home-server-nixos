@@ -73,7 +73,7 @@ in
 
     group = "media";
 
-    dataDir = "/mnt/store/media-library/jellyfin";
+    dataDir = storageLib.storePath "media-library/jellyfin";
 
     hardwareAcceleration = {
       enable = true;

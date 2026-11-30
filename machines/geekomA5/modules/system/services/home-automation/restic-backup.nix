@@ -1,10 +1,11 @@
 {
   pkgs,
   lib,
+  storageLib,
   ...
 }:
 let
-  rootStoreFolder = "/mnt/store/home-automation/homeassistant";
+  rootStoreFolder = storageLib.storePath "home-automation/homeassistant";
   dbBackupFolder = "${rootStoreFolder}/db-backup";
 in
 {

@@ -32,7 +32,7 @@ in
 
       useWizard = false;
 
-      repositoryRoot = "/mnt/store/forgejo/repositories";
+      repositoryRoot = storageLib.storePath "forgejo/repositories";
 
       database = {
         type = "sqlite3";

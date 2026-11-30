@@ -1,10 +1,11 @@
 {
   config,
   lib,
+  storageLib,
   ...
 }:
 let
-  dbBackupFolder = "/mnt/store/airtrail/postgresql/backup";
+  dbBackupFolder = storageLib.storePath "airtrail/postgresql/backup";
 in
 {
   #NOTE - See also global config at

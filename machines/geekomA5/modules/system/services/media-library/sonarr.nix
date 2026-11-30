@@ -50,7 +50,7 @@ in
     enable = true;
     package = pkgs-unstable.sonarr;
     group = "media";
-    dataDir = "/mnt/store/media-library/sonarr";
+    dataDir = storageLib.storePath "media-library/sonarr";
 
     environmentFiles = [
       config.sops.secrets."media-library/sonarr.env".path

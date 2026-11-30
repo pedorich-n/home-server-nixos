@@ -50,7 +50,7 @@ in
     enable = true;
     package = pkgs-unstable.radarr;
     group = "media";
-    dataDir = "/mnt/store/media-library/radarr";
+    dataDir = storageLib.storePath "media-library/radarr";
 
     environmentFiles = [
       config.sops.secrets."media-library/radarr.env".path

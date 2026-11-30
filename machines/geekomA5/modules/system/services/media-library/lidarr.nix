@@ -85,7 +85,7 @@ in
     enable = true;
     package = pkgs-unstable.lidarr;
     group = "media";
-    dataDir = "/mnt/store/media-library/lidarr";
+    dataDir = storageLib.storePath "media-library/lidarr";
 
     settings = {
       app = {

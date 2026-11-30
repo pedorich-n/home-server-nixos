@@ -3,6 +3,7 @@
   networkingLib,
   tmpfilesLib,
   pkgs,
+  storageLib,
   ...
 }:
 let
@@ -19,14 +20,14 @@ in
 {
   systemd.tmpfiles.settings = {
     "90-homeassistant" = {
-      "/mnt/store/home-automation/homeassistant" = {
+      "${storageLib.storePath "home-automation/homeassistant"}" = {
         "C+" = tmpfilesLib.mkDefaultTmpDirectory "${mergedHaSource}";
       };
     };
 
     "91-homeassistant-set" = {
       # C+ rule for a folder doesn't apply the permissions to nested files. So an additional rule is needed.
-      "/mnt/store/home-automation/homeassistant/*" = {
+      "${storageLib.storePath "home-automation/homeassistant/*"}" = {
         "Z" = (tmpfilesLib.mkDefaultTmpDirectory "") // {
           mode = "0754";
         };

@@ -19,7 +19,7 @@
     };
 
     configFile = config.sops.templates."mbsyncrc".path;
-    localMailboxes = [ "/mnt/store/mail/archive" ];
+    localMailboxes = [ (storageLib.storePath "mail/archive") ];
     verbose = true;
   };
 

@@ -3,6 +3,7 @@
   systemdLib,
   lib,
   pkgs-unstable,
+  storageLib,
   ...
 }:
 let
@@ -82,7 +83,7 @@ in
   services.prowlarr = {
     enable = true;
     package = pkgs-unstable.prowlarr;
-    dataDir = "/mnt/store/media-library/prowlarr";
+    dataDir = storageLib.storePath "media-library/prowlarr";
 
     environmentFiles = [
       config.sops.secrets."media-library/prowlarr.env".path
