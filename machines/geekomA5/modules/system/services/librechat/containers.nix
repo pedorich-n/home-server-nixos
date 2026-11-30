@@ -66,11 +66,17 @@ in
         storageMounts = [ storageLib.store ];
 
         containerConfig = {
+          stopTimeout = 60;
+
           volumes = [
             (containerLib.mkMappedVolumeForUser "${storeRoot}/mongodb" "/data/db")
           ];
           inherit networks;
           inherit (containerLib.containerIds) user;
+        };
+
+        serviceConfig = {
+          TimeoutStopSec = 90;
         };
       };
 

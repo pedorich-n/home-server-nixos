@@ -65,13 +65,13 @@ in
             config = lib.mkMerge [
               {
                 containerConfig = {
-                  podmanArgs = lib.mkDefault [ "--stop-timeout=20" ];
+                  stopTimeout = lib.mkDefault 30;
                 };
 
                 serviceConfig = {
                   Restart = lib.mkDefault "on-failure";
                   RestartSec = lib.mkDefault "10s";
-                  TimeoutStopSec = lib.mkDefault 30;
+                  TimeoutStopSec = lib.mkDefault 60;
                   TimeoutStartSec = lib.mkDefault 900;
                   SuccessExitStatus = [
                     143 # container shut down gracefully after receiving a SIGTERM
