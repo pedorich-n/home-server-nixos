@@ -53,6 +53,7 @@ in
           "qbittorrent.service"
           "trawl.service"
         ])
+        (systemdLib.writableMountConditions [ storageLib.store ])
       ];
 
       preStart = ''
