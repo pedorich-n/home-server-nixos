@@ -9,7 +9,7 @@
 let
   portsCfg = config.custom.networking.ports.tcp.sabnzbd;
 
-  usensetRoot = "/mnt/external/data-library/downloads/usenet";
+  usenetRoot = "/mnt/external/data-library/downloads/usenet";
 in
 {
 
@@ -56,8 +56,8 @@ in
         direct_unpack = true;
         enable_all_par = true; # Download all par2 files
 
-        download_dir = "${usensetRoot}/incomplete";
-        complete_dir = "${usensetRoot}/complete";
+        download_dir = "${usenetRoot}/incomplete";
+        complete_dir = "${usenetRoot}/complete";
         permissions = "775";
 
         helpful_warnings = false;
