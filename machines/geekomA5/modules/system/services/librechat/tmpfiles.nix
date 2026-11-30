@@ -1,10 +1,11 @@
 {
   lib,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/librechat";
+  storeRoot = storageLib.storePath "librechat";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "mongodb"

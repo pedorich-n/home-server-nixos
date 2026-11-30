@@ -4,6 +4,7 @@
   networkingLib,
   pkgs-unstable,
   systemdLib,
+  storageLib,
   ...
 }:
 let
@@ -11,7 +12,7 @@ let
 
   ldapBase = config.services.lldap.settings.ldap_base_dn;
 
-  storageRoot = "/mnt/store/radicale";
+  storageRoot = storageLib.storePath "radicale";
   credentialsDir = "/run/credentials/${config.systemd.services.radicale.name}";
 in
 {
@@ -90,7 +91,7 @@ in
   };
 
   systemd.services.radicale = {
-    unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+    unitConfig = systemdLib.writableMountConditions [ storageLib.store ];
 
     serviceConfig = {
       LoadCredential = [

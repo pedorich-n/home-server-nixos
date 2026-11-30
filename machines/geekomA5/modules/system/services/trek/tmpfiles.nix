@@ -1,10 +1,11 @@
 {
   lib,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/trek";
+  storeRoot = storageLib.storePath "trek";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "data"

@@ -2,10 +2,11 @@
   config,
   containerLib,
   networkingLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/music-history";
+  storeRoot = storageLib.storePath "music-history";
 
   networks = [ "music-history-internal.network" ];
 
@@ -48,7 +49,7 @@ in
       multiscrobbler = {
         wantsCaddy = true;
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
         useDigest = true;
         usernsAuto = {
           enable = true;
@@ -74,7 +75,7 @@ in
 
       koito = {
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
         usernsAuto = {
           enable = true;
           size = 65535;

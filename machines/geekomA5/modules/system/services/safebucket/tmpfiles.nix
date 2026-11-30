@@ -1,10 +1,11 @@
 {
   lib,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/safebucket";
+  storeRoot = storageLib.storePath "safebucket";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "notifications"

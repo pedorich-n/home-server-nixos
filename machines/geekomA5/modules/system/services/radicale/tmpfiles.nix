@@ -1,10 +1,11 @@
 {
   config,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/radicale";
+  storeRoot = storageLib.storePath "radicale";
 
   rule = {
     user = config.users.users.radicale.name;

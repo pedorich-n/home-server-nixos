@@ -2,10 +2,11 @@
   config,
   lib,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/papra";
+  storeRoot = storageLib.storePath "papra";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "data"

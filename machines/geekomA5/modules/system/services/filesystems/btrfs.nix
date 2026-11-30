@@ -1,11 +1,15 @@
 {
+  storageLib,
+  ...
+}:
+{
   services = {
     btrfs.autoScrub = {
       enable = true;
       interval = "Wed *-*-* 04:00:00"; # Every Wednesday at 04:00
 
       fileSystems = [
-        "/mnt/store"
+        storageLib.store
       ];
     };
 
@@ -20,7 +24,7 @@
           TIMELINE_CREATE = true;
           TIMELINE_CLEANUP = true;
 
-          SUBVOLUME = "/mnt/store";
+          SUBVOLUME = storageLib.store;
 
           TIMELINE_LIMIT_HOURLY = 24;
           TIMELINE_LIMIT_DAILY = 14;

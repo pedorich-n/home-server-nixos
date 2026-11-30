@@ -1,10 +1,11 @@
 {
   pkgs,
   lib,
+  storageLib,
   ...
 }:
 let
-  rootStoreFolder = "/mnt/store/papra";
+  rootStoreFolder = storageLib.storePath "papra";
   dbBackupFolder = "${rootStoreFolder}/backup";
 in
 {
@@ -14,7 +15,7 @@ in
     papra = {
       paths = [
         dbBackupFolder
-        "/mnt/external/papra-library"
+        (storageLib.externalDataset "papra-library")
       ];
 
       pruneOpts = [

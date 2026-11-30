@@ -4,12 +4,13 @@
   systemdLib,
   networkingLib,
   autheliaLib,
+  storageLib,
   ...
 }:
 let
   inherit (config.virtualisation.quadlet) containers;
 
-  storeRoot = "/mnt/store/airtrail";
+  storeRoot = storageLib.storePath "airtrail";
 
   networks = [ "airtrail-internal.network" ];
 
@@ -33,7 +34,7 @@ in
     containers = {
       airtrail-postgresql = {
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
         usernsAuto.enable = true;
 
         containerConfig = {
@@ -48,7 +49,7 @@ in
 
       airtrail-server = {
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
         wantsCaddy = true;
         wantsAuthelia = true;
         usernsAuto = {

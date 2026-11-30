@@ -1,10 +1,11 @@
 {
   lib,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/grist";
+  storeRoot = storageLib.storePath "grist";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "persist"

@@ -1,6 +1,7 @@
 {
   config,
   systemdLib,
+  storageLib,
   ...
 }:
 {
@@ -23,7 +24,7 @@
   };
 
   systemd.services = {
-    mbsync.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
-    mbsync-expunge.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+    mbsync.unitConfig = systemdLib.writableMountConditions [ storageLib.store ];
+    mbsync-expunge.unitConfig = systemdLib.writableMountConditions [ storageLib.store ];
   };
 }

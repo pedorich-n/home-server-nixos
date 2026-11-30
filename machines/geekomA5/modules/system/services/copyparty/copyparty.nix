@@ -3,10 +3,11 @@
   pkgs-unstable,
   systemdLib,
   lib,
+  storageLib,
   ...
 }:
 let
-  root = "/mnt/external/data-library";
+  root = storageLib.externalDataset "data-library";
 
   socketPath = "/run/copyparty/copyparty.sock";
 in
@@ -21,7 +22,7 @@ in
   ];
 
   systemd.services.copyparty = {
-    unitConfig = systemdLib.writableMountConditions [ "/mnt/external/data-library" ];
+    unitConfig = systemdLib.writableMountConditions [ (storageLib.externalDataset "data-library") ];
 
     serviceConfig = {
       SupplementaryGroups = [

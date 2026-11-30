@@ -1,13 +1,14 @@
 {
   config,
   lib,
+  storageLib,
   ...
 }:
 {
   options.custom.manual-backup = {
     root = lib.mkOption {
       type = lib.types.str;
-      default = "/mnt/store/manual-backup";
+      default = storageLib.storePath "manual-backup";
       readOnly = true;
     };
 

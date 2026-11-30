@@ -3,10 +3,11 @@
   containerLib,
   autheliaLib,
   networkingLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/grist";
+  storeRoot = storageLib.storePath "grist";
   portsCfg = config.custom.networking.ports.tcp;
 in
 {
@@ -25,7 +26,7 @@ in
     wantsCaddy = true;
     wantsAuthelia = true;
     useGlobalContainers = true;
-    storageMounts = [ "/mnt/store" ];
+    storageMounts = [ storageLib.store ];
     usernsAuto = {
       enable = true;
       size = 65535;

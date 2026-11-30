@@ -3,6 +3,7 @@
   systemdLib,
   lib,
   pkgs-unstable,
+  storageLib,
   ...
 }:
 let
@@ -63,7 +64,7 @@ in
       config.users.groups.video.name
     ];
 
-    unitConfig = systemdLib.writableMountConditions [ "/mnt/external/data-library" ];
+    unitConfig = systemdLib.writableMountConditions [ (storageLib.externalDataset "data-library") ];
   };
 
   services.jellyfin = {

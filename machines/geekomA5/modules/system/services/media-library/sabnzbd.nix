@@ -3,6 +3,7 @@
   pkgs-unstable,
   systemdLib,
   networkingLib,
+  storageLib,
   ...
 }:
 let
@@ -32,8 +33,8 @@ in
 
   systemd.services.sabnzbd = {
     unitConfig = systemdLib.writableMountConditions [
-      "/mnt/store"
-      "/mnt/external/data-library"
+      storageLib.store
+      (storageLib.externalDataset "data-library")
     ];
   };
 

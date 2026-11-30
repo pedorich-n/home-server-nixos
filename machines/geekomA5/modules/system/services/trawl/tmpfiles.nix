@@ -1,9 +1,10 @@
 {
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/trawl";
+  storeRoot = storageLib.storePath "trawl";
 
   foldersToCreate = [
     storeRoot

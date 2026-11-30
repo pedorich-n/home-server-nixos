@@ -1,4 +1,8 @@
 {
+  storageLib,
+  ...
+}:
+{
   # FS types are from `sgdisk -L`
   disko.devices = {
     disk = {
@@ -42,7 +46,7 @@
                   "-L"
                   "store"
                 ];
-                mountpoint = "/mnt/store";
+                mountpoint = storageLib.store;
                 mountOptions = [
                   "compress=zstd"
                   "noatime"

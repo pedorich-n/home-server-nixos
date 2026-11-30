@@ -5,6 +5,7 @@
   pkgs-unstable,
   lib,
   systemdLib,
+  storageLib,
   ...
 }:
 
@@ -46,7 +47,7 @@ in
   };
 
   systemd.services.rustfs = {
-    unitConfig = systemdLib.writableMountConditions [ "/mnt/external/rustfs" ];
+    unitConfig = systemdLib.writableMountConditions [ (storageLib.externalDataset "rustfs") ];
 
     serviceConfig = {
       StateDirectory = "rustfs";
@@ -62,7 +63,7 @@ in
     environmentFile = config.sops.secrets."rustfs/main.env".path;
 
     settings = {
-      RUSTFS_VOLUMES = "/mnt/external/rustfs";
+      RUSTFS_VOLUMES = storageLib.externalDataset "rustfs";
       RUSTFS_ADDRESS = "127.0.0.1:${portsCfg.portStr}";
       RUSTFS_CONSOLE_ENABLE = "false";
     };
@@ -79,7 +80,7 @@ in
     before = [ "grist.service" ];
     wantedBy = [ "multi-user.target" ];
 
-    unitConfig = systemdLib.writableMountConditions [ "/mnt/external/rustfs" ];
+    unitConfig = systemdLib.writableMountConditions [ (storageLib.externalDataset "rustfs") ];
 
     serviceConfig = {
       Type = "oneshot";

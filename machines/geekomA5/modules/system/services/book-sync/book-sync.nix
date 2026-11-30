@@ -3,6 +3,7 @@
   lib,
   networkingLib,
   systemdLib,
+  storageLib,
   ...
 }:
 {
@@ -10,7 +11,7 @@
     (systemdLib.requiresAfter [
       "grist.service"
     ])
-    (systemdLib.writableMountConditions [ "/mnt/store" ])
+    (systemdLib.writableMountConditions [ storageLib.store ])
   ];
 
   services.book-sync = {

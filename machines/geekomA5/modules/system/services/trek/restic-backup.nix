@@ -1,5 +1,9 @@
+{
+  storageLib,
+  ...
+}:
 let
-  backupRoot = "/mnt/store/trek";
+  backupRoot = storageLib.storePath "trek";
 in
 {
   #NOTE - See also global config at

@@ -4,6 +4,7 @@
   networkingLib,
   pkgs,
   systemdLib,
+  storageLib,
   ...
 }:
 let
@@ -22,7 +23,7 @@ in
     config.services.forgejo.group
   ];
 
-  systemd.services.forgejo.unitConfig = systemdLib.writableMountConditions [ "/mnt/store" ];
+  systemd.services.forgejo.unitConfig = systemdLib.writableMountConditions [ storageLib.store ];
 
   services = {
     forgejo = {

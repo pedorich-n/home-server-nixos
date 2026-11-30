@@ -1,11 +1,12 @@
 {
   lib,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/data-library";
-  # externalRoot = "/mnt/external/data-library";
+  storeRoot = storageLib.storePath "data-library";
+  # externalRoot = storageLib.externalDataset "data-library";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "audiobookshelf/config"

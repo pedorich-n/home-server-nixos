@@ -2,10 +2,11 @@
   config,
   lib,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/mail";
+  storeRoot = storageLib.storePath "mail";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "archive"

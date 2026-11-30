@@ -3,14 +3,15 @@
   containerLib,
   systemdLib,
   lib,
+  storageLib,
   ...
 }:
 let
   inherit (config.virtualisation.quadlet) containers;
   portsCfg = config.custom.networking.ports.tcp;
 
-  storeRoot = "/mnt/store/immich";
-  externalStoreRoot = "/mnt/external/immich-library";
+  storeRoot = storageLib.storePath "immich";
+  externalStoreRoot = storageLib.externalDataset "immich-library";
 
   sharedEnvs = {
     # https://immich.app/docs/install/environment-variables/
@@ -60,7 +61,7 @@ in
       immich-postgresql = {
         usernsAuto.enable = true;
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
 
         containerConfig = {
           environments = sharedEnvs;
@@ -77,7 +78,7 @@ in
       immich-valkey = {
         usernsAuto.enable = true;
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
 
         containerConfig = {
           volumes = [
@@ -90,7 +91,7 @@ in
 
       immich-machine-learning = {
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
         usernsAuto = {
           enable = true;
           size = 65535;
@@ -118,8 +119,8 @@ in
         wantsAuthelia = true;
         useGlobalContainers = true;
         storageMounts = [
-          "/mnt/store"
-          "/mnt/external/immich-library"
+          storageLib.store
+          (storageLib.externalDataset "immich-library")
         ];
         usernsAuto = {
           enable = true;

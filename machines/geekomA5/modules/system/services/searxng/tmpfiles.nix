@@ -1,10 +1,11 @@
 {
   lib,
   tmpfilesLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/searxng";
+  storeRoot = storageLib.storePath "searxng";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "config"

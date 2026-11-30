@@ -2,10 +2,11 @@
   config,
   containerLib,
   systemdLib,
+  storageLib,
   ...
 }:
 let
-  storeRoot = "/mnt/store/home-automation";
+  storeRoot = storageLib.storePath "home-automation";
 
   networks = [ "home-automation-internal.network" ];
 
@@ -56,7 +57,7 @@ in
     containers = {
       homeassistant = {
         useGlobalContainers = true;
-        storageMounts = [ "/mnt/store" ];
+        storageMounts = [ storageLib.store ];
         wantsCaddy = true;
         wantsAuthelia = true;
         usernsAuto = {
