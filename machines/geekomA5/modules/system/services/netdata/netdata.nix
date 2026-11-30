@@ -2,7 +2,7 @@
   inputs,
   config,
   pkgs,
-  pkgs-netdata,
+  pkgs-unstable,
   lib,
   ...
 }:
@@ -39,7 +39,7 @@ in
         netdata = {
           enable = true;
 
-          package = pkgs-netdata.netdataCloud.override {
+          package = pkgs-unstable.netdataCloud.override {
             withNdsudo = true;
           };
 

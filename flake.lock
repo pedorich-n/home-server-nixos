@@ -411,22 +411,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-netdata": {
-      "locked": {
-        "lastModified": 1795296033,
-        "narHash": "sha256-s9htOjLwUZNybZNFrxSN4CWXfTYKn5/yp1WT6aWSRcE=",
-        "owner": "rhoriguchi",
-        "repo": "nixpkgs",
-        "rev": "8dccb5fef88aa891d34c5f0144c880e228d7ad1c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rhoriguchi",
-        "ref": "netdata",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs-unstable": {
       "locked": {
         "lastModified": 1795911899,
@@ -652,7 +636,6 @@
         "nix-github-actions": "nix-github-actions",
         "nix-minecraft": "nix-minecraft",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-netdata": "nixpkgs-netdata",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nur": "nur_2",
         "playit-nixos-module": "playit-nixos-module",
