@@ -9,6 +9,9 @@
     # NOTE DefaultTimeoutStartSec is here to make sure no service halts the boot process by taking forever to start
     DefaultTimeoutStartSec = 120;
 
+    # NOTE Reboots the machine if the kernel wedges or panics. Requires /dev/watchdog0 to exist before PID 1 arms it.
+    RuntimeWatchdogSec = "90s";
+
     # NOTE Hardware watchdog for the reboot/shutdown in case anything stalls the process (like a failed umount).
     RebootWatchdogSec = "5min";
   };
