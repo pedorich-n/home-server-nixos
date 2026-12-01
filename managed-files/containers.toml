@@ -104,24 +104,24 @@ version = '0.8.7-pg15-trixie'
 versioning = 'regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-pg15-trixie$'
 
 [mousehole]
-digest = 'sha256:2fc02b12362581e60bfd6adba788bda9eda93f8f31ed089581eeabcee4518b0d'
+digest = 'sha256:d0f25e13d63b4fff3319c0ed53f9d5390b4f7d0a693356bee385dfb377b6709d'
 image = 'tmmrtn/mousehole'
 registry = 'docker.io'
-version = '0.5.0'
+version = '0.6.0'
 versioning = 'semver'
 
 [multiscrobbler]
-digest = 'sha256:73f8aa6cf475f841e0d21ffc191f66e74ac8e6d652c68b9dd187b65aedbb5395'
+digest = 'sha256:24a3047e6e34788e64bee652ee3a44dd17b13a2786c13e0a9cede96f54b3ac6d'
 image = 'foxxmd/multi-scrobbler'
 registry = 'ghcr.io'
-version = '0.21.3'
+version = '0.21.4'
 versioning = 'semver'
 
 [shelfmark]
-digest = 'sha256:41cdbbf9ff0d568b9fbbcb70a4d996d01f0e5f28fb7b04a97276fbd9fd50638e'
+digest = 'sha256:3890c24eb882c68fdf531973b22d9cf96305009cf0e2bb8a158a9af4e873c13f'
 image = 'calibrain/shelfmark-lite'
 registry = 'ghcr.io'
-version = 'v1.7.2'
+version = 'v1.8.0'
 versioning = 'semver'
 
 [trawl]
@@ -140,10 +140,10 @@ versioning = 'regex:^v?(?<major>5)\.(?<minor>2)\.(?<patch>\d+)?$'
 # Looks like the versioning scheme was different in the past, because there are tags like 20.04.1, which with semver comparison would be considered newer than 5.1.2.
 
 [searxng]
-digest = 'sha256:7d1e975e820c560e7779ed6b6e60d813027211b43114f2cc2b41ce4b065f5f23'
+digest = 'sha256:dbc1c8537d6f646625b3ac65df115ace2abf707cf2ff3dec19166cda32a8b32a'
 image = 'searxng/searxng'
 registry = 'docker.io'
-version = '2026.11.30-ac80ddb03'
+version = '2026.12.1-6438ff578'
 versioning = 'regex:^(?<major>\d{4})\.(?<minor>\d{1,2})\.(?<patch>\d{1,2})-(?<build>[a-z0-9]+)$'
 
 [trek]
