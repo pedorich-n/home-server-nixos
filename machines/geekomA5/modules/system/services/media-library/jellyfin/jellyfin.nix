@@ -64,7 +64,10 @@ in
       config.users.groups.video.name
     ];
 
-    unitConfig = systemdLib.writableMountConditions [ (storageLib.externalDataset "data-library") ];
+    unitConfig = systemdLib.writableMountConditions [
+      storageLib.store
+      (storageLib.externalDataset "data-library")
+    ];
   };
 
   services.jellyfin = {

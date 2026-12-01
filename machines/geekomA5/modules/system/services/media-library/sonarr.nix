@@ -38,7 +38,10 @@ in
         "qbittorrent.service"
         config.systemd.services.sabnzbd.name
       ])
-      (systemdLib.writableMountConditions [ (storageLib.externalDataset "data-library") ])
+      (systemdLib.writableMountConditions [
+        storageLib.store
+        (storageLib.externalDataset "data-library")
+      ])
     ];
 
     serviceConfig = {
