@@ -51,28 +51,17 @@ let
 
         # Hardening
         ReadWritePaths = [ archiveDir ];
-        NoNewPrivileges = true;
-        MemoryDenyWriteExecute = true;
-        LockPersonality = true;
-        PrivateDevices = true;
-        PrivateTmp = true;
-        PrivateUsers = true;
         PrivateMounts = true;
-        DynamicUser = true;
-        ProtectHome = true;
-        ProtectSystem = "strict";
-        ProtectKernelModules = true;
-        ProtectKernelTunables = true;
-        ProtectKernelLogs = true;
-        ProtectControlGroups = true;
-        ProtectClock = true;
-        RestrictSUIDSGID = true;
-        RestrictNamespaces = true;
-        RestrictRealtime = true;
+        SystemCallFilter = [ ];
         RestrictAddressFamilies = [
           "AF_INET"
           "AF_INET6"
         ];
+      };
+
+      hardening = {
+        enable = true;
+        dynamicUser = true;
       };
     };
 in
