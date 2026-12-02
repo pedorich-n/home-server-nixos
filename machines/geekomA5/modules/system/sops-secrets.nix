@@ -422,7 +422,7 @@ in
       tombSecrets
       redisSecrets
       obsidianMirrorSecrets
-      (lib.mkIf config.custom.services.mbsync.enable mbsyncSecrets)
+      mbsyncSecrets
       (lib.mkIf config.services.lldap.enable lldapSecrets)
       (lib.mkIf config.services.authelia.instances.main.enable autheliaSecrets)
       (lib.mkIf config.services.forgejo.enable forgejoSecrets)
