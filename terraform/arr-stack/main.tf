@@ -1,6 +1,6 @@
 module "onepassword" {
   source = "../modules/onepassword"
-  items  = ["Prowlarr", "Prowlarr_Indexers", "Sonarr", "Radarr", "Lidarr", "SABnzbd", "AirVPN"]
+  items  = ["Prowlarr", "Prowlarr_Indexers", "Sonarr", "Radarr", "Lidarr", "SABnzbd"]
 }
 
 # module "qbittorrent" {

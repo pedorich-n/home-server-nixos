@@ -26,6 +26,9 @@ let
   ];
 
   portsCfg = config.custom.networking.ports.tcp;
+
+  # Set in AirVPN client area settings
+  vpnForwardedPort = 48445;
 in
 {
   custom = {
@@ -102,6 +105,7 @@ in
             VPN_TYPE = "wireguard";
             SERVER_COUNTRIES = "Japan";
             VPN_SERVICE_PROVIDER = "airvpn";
+            FIREWALL_VPN_INPUT_PORTS = toString vpnForwardedPort;
 
             HTTP_CONTROL_SERVER_LOG = "off";
             HEALTH_SERVER_ADDRESS = "0.0.0.0:9999";
