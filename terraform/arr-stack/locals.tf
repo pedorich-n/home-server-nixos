@@ -29,5 +29,5 @@ locals {
     }
   }
 
-  forwarded_vpn_port = tonumber(nonsensitive(module.onepassword.secrets.AirVPN.WireGuard.forwarded_port))
+  forwarded_vpn_port = 48445
 }

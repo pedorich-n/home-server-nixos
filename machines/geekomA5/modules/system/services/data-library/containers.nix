@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   containerLib,
   systemdLib,
   networkingLib,
@@ -26,12 +27,19 @@ let
   ];
 
   portsCfg = config.custom.networking.ports.tcp;
+
+  # Set in AirVPN client area settings
+  vpnForwardedPort = 48445;
 in
 {
   custom = {
     networking.ports.tcp = {
       gluetun-health = {
         port = 30700;
+        openFirewall = false;
+      };
+      gluetun-control = {
+        port = 30701;
         openFirewall = false;
       };
       qbittorrent = {
@@ -82,6 +90,108 @@ in
     };
   };
 
+  systemd = {
+    services = {
+      gluetun-port-watchdog = {
+        description = "Watch the VPN forwarded port and recover gluetun when it stops working";
+        wants = [ "network-online.target" ];
+        after = [ "network-online.target" ];
+        onFailure = [ "gluetun-recover.service" ];
+        environment = {
+          VPN_FORWARDED_PORT = toString vpnForwardedPort;
+          GLUETUN_HEALTH_PORT = portsCfg.gluetun-health.portStr;
+          GLUETUN_CONTROL_PORT = portsCfg.gluetun-control.portStr;
+        };
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = lib.getExe pkgs.gluetun-port-watchdog;
+          StateDirectory = "gluetun-port-watchdog";
+          TimeoutStartSec = 120;
+
+          # Hardening
+          CapabilityBoundingSet = "";
+          DynamicUser = true;
+          LockPersonality = true;
+          MemoryDenyWriteExecute = true;
+          NoNewPrivileges = true;
+          PrivateDevices = true;
+          PrivateTmp = true;
+          PrivateUsers = true;
+          ProtectClock = true;
+          ProtectControlGroups = true;
+          ProtectHome = true;
+          ProtectHostname = true;
+          ProtectKernelLogs = true;
+          ProtectKernelModules = true;
+          ProtectKernelTunables = true;
+          ProtectProc = "invisible";
+          ProtectSystem = "strict";
+          RemoveIPC = true;
+          RestrictAddressFamilies = [
+            "AF_INET"
+            "AF_INET6"
+            "AF_UNIX"
+          ];
+          RestrictNamespaces = true;
+          RestrictRealtime = true;
+          RestrictSUIDSGID = true;
+          SystemCallArchitectures = "native";
+          SystemCallFilter = [
+            "@system-service"
+            "~@privileged"
+          ];
+          UMask = "0077";
+        };
+      };
+
+      gluetun-recover = {
+        description = "Restart gluetun after the forwarded-port watchdog requests recovery";
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${lib.getExe' config.systemd.package "systemctl"} restart gluetun.service";
+          TimeoutStartSec = 960;
+
+          # Hardening.
+          CapabilityBoundingSet = "";
+          LockPersonality = true;
+          MemoryDenyWriteExecute = true;
+          NoNewPrivileges = true;
+          PrivateDevices = true;
+          PrivateTmp = true;
+          ProtectClock = true;
+          ProtectControlGroups = true;
+          ProtectHome = true;
+          ProtectHostname = true;
+          ProtectKernelLogs = true;
+          ProtectKernelModules = true;
+          ProtectKernelTunables = true;
+          ProtectProc = "invisible";
+          ProtectSystem = "full";
+          RemoveIPC = true;
+          RestrictAddressFamilies = [ "AF_UNIX" ];
+          RestrictNamespaces = true;
+          RestrictRealtime = true;
+          RestrictSUIDSGID = true;
+          SystemCallArchitectures = "native";
+          SystemCallFilter = [
+            "@system-service"
+            "~@privileged"
+          ];
+          UMask = "0077";
+        };
+      };
+    };
+
+    timers.gluetun-port-watchdog = {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnBootSec = "5min";
+        OnUnitInactiveSec = "5min";
+        AccuracySec = "30s";
+      };
+    };
+  };
+
   virtualisation.quadlet = {
     networks = containerLib.mkDefaultNetwork "data-library";
 
@@ -102,6 +212,7 @@ in
             VPN_TYPE = "wireguard";
             SERVER_COUNTRIES = "Japan";
             VPN_SERVICE_PROVIDER = "airvpn";
+            FIREWALL_VPN_INPUT_PORTS = toString vpnForwardedPort;
 
             HTTP_CONTROL_SERVER_LOG = "off";
             HEALTH_SERVER_ADDRESS = "0.0.0.0:9999";
@@ -121,6 +232,7 @@ in
             "127.0.0.1:${portsCfg.qbittorrent.portStr}:8080" # Qbittorrent Web UI
             "127.0.0.1:${portsCfg.mousehole.portStr}:5010" # Mousehole Web UI
             "127.0.0.1:${portsCfg.gluetun-health.portStr}:9999" # Gluetun health-check endpoint
+            "127.0.0.1:${portsCfg.gluetun-control.portStr}:8000" # Gluetun control API
           ];
           inherit networks;
         };
