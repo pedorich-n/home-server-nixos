@@ -1,4 +1,7 @@
 [[roles]]
-name = "port-forwarder"
-routes = ["GET /v1/portforward"]
+name = "watchdog"
+routes = [
+  "GET /v1/publicip/ip",
+  "GET /v1/vpn/status",
+]
 auth = "none"
