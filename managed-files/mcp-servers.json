@@ -2,7 +2,7 @@
   "fetch": {
     "datasource": "pypi",
     "package": "mcp-server-fetch",
-    "version": "2026.11.4",
+    "version": "2026.11.27",
     "versioning": "pep440"
   },
   "llm_sandbox": {
@@ -14,19 +14,19 @@
   "n8n": {
     "datasource": "npm",
     "package": "n8n-mcp",
-    "version": "2.101.0",
+    "version": "2.103.2",
     "versioning": "semver"
   },
   "nixos": {
     "datasource": "pypi",
     "package": "mcp-nixos",
-    "version": "3.1.0",
+    "version": "3.1.1",
     "versioning": "semver"
   },
   "time": {
     "datasource": "pypi",
     "package": "mcp-server-time",
-    "version": "2026.11.4",
+    "version": "2026.11.27",
     "versioning": "pep440"
   }
 }
