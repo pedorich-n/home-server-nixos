@@ -2,10 +2,12 @@
   config,
   lib,
   pkgs,
+  storageLib,
   ...
 }:
 let
-  backupFolder = "/tmp/n8n-backup";
+  dataFolder = "${storageLib.storePath "n8n"}/home/.n8n";
+  backupFolder = "${dataFolder}/backup";
 in
 {
   #NOTE - See also global config at
@@ -27,13 +29,14 @@ in
           name = "n8n-backup-prepare";
 
           runtimeInputs = [
-            config.services.n8n.package
+            config.virtualisation.podman.package
+            pkgs.coreutils
           ];
           text = ''
-            mkdir -p "${backupFolder}"
-            export HOME="${config.services.n8n.environment.N8N_USER_FOLDER}"
+            podman exec --user 1000:1000 n8n mkdir -p /home/node/.n8n/backup
+            podman exec --user 1000:1000 n8n n8n export:entities --outputDir=/home/node/.n8n/backup
 
-            n8n export:entities --outputDir="${backupFolder}"
+            cp "${dataFolder}/config" "${backupFolder}/config"
           '';
         }
       );
