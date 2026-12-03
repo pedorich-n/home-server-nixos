@@ -80,7 +80,10 @@ in
             N8N_RESTRICT_FILE_ACCESS_TO = lib.concatStringsSep ";" [
               "/manual-backup"
             ];
-            N8N_DISABLED_MODULES = "chat-hub";
+            N8N_DISABLED_MODULES = lib.concatStringsSep "," [
+              "insights"
+              "chat-hub"
+            ];
             N8N_UNVERIFIED_PACKAGES_ENABLED = "true";
 
             N8N_RUNNERS_MODE = "external";
