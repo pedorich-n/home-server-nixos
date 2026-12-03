@@ -17,7 +17,6 @@
     {
       "${geekomA5.pkgs.stdenv.hostPlatform.system}" = lib.mkMerge [
         (packageIfServiceEnabled "netdata")
-        (packageIfServiceEnabled "n8n")
       ];
     };
 }

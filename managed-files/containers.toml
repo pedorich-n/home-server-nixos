@@ -117,6 +117,20 @@ registry = 'ghcr.io'
 version = '0.21.4'
 versioning = 'semver'
 
+[n8n]
+digest = 'sha256:ef1beab04097e3200cc9a595b23ae98aa8922da6b1ee63908482eaae139ab0df'
+image = 'n8nio/n8n'
+registry = 'docker.io'
+version = '2.50.6'
+versioning = 'semver'
+
+[n8n-runners]
+digest = 'sha256:5b20dbff5c63dc3d8690631ac649fbda0047ed0513400b4d2424e93260035bf6'
+image = 'n8nio/runners'
+registry = 'docker.io'
+version = '2.50.6'
+versioning = 'semver'
+
 [shelfmark]
 digest = 'sha256:3890c24eb882c68fdf531973b22d9cf96305009cf0e2bb8a158a9af4e873c13f'
 image = 'calibrain/shelfmark-lite'
