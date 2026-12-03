@@ -22,6 +22,8 @@ in
   ];
 
   systemd.services.copyparty = {
+    hardening.enable = true;
+
     unitConfig = systemdLib.writableMountConditions [ (storageLib.externalDataset "data-library") ];
 
     serviceConfig = {
@@ -31,6 +33,13 @@ in
       ];
       UMask = lib.mkForce "002"; # rwx rwx r-x
       RuntimeDirectoryMode = lib.mkForce "0750"; # Default is 0700, but we need caddy to access the socket.
+
+      # copyparty chowns the unix socket to the caddy group at startup and applies the `media` gid to uploads
+      SystemCallFilter = [
+        "@system-service"
+        "~@privileged"
+        "@chown"
+      ];
     };
   };
 

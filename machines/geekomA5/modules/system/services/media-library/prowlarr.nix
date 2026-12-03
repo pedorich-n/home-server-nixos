@@ -1,4 +1,5 @@
 {
+  inputs,
   config,
   systemdLib,
   lib,
@@ -11,6 +12,9 @@ let
   customCaBundle = "/var/lib/prowlarr/ca-bundle.pem";
 in
 {
+  disabledModules = [ "services/misc/servarr/prowlarr.nix" ];
+  imports = [ "${inputs.nixpkgs-unstable}/nixos/modules/services/misc/servarr/prowlarr.nix" ];
+
   custom = {
     networking.ports.tcp.prowlarr = {
       port = 31000;

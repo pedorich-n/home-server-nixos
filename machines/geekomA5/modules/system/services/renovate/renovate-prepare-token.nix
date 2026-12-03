@@ -30,32 +30,16 @@ in
         UMask = "0077";
         LoadCredential = "github_app_private_key:${config.sops.secrets."renovate/github_app_private_key".path}";
 
-        # Hardening
-        CapabilityBoundingSet = [ "" ];
         DeviceAllow = [ "" ];
-        LockPersonality = true;
-        NoNewPrivileges = true;
-        PrivateDevices = true;
-        PrivateTmp = true;
         ProcSubset = "pid";
-        ProtectClock = true;
-        ProtectControlGroups = true;
-        ProtectHome = true;
-        ProtectKernelLogs = true;
-        ProtectKernelModules = true;
-        ProtectKernelTunables = true;
-        ProtectProc = "invisible";
-        ProtectSystem = "strict";
         ReadWritePaths = [ "/run/renovate" ];
-        RestrictAddressFamilies = [
-          "AF_INET"
-          "AF_INET6"
-          "AF_UNIX"
-        ];
-        RestrictNamespaces = true;
-        RestrictRealtime = true;
-        RestrictSUIDSGID = true;
-        SystemCallArchitectures = "native";
+
+        MemoryDenyWriteExecute = false; # Node.js JIT
+        SystemCallFilter = [ ];
+      };
+
+      hardening = {
+        enable = true;
       };
 
       script = ''

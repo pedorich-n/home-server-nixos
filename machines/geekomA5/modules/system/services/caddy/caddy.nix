@@ -29,9 +29,23 @@ in
   };
 
   systemd.services.caddy = {
-    serviceConfig.SupplementaryGroups = [
-      config.security.acme.certs.local.group
-    ];
+    hardening.enable = true;
+
+    serviceConfig = {
+      SupplementaryGroups = [
+        config.security.acme.certs.local.group
+      ];
+
+      # Required to bind ports 80 & 443.
+      CapabilityBoundingSet = [
+        "CAP_NET_ADMIN"
+        "CAP_NET_BIND_SERVICE"
+      ];
+      AmbientCapabilities = [
+        "CAP_NET_ADMIN"
+        "CAP_NET_BIND_SERVICE"
+      ];
+    };
   };
 
   services.caddy = {

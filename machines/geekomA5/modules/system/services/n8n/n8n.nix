@@ -32,6 +32,8 @@ in
   };
 
   systemd.services.n8n = {
+    hardening.enable = true;
+
     # This allows n8n to install community nodes using `npm`
     path = [
       node
@@ -46,6 +48,12 @@ in
 
       SupplementaryGroups = [
         config.custom.manual-backup.owner.group
+      ];
+
+      SystemCallFilter = [
+        "@system-service"
+        "~@privileged"
+        "@chown"
       ];
     };
   };

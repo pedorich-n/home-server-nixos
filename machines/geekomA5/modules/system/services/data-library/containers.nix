@@ -107,40 +107,12 @@ in
           ExecStart = lib.getExe pkgs.gluetun-port-watchdog;
           StateDirectory = "gluetun-port-watchdog";
           TimeoutStartSec = 120;
-
-          # Hardening
-          CapabilityBoundingSet = "";
-          DynamicUser = true;
-          LockPersonality = true;
-          MemoryDenyWriteExecute = true;
-          NoNewPrivileges = true;
-          PrivateDevices = true;
-          PrivateTmp = true;
-          PrivateUsers = true;
-          ProtectClock = true;
-          ProtectControlGroups = true;
-          ProtectHome = true;
-          ProtectHostname = true;
-          ProtectKernelLogs = true;
-          ProtectKernelModules = true;
-          ProtectKernelTunables = true;
-          ProtectProc = "invisible";
-          ProtectSystem = "strict";
-          RemoveIPC = true;
-          RestrictAddressFamilies = [
-            "AF_INET"
-            "AF_INET6"
-            "AF_UNIX"
-          ];
-          RestrictNamespaces = true;
-          RestrictRealtime = true;
-          RestrictSUIDSGID = true;
-          SystemCallArchitectures = "native";
-          SystemCallFilter = [
-            "@system-service"
-            "~@privileged"
-          ];
           UMask = "0077";
+        };
+
+        hardening = {
+          enable = true;
+          dynamicUser = true;
         };
       };
 
@@ -151,33 +123,14 @@ in
           ExecStart = "${lib.getExe' config.systemd.package "systemctl"} restart gluetun.service";
           TimeoutStartSec = 960;
 
-          # Hardening.
-          CapabilityBoundingSet = "";
-          LockPersonality = true;
-          MemoryDenyWriteExecute = true;
-          NoNewPrivileges = true;
-          PrivateDevices = true;
-          PrivateTmp = true;
-          ProtectClock = true;
-          ProtectControlGroups = true;
-          ProtectHome = true;
-          ProtectHostname = true;
-          ProtectKernelLogs = true;
-          ProtectKernelModules = true;
-          ProtectKernelTunables = true;
-          ProtectProc = "invisible";
           ProtectSystem = "full";
           RemoveIPC = true;
           RestrictAddressFamilies = [ "AF_UNIX" ];
-          RestrictNamespaces = true;
-          RestrictRealtime = true;
-          RestrictSUIDSGID = true;
-          SystemCallArchitectures = "native";
-          SystemCallFilter = [
-            "@system-service"
-            "~@privileged"
-          ];
           UMask = "0077";
+        };
+
+        hardening = {
+          enable = true;
         };
       };
     };

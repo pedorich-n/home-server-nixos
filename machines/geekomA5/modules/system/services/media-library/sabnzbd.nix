@@ -32,10 +32,23 @@ in
   };
 
   systemd.services.sabnzbd = {
+    hardening.enable = true;
+
     unitConfig = systemdLib.writableMountConditions [
       storageLib.store
       (storageLib.externalDataset "data-library")
     ];
+
+    serviceConfig = {
+      ReadWritePaths = [ (storageLib.externalDataset "data-library") ];
+
+      # Pre-start script needs chown for generating the config file
+      SystemCallFilter = [
+        "@system-service"
+        "~@privileged"
+        "@chown"
+      ];
+    };
   };
 
   services.sabnzbd = {

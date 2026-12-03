@@ -47,10 +47,22 @@ in
   };
 
   systemd.services.rustfs = {
+    hardening.enable = true;
+
     unitConfig = systemdLib.writableMountConditions [ (storageLib.externalDataset "rustfs") ];
 
     serviceConfig = {
       StateDirectory = "rustfs";
+      UMask = "0077";
+
+      ReadWritePaths = [ (storageLib.externalDataset "rustfs") ];
+
+      RestrictAddressFamilies = [
+        "AF_INET"
+        "AF_INET6"
+        "AF_UNIX"
+        "AF_NETLINK"
+      ];
     };
   };
 

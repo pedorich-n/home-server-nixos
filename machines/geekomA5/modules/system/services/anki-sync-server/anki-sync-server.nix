@@ -33,6 +33,8 @@ in
     ];
 
     services.anki-sync-server = {
+      hardening.enable = true;
+
       unitConfig = lib.mkMerge [
         (systemdLib.writableMountConditions [ storageLib.store ])
         { RequiresMountsFor = [ privateState ]; }

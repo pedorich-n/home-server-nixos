@@ -66,6 +66,7 @@ in
               {
                 containerConfig = {
                   stopTimeout = lib.mkDefault 30;
+                  noNewPrivileges = lib.mkDefault true;
                 };
 
                 serviceConfig = {
