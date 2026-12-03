@@ -1,22 +1,25 @@
 {
   config,
+  lib,
   pkgs-unstable,
   ...
 }:
 {
-  # Normally the tunnels consume less than 100Mb, but just to be safe I'll limit their RAM
-  systemd.units."cloudflared-tunnel-.service" = {
-    overrideStrategy = "asDropin";
-    text = ''
-      [Service]
-      MemoryHigh=384M
-      MemoryMax=512M
-      OOMPolicy=kill
+  # The nixpkgs module generates one `cloudflared-tunnel-<name>` service per tunnel.
+  systemd.services = lib.mapAttrs' (
+    name: _:
+    lib.nameValuePair "cloudflared-tunnel-${name}" {
+      hardening.enable = true;
 
-      Restart=on-failure
-      RestartSec=5s
-    '';
-  };
+      serviceConfig = {
+        # Normally the tunnels consume less than 100Mb, but these are exposed to the internet, so to be safe I'll limit their RAM
+        MemoryHigh = "384M";
+        MemoryMax = "512M";
+        OOMPolicy = "kill";
+        RestartSec = "5s";
+      };
+    }
+  ) config.services.cloudflared.tunnels;
 
   services.cloudflared = {
     enable = true;
