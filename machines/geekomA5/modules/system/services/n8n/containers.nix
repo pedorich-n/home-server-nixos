@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   containerLib,
   networkingLib,
   storageLib,
@@ -28,6 +29,11 @@ let
         }
       ];
     };
+
+  gids = {
+    users = config.users.groups.${config.users.users.user.group}.gid;
+    media = config.users.groups.media.gid;
+  };
 in
 {
   custom = {
@@ -61,7 +67,9 @@ in
 
         # Yes, they used 3 different separators for multi-value env vars...
         NODES_EXCLUDE = "[]";
-        N8N_RESTRICT_FILE_ACCESS_TO = config.custom.manual-backup.root;
+        N8N_RESTRICT_FILE_ACCESS_TO = lib.concatStringsSep ";" [
+          "/manual-backup"
+        ];
         N8N_DISABLED_MODULES = "chat-hub";
         N8N_UNVERIFIED_PACKAGES_ENABLED = "true";
 
@@ -70,8 +78,8 @@ in
       };
 
       volumes = [
-        (mkMappedVolume config.users.groups.${config.users.users.user.group}.gid "${storeRoot}/home" "/home/node")
-        (mkMappedVolume config.users.groups.media.gid config.custom.manual-backup.root config.custom.manual-backup.root)
+        (mkMappedVolume gids.users "${storeRoot}/home" "/home/node")
+        (mkMappedVolume gids.media config.custom.manual-backup.root "/manual-backup")
       ];
 
       publishPorts = [ "127.0.0.1:${portsCfg.portStr}:5678" ];
