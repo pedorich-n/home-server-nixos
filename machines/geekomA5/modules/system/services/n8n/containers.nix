@@ -53,20 +53,18 @@ in
         N8N_VERSION_NOTIFICATIONS_ENABLED = "false";
 
         N8N_HOST = networkingLib.mkLocalDomain "n8n";
-        N8N_PORT = "5678";
         N8N_PROTOCOL = "https";
         N8N_WEBHOOK_URL = networkingLib.mkUrl "n8n";
         N8N_USER_FOLDER = "/home/node";
 
         N8N_PROXY_HOPS = "1";
 
-        N8N_SKIP_AUTH_ON_OAUTH_CALLBACK = "true";
         # Yes, they used 3 different separators for multi-value env vars...
         NODES_EXCLUDE = "[]";
         N8N_RESTRICT_FILE_ACCESS_TO = config.custom.manual-backup.root;
         N8N_DISABLED_MODULES = "chat-hub";
+        N8N_UNVERIFIED_PACKAGES_ENABLED = "true";
 
-        NODE_ENV = "production";
         TZ = config.time.timeZone;
         GENERIC_TIMEZONE = config.time.timeZone;
       };
