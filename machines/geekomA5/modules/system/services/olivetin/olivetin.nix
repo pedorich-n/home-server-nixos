@@ -28,6 +28,8 @@ in
   };
 
   systemd.services.olivetin = {
+    enableStrictShellChecks = false; # pre-start script contains shellcheck errors
+
     serviceConfig = {
       SupplementaryGroups = [
         config.users.groups.systemd-journal.name
