@@ -34,7 +34,7 @@ in
     environmentVariables = {
       OLLAMA_CONTEXT_LENGTH = "8192";
       OLLAMA_NUM_PARALLEL = "1";
-      OLLAMA_KEEP_ALIVE = "-1";
+      OLLAMA_KEEP_ALIVE = "30m";
     };
   };
 
