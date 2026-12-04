@@ -26,21 +26,32 @@ let
         HOME = "/var/lib/mbsync";
       };
 
+      path = [ pkgs.isync ];
+
+      # Network glitches make mbsync fail the whole run.
+      # Retry a couple of times so transient errors don't surface as a failed unit.
+      script = ''
+        set -u
+
+        attempts=3
+        delay=60
+        attempt=1
+
+        while ! mbsync --all --config "''${CREDENTIALS_DIRECTORY}/config" --verbose "$@"; do
+          if [ "$attempt" -ge "$attempts" ]; then
+            echo "mbsync failed after $attempts attempts" >&2
+            exit 1
+          fi
+
+          echo "mbsync attempt $attempt/$attempts failed, retrying in ''${delay}s" >&2
+          sleep "$delay"
+          attempt=$((attempt + 1))
+        done
+      '';
+      scriptArgs = lib.concatStringsSep " " extraArgs;
+
       serviceConfig = {
         Type = "oneshot";
-        ExecStart = ''
-          ${lib.getExe' pkgs.isync "mbsync"} ${
-            lib.concatStringsSep " " (
-              [
-                "--all"
-                "--config"
-                "%d/config"
-                "--verbose"
-              ]
-              ++ extraArgs
-            )
-          }
-        '';
         StateDirectory = "mbsync";
         Group = "mail";
         UMask = 0007; # Directories created with 770, files with 660
