@@ -43,6 +43,14 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        nixpkgs.follows = "nixpkgs-unstable";
+      };
+    };
+
     home-manager-config = {
       url = "git+ssh://git@github.com/pedorich-n/home-manager-config";
       inputs = {
@@ -51,6 +59,8 @@
         flake-parts.follows = "flake-parts";
         flake-utils.follows = "flake-utils";
         home-manager.follows = "home-manager";
+        nur.follows = "nur";
+        sops-nix.follows = "sops-nix";
         nix-vscode-extensions.follows = "";
         rust-overlay.follows = "";
       };
@@ -81,14 +91,6 @@
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs = {
-        nixpkgs.follows = "nixpkgs-unstable";
-      };
-    };
-
-    nur = {
-      url = "github:nix-community/NUR";
-      inputs = {
-        flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs-unstable";
       };
     };
