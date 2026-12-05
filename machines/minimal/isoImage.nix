@@ -10,6 +10,11 @@
   ];
 
   isoImage = {
+    # Replaces the default " Installer" in the "NixOS <label> ..." boot menu entry
+    appendToMenuLabel = " Live/Recovery";
+    forceTextMode = true;
+    grubTheme = null;
+
     # Bake every flake input's source into the ISO's /nix/store so the
     # live environment can evaluate the flake (including private inputs that cannot be fetched at runtime).
     # Only the input source paths themselves are added; their transitive closures are not.
