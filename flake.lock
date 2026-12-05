@@ -290,11 +290,11 @@
         "zsh-tab-title": "zsh-tab-title"
       },
       "locked": {
-        "lastModified": 1796384887,
-        "narHash": "sha256-0c+T4WrkfNgvDAIT+6d6jhmqnVSk3vtPbu58EXUIxNk=",
+        "lastModified": 1796481309,
+        "narHash": "sha256-aTw8uNi2HavC68GHcyDMCpVMVLUdbcmPdcnng8IJVuc=",
         "ref": "refs/heads/main",
-        "rev": "622eab768735ffff42eb19c434f9676dd18b96ed",
-        "revCount": 611,
+        "rev": "ab021ac59dcfaf1a7a92cd47e2fb4fc3fe63ecef",
+        "revCount": 612,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config"
