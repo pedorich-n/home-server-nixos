@@ -13,7 +13,6 @@
       extraModules = [
         inputs.disko.nixosModules.disko
         inputs.sops-nix.nixosModules.sops
-        inputs.home-manager.nixosModules.default
         inputs.airtable-telegram-bot.nixosModules.calendar-loader
         inputs.airtable-telegram-bot.nixosModules.calendar-loader-scheduler-cron
         inputs.airtable-telegram-bot.nixosModules.telegram-lessons-bot
@@ -36,6 +35,7 @@
         presets: with presets; [
           ssh
           headless
+          home-manager
         ];
       enableDeploy = false;
     };
