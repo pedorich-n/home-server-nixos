@@ -8,7 +8,7 @@
   services.restic.backups = {
     mail = {
       paths = [
-        (storageLib.storePath "mail/archive")
+        (storageLib.storePath "mail")
       ];
 
       pruneOpts = [
