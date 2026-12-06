@@ -2,7 +2,7 @@
   config,
   networkingLib,
   lib,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 let
@@ -33,7 +33,7 @@ in
     };
 
     serviceConfig = {
-      ExecStart = lib.getExe pkgs-unstable.mcp-searxng;
+      ExecStart = lib.getExe pkgs.mcp-searxng;
       Restart = "on-failure";
       RestartSec = 5;
 

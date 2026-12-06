@@ -2,7 +2,7 @@
   autheliaLib,
   config,
   networkingLib,
-  pkgs-unstable,
+  pkgs,
   systemdLib,
   storageLib,
   ...
@@ -35,7 +35,7 @@ in
   services.radicale = {
     enable = true;
 
-    package = pkgs-unstable.radicale;
+    package = pkgs.radicale;
 
     settings = {
       server.hosts = [ "127.0.0.1:${portsCfg.radicale.portStr}" ];

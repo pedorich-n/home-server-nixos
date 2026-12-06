@@ -1,6 +1,6 @@
 {
   config,
-  pkgs-unstable,
+  pkgs,
   systemdLib,
   lib,
   storageLib,
@@ -46,7 +46,7 @@ in
   services = {
     copyparty = {
       enable = true;
-      package = pkgs-unstable.copyparty.override {
+      package = pkgs.copyparty.override {
         withZeroMQ = false;
         withFTP = false;
       };
