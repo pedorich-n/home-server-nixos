@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   systemdLib,
   storageLib,
@@ -8,6 +9,8 @@
 let
   archiveDir = storageLib.storePath "mail/archive";
   trashDir = storageLib.storePath "mail/trash";
+
+  hasTrashMirror = lib.any (account: account.trash) (lib.attrValues config.custom.mail.mbsyncAccounts);
 
   prelude = ''
     # mbsync requires the MaildirStore root of every channel to exist.
@@ -35,56 +38,48 @@ let
     }
   '';
 
-  mkService =
-    {
-      description,
-      script,
-      after ? [ ],
-    }:
-    {
-      inherit description script;
+  commonService = {
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
 
-      after = [ "network-online.target" ] ++ after;
-      wants = [ "network-online.target" ];
+    unitConfig = systemdLib.writableMountConditions [ storageLib.store ];
 
-      unitConfig = systemdLib.writableMountConditions [ storageLib.store ];
-
-      environment = {
-        HOME = "/var/lib/mbsync";
-      };
-
-      path = [ pkgs.isync ];
-
-      serviceConfig = {
-        Type = "oneshot";
-        StateDirectory = "mbsync";
-        User = "mbsync";
-        Group = "mail";
-        UMask = 0007;
-
-        LoadCredential = [
-          "config:${config.sops.templates."mbsync/mbsyncrc".path}"
-        ];
-
-        EnvironmentFile = [ config.sops.templates."mbsync/env".path ];
-
-        # Hardening
-        ReadWritePaths = [
-          archiveDir
-          trashDir
-        ];
-        PrivateMounts = true;
-        SystemCallFilter = [ ];
-        RestrictAddressFamilies = [
-          "AF_INET"
-          "AF_INET6"
-        ];
-      };
-
-      hardening = {
-        enable = true;
-      };
+    environment = {
+      HOME = "/var/lib/mbsync";
     };
+
+    path = [ pkgs.isync ];
+
+    serviceConfig = {
+      Type = "oneshot";
+      StateDirectory = "mbsync";
+      User = "mbsync";
+      Group = "mail";
+      UMask = 0007;
+
+      LoadCredential = [
+        "config:${config.sops.templates."mbsync/mbsyncrc".path}"
+      ];
+
+      EnvironmentFile = [ config.sops.templates."mbsync/env".path ];
+
+      # Hardening
+      ReadWritePaths = [
+        archiveDir
+        trashDir
+      ];
+      PrivateMounts = true;
+      SystemCallFilter = [ ];
+      RestrictAddressFamilies = [
+        "AF_INET"
+        "AF_INET6"
+      ];
+    };
+
+    hardening = {
+      enable = true;
+    };
+  };
 in
 {
   systemd = {
@@ -108,23 +103,35 @@ in
       };
     };
 
-    services.mbsync = mkService {
-      description = "Mail synchronization using mbsync";
-      script = prelude + ''
-        mbsync_retry --all
-      '';
-    };
+    services.mbsync = lib.mkMerge [
+      commonService
+      {
+        description = "Mail synchronization using mbsync";
+        conflicts = [ "mbsync-prune.service" ];
 
-    services.mbsync-prune = mkService {
-      description = "Expire the Trash mirrors and permanently delete the expired mail on the server";
-      after = [ "restic-backups-mail.service" ];
+        script = prelude + ''
+          mbsync_retry --all
+        '';
+      }
+    ];
 
-      script = prelude + ''
-        mbsync_retry --all --noop --expunge-near
+    services.mbsync-prune = lib.mkMerge [
+      commonService
+      {
+        description = "Expire the Trash mirrors and permanently delete the expired mail on the server";
+        after = [ "restic-backups-mail.service" ];
+        conflicts = [ "mbsync.service" ];
 
-        find ${trashDir} \( -path '*/cur/*' -o -path '*/new/*' \) -type f -mtime +30 -delete
-        mbsync_retry --push-gone --expunge-far trash
-      '';
-    };
+        script =
+          prelude
+          + ''
+            mbsync_retry --all --noop --expunge-near
+          ''
+          + lib.optionalString hasTrashMirror ''
+            find ${trashDir} \( -path '*/cur/*' -o -path '*/new/*' \) -type f -mtime +30 -delete
+            mbsync_retry --push-gone --expunge-far trash
+          '';
+      }
+    ];
   };
 }
