@@ -69,11 +69,6 @@ let
         trashDir
       ];
       PrivateMounts = true;
-      SystemCallFilter = [ ];
-      RestrictAddressFamilies = [
-        "AF_INET"
-        "AF_INET6"
-      ];
     };
 
     hardening = {
