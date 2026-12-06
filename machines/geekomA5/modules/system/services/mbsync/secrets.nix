@@ -89,16 +89,14 @@ let
   trashChannels = lib.concatMap (a: lib.optional a.account.trash "${a.email}-trash") resolved;
 
   sections =
-    (lib.concatMap (
-      a:
-      [
-        "# Account ${a.email} start"
-        (mkAccount a)
-      ]
-      ++ lib.optional (a.account.patterns != null) (mkArchive a)
-      ++ lib.optional a.account.trash (mkTrash a)
-      ++ [ "# Account ${a.email} end\n" ]
-    ) resolved)
+    (map (a: ''
+      ### Account ${a.email} start ###
+      ${mkAccount a}
+      ${lib.optionalString (a.account.patterns != null) (mkArchive a)}
+      ${lib.optionalString a.account.trash (mkTrash a)}
+      ### Account ${a.email} end ###
+
+    '') resolved)
     ++ lib.optional (trashChannels != [ ]) ''
       Group trash
       Channels ${lib.concatStringsSep " " trashChannels}
