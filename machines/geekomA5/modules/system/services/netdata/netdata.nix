@@ -1,5 +1,4 @@
 {
-  inputs,
   config,
   pkgs,
   pkgs-unstable,
@@ -14,9 +13,6 @@ let
   cfgCerts = config.security.acme.certs;
 in
 {
-  disabledModules = [ "services/monitoring/netdata.nix" ];
-  imports = [ "${inputs.nixpkgs-unstable}/nixos/modules/services/monitoring/netdata.nix" ];
-
   config = lib.mkMerge [
     {
       custom.services.caddy.hosts.netdata = {

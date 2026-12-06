@@ -1,5 +1,4 @@
 {
-  inputs,
   config,
   systemdLib,
   networkingLib,
@@ -10,9 +9,6 @@ let
   portsCfg = config.custom.networking.ports.tcp.papra;
 in
 {
-  disabledModules = [ "services/web-apps/papra.nix" ];
-  imports = [ "${inputs.nixpkgs-unstable}/nixos/modules/services/web-apps/papra.nix" ];
-
   custom = {
     networking.ports.tcp.papra = {
       port = 33000;
