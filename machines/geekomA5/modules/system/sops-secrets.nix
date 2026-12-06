@@ -207,8 +207,8 @@ let
         "mbsync/accounts/${account}/imap" = { };
       };
 
-      # 5 accounts: email_1, email_2, ...
-      accounts = lib.map (i: "email_${toString i}") (lib.range 1 5);
+      # Multiple accounts: email_1, email_2, ...
+      accounts = lib.map (i: "email_${toString i}") (lib.range 1 6);
     in
     mapMergeAttrsList mkSecret accounts;
 
