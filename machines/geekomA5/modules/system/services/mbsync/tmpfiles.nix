@@ -10,6 +10,7 @@ let
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "archive"
+    "trash"
   ];
 
   foldersToSetPermissions = [

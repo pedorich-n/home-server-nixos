@@ -8,6 +8,7 @@
 }:
 let
   archiveDir = storageLib.storePath "mail/archive";
+  trashDir = storageLib.storePath "mail/trash";
 
   mkService =
     {
@@ -33,6 +34,10 @@ let
       script = ''
         set -u
 
+        for email in $ACCOUNTS; do
+          mkdir -p "${archiveDir}/$email" "${trashDir}/$email"
+        done
+
         attempts=3
         delay=60
         attempt=1
@@ -57,11 +62,16 @@ let
         UMask = 0007; # Directories created with 770, files with 660
 
         LoadCredential = [
-          "config:${config.sops.templates."mbsyncrc".path}"
+          "config:${config.sops.templates."mbsync/mbsyncrc".path}"
         ];
 
+        EnvironmentFile = [ config.sops.templates."mbsync/env".path ];
+
         # Hardening
-        ReadWritePaths = [ archiveDir ];
+        ReadWritePaths = [
+          archiveDir
+          trashDir
+        ];
         PrivateMounts = true;
         SystemCallFilter = [ ];
         RestrictAddressFamilies = [
