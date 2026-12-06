@@ -1,11 +1,11 @@
 {
   config,
   lib,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 let
-  package = pkgs-unstable.restic;
+  package = pkgs.restic;
 
   mkEveryDayAt = time: "*-*-* ${time}";
 in

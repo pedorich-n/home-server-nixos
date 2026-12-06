@@ -18,8 +18,6 @@
       "/etc/initrd/ssh/ssh_host_ed25519_key"
     ];
     systemd = {
-      enable = true;
-
       network.networks."10-uplink" = config.systemd.network.networks."10-uplink";
     };
   };

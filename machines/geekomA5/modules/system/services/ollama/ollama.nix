@@ -1,6 +1,6 @@
 {
   config,
-  pkgs-unstable,
+  pkgs,
   storageLib,
   ...
 }:
@@ -21,7 +21,7 @@ in
 
   services.ollama = {
     enable = true;
-    package = pkgs-unstable.ollama-cpu;
+    package = pkgs.ollama-cpu;
 
     host = "0.0.0.0";
     port = portsCfg.port;

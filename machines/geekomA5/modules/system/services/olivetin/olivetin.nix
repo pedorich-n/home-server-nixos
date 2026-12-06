@@ -3,7 +3,6 @@
   config,
   lib,
   pkgs,
-  pkgs-unstable,
   ...
 }:
 let
@@ -42,7 +41,7 @@ in
 
   services.olivetin = {
     enable = true;
-    package = pkgs-unstable.olivetin-3k;
+    package = pkgs.olivetin-3k;
 
     path = [
       config.systemd.package

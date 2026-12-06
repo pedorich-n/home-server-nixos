@@ -4,9 +4,6 @@
   pkgs,
   ...
 }:
-let
-  mkDefaultIfInitrd = attr: lib.mkIf config.boot.initrd.systemd.enable (lib.mkOverride 950 attr);
-in
 {
   boot.initrd = {
     supportedFilesystems = {
@@ -27,8 +24,6 @@ in
     systemd = {
       emergencyAccess = lib.mkDefault true;
 
-      network.enable = mkDefaultIfInitrd true;
-
       initrdBin = with pkgs; [
         bashInteractive
         curlMinimal
@@ -39,7 +34,7 @@ in
     };
 
     services.resolved = {
-      enable = mkDefaultIfInitrd true;
+      enable = lib.mkDefault true;
     };
 
     network.ssh = lib.mkMerge [

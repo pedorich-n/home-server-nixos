@@ -1,6 +1,6 @@
 {
   config,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 {
@@ -12,7 +12,7 @@
 
   services.tailscale = {
     enable = true;
-    package = pkgs-unstable.tailscale;
+    package = pkgs.tailscale;
     authKeyFile = config.sops.secrets."tailscale/oauth_clients/server/secret".path;
     authKeyParameters = {
       ephemeral = false;

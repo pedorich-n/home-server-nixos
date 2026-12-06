@@ -1,5 +1,4 @@
 {
-  inputs,
   config,
   pkgs,
   pkgs-unstable,
@@ -38,9 +37,6 @@ let
   };
 in
 {
-  disabledModules = [ "services/web-servers/rustfs.nix" ];
-  imports = [ "${inputs.nixpkgs-unstable}/nixos/modules/services/web-servers/rustfs.nix" ];
-
   custom.networking.ports.tcp.rustfs = {
     port = 45100;
     openFirewall = false;

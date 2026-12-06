@@ -35,19 +35,24 @@
     avahi = {
       enable = true;
       nssmdns4 = true;
-      publish = {
-        enable = true;
-        userServices = true;
-      };
-      reflector = true;
 
-      # Avahi doesn't support prefix matching for interfaces.
-      # There are multiple podmanX interfaces in my systemd, but because they are dynamic, it's impossible to know which ones are available at build time
-      # Since non-existent interfaces are ignored, it's easiest to just list list "enough" interfaces here
-      allowInterfaces = [
-        "enp2s0"
-      ]
-      ++ lib.map (idx: "podman${builtins.toString idx}") (lib.lists.range 0 10);
+      settings = {
+        reflector.enable-reflector = true;
+
+        # Avahi doesn't support prefix matching for interfaces.
+        # There are multiple podmanX interfaces in my systemd, but because they are dynamic, it's impossible to know which ones are available at build time
+        # Since non-existent interfaces are ignored, it's easiest to just list list "enough" interfaces here
+        server.allow-interfaces = [
+          "enp2s0"
+        ]
+        ++ lib.map (idx: "podman${toString idx}") (lib.lists.range 0 10);
+
+        publish = {
+          disable-publishing = false;
+          disable-user-service-publishing = false;
+          publish-addresses = true;
+        };
+      };
     };
   };
 }

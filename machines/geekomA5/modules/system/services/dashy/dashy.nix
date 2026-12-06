@@ -2,11 +2,11 @@
   config,
   autheliaLib,
   networkingLib,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 let
-  dashy-static = pkgs-unstable.callPackage ./_dashy-static.nix {
+  dashy-static = pkgs.callPackage ./_dashy-static.nix {
     inherit networkingLib autheliaLib;
   };
 in

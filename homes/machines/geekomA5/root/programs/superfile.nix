@@ -1,13 +1,13 @@
 {
   config,
   lib,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 {
   programs.superfile = {
     enable = true;
-    package = pkgs-unstable.superfile;
+    package = pkgs.superfile;
   };
 
   home.shellAliases = lib.mkIf config.programs.superfile.enable {
