@@ -1,10 +1,13 @@
 {
   config,
   lib,
+  storageLib,
   ...
 }:
 let
   accounts = config.custom.mail.mbsyncAccounts;
+  archiveDir = storageLib.storePath "mail/archive";
+  trashDir = storageLib.storePath "mail/trash";
 
   resolved = lib.mapAttrsToList (name: account: {
     email = config.sops.placeholder."mbsync/accounts/${name}/email";
@@ -38,8 +41,8 @@ let
       MaildirStore ${email}-local
       SubFolders Verbatim
       # The trailing "/" is important
-      Path /mnt/store/mail/archive/${email}/
-      Inbox /mnt/store/mail/archive/${email}/Inbox
+      Path ${archiveDir}/${email}/
+      Inbox ${archiveDir}/${email}/Inbox
 
       Channel ${email}
       Far :${email}-remote:
@@ -66,8 +69,8 @@ let
       MaildirStore ${email}-trash-local
       SubFolders Verbatim
       # The trailing "/" is important
-      Path /mnt/store/mail/trash/${email}/
-      Inbox /mnt/store/mail/trash/${email}/Inbox
+      Path ${trashDir}/${email}/
+      Inbox ${trashDir}/${email}/Inbox
 
       Channel ${email}-trash
       Far :${email}-remote:
