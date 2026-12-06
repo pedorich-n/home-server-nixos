@@ -28,7 +28,7 @@ mbsync --push-gone --expunge-far trash
 ```
 
 - The first deletes local archive copies deleted upstream (`--noop` uploads nothing);
-- The second deletes local mail after 30 days;
+- The second deletes local mail older than 30 days;
 - The third deletes on the server — the only command that writes remote, and only for `trash` group.
 
 The 30-day clock starts when messages first appear in `trash`.
@@ -36,5 +36,5 @@ The 30-day clock starts when messages first appear in `trash`.
 ## Recovery
 
 - The Trash mirror keeps deleted mail for 30 days. It is pull-only, so restoring
-  means re-appending the message (webmail, or a one-off `mbsync --push`).
+  means re-appending the message with webmail or IMAP to the desired folder.
 - Restic backs up `/mnt/store/mail` with roughly three months of retention.
