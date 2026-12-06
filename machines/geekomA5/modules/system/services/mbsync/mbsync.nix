@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs,
   systemdLib,
   storageLib,
@@ -10,15 +9,42 @@ let
   archiveDir = storageLib.storePath "mail/archive";
   trashDir = storageLib.storePath "mail/trash";
 
+  prelude = ''
+    # mbsync requires the MaildirStore root of every channel to exist.
+    for email in $ACCOUNTS; do
+      mkdir -p "${archiveDir}/$email" "${trashDir}/$email"
+    done
+
+    # Network glitches make mbsync fail the whole run.
+    # Retry a couple of times so transient errors don't surface as a failed unit.
+    mbsync_retry() {
+      attempt=1
+      attempts=3
+      delay=60
+
+      while ! mbsync --config "''${CREDENTIALS_DIRECTORY}/config" --verbose "$@"; do
+        if [ "$attempt" -ge "$attempts" ]; then
+          echo "mbsync failed after $attempts attempts" >&2
+          return 1
+        fi
+
+        echo "mbsync attempt $attempt/$attempts failed, retrying in ''${delay}s" >&2
+        sleep "$delay"
+        attempt=$((attempt + 1))
+      done
+    }
+  '';
+
   mkService =
     {
       description,
-      extraArgs ? [ ],
+      script,
+      after ? [ ],
     }:
     {
-      inherit description;
+      inherit description script;
 
-      after = [ "network-online.target" ];
+      after = [ "network-online.target" ] ++ after;
       wants = [ "network-online.target" ];
 
       unitConfig = systemdLib.writableMountConditions [ storageLib.store ];
@@ -29,37 +55,12 @@ let
 
       path = [ pkgs.isync ];
 
-      # Network glitches make mbsync fail the whole run.
-      # Retry a couple of times so transient errors don't surface as a failed unit.
-      script = ''
-        set -u
-
-        for email in $ACCOUNTS; do
-          mkdir -p "${archiveDir}/$email" "${trashDir}/$email"
-        done
-
-        attempts=3
-        delay=60
-        attempt=1
-
-        while ! mbsync --all --config "''${CREDENTIALS_DIRECTORY}/config" --verbose "$@"; do
-          if [ "$attempt" -ge "$attempts" ]; then
-            echo "mbsync failed after $attempts attempts" >&2
-            exit 1
-          fi
-
-          echo "mbsync attempt $attempt/$attempts failed, retrying in ''${delay}s" >&2
-          sleep "$delay"
-          attempt=$((attempt + 1))
-        done
-      '';
-      scriptArgs = lib.concatStringsSep " " extraArgs;
-
       serviceConfig = {
         Type = "oneshot";
         StateDirectory = "mbsync";
+        User = "mbsync";
         Group = "mail";
-        UMask = 0007; # Directories created with 770, files with 660
+        UMask = 0007;
 
         LoadCredential = [
           "config:${config.sops.templates."mbsync/mbsyncrc".path}"
@@ -82,13 +83,10 @@ let
 
       hardening = {
         enable = true;
-        dynamicUser = true;
       };
     };
 in
 {
-  users.groups.mail = { };
-
   systemd = {
     timers.mbsync = {
       description = "Timer for mbsync";
@@ -100,26 +98,32 @@ in
       };
     };
 
-    timers.mbsync-expunge = {
-      description = "Timer for the deferred mbsync expunge";
+    timers.mbsync-prune = {
+      description = "Timer for the mbsync Trash expiry";
       wantedBy = [ "timers.target" ];
 
       timerConfig = {
-        OnCalendar = "Sun *-*-* 04:05:00"; # Every Sunday 04:05
+        OnCalendar = "*-*-* 03:50:00"; # Daily, after the mail backup
         Persistent = true;
       };
     };
 
     services.mbsync = mkService {
       description = "Mail synchronization using mbsync";
+      script = prelude + ''
+        mbsync_retry --all
+      '';
     };
 
-    services.mbsync-expunge = mkService {
-      description = "Permanently remove locally archived mail deleted on the server";
-      extraArgs = [
-        "--noop"
-        "--expunge-near"
-      ];
+    services.mbsync-prune = mkService {
+      description = "Expire the Trash mirrors and permanently delete the expired mail on the server";
+      after = [ "restic-backups-mail.service" ];
+
+      script = prelude + ''
+        find ${trashDir} \( -path '*/cur/*' -o -path '*/new/*' \) -type f -mtime +30 -delete
+        mbsync_retry --all --noop --expunge-near
+        mbsync_retry --push-gone --expunge-far trash
+      '';
     };
   };
 }

@@ -18,6 +18,7 @@ let
   ];
 
   rule = {
+    user = config.users.users.mbsync.name;
     group = config.users.groups.mail.name;
     mode = "0770";
   };

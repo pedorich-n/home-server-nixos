@@ -17,6 +17,8 @@
         gid = 950;
       };
 
+      mail = { };
+
       fuse = { };
 
       tomb = { };
@@ -51,6 +53,11 @@
         extraGroups = [
           "podman"
         ];
+      };
+
+      mbsync = {
+        isSystemUser = true;
+        group = "mail";
       };
     };
   };
