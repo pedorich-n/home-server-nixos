@@ -87,8 +87,6 @@ in
   services = {
     authelia.instances.main = {
       enable = true;
-      # Unstable is currently broken. See https://github.com/NixOS/nixpkgs/issues/571789
-      # package = pkgs-unstable.authelia;
       package = pkgs.authelia;
 
       secrets = {
