@@ -120,8 +120,9 @@ in
       after = [ "restic-backups-mail.service" ];
 
       script = prelude + ''
-        find ${trashDir} \( -path '*/cur/*' -o -path '*/new/*' \) -type f -mtime +30 -delete
         mbsync_retry --all --noop --expunge-near
+
+        find ${trashDir} \( -path '*/cur/*' -o -path '*/new/*' \) -type f -mtime +30 -delete
         mbsync_retry --push-gone --expunge-far trash
       '';
     };
