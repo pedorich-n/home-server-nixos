@@ -1,39 +1,53 @@
 {
   config,
   lib,
+  storageLib,
   ...
 }:
 let
+  accounts = config.custom.mail.mbsyncAccounts;
+  archiveDir = storageLib.storePath "mail/archive";
+  trashDir = storageLib.storePath "mail/trash";
 
-  mkMbsyncEntry =
+  resolved = lib.mapAttrsToList (name: account: {
+    email = config.sops.placeholder."mbsync/accounts/${name}/email";
+    inherit name account;
+  }) accounts;
+
+  mkAccount =
     {
+      email,
       account,
-      patterns ? [ "*" ],
-      tlsType ? "IMAPS",
+      name,
     }:
-    let
-      email = config.sops.placeholder."mbsync/accounts/${account}/email";
-    in
     ''
       IMAPAccount ${email}
-      Host ${config.sops.placeholder."mbsync/accounts/${account}/imap"}
+      Host ${config.sops.placeholder."mbsync/accounts/${name}/imap"}
       User ${email}
-      Pass ${config.sops.placeholder."mbsync/accounts/${account}/password"}
-      TLSType ${tlsType}
+      Pass ${config.sops.placeholder."mbsync/accounts/${name}/password"}
+      TLSType ${account.tlsType}
 
       IMAPStore ${email}-remote
       Account ${email}
+    '';
 
+  mkArchive =
+    {
+      email,
+      account,
+      ...
+    }:
+    ''
       MaildirStore ${email}-local
       SubFolders Verbatim
       # The trailing "/" is important
-      Path /mnt/store/mail/archive/${email}/
-      Inbox /mnt/store/mail/archive/${email}/Inbox
+      Path ${archiveDir}/${email}/
+      Inbox ${archiveDir}/${email}/Inbox
 
       Channel ${email}
       Far :${email}-remote:
       Near :${email}-local:
-      Patterns ${lib.concatStringsSep " " patterns}
+      Patterns ${lib.concatStringsSep " " account.patterns}
       # Automatically create missing mailboxes locally
       Create Near
       # Never delete mail locally
@@ -46,38 +60,56 @@ let
       SyncState *
     '';
 
-  gmailSettings = {
-    # Gmail exposes every message once per label plus once in All Mail, so syncing
-    # the label folders duplicates the whole archive. All Mail is the complete
-    # non-spam, non-trash set (it includes Inbox and Sent Mail), so sync only it.
-    # NOTE: the "[Gmail]" prefix is localized by the account's UI language.
-    patterns = [ ''"[Gmail]/All Mail"'' ];
-  };
+  mkTrash =
+    {
+      email,
+      ...
+    }:
+    ''
+      MaildirStore ${email}-trash-local
+      SubFolders Verbatim
+      # The trailing "/" is important
+      Path ${trashDir}/${email}/
+      Inbox ${trashDir}/${email}/Inbox
 
-  purelymailSettings = {
-    # Everything except the server's junk and trash folders.
-    patterns = [
-      "*"
-      "INBOX"
-      "!Junk"
-      "!Trash"
-    ];
-    tlsType = "STARTTLS";
-  };
+      Channel ${email}-trash
+      Far :${email}-remote:
+      Near :${email}-trash-local:
+      Patterns Trash
+      # Automatically create missing mailboxes locally
+      Create Near
+      # The only remote deletion is mbsync-prune's --push-gone
+      Sync Pull
+      Expunge None
+      # No CopyArrivalDate: the local file mtime records when the message entered
+      # Trash, which is the grace period clock for mbsync-prune.
+      SyncState *
+    '';
 
-  accounts = [
-    (gmailSettings // { account = "email_1"; })
-    (gmailSettings // { account = "email_2"; })
-    (gmailSettings // { account = "email_3"; })
-    (purelymailSettings // { account = "email_4"; })
-    (purelymailSettings // { account = "email_5"; })
-  ];
+  trashChannels = lib.concatMap (a: lib.optional a.account.trash "${a.email}-trash") resolved;
+
+  sections =
+    (map (a: ''
+      ### Account ${a.email} start ###
+      ${mkAccount a}
+      ${lib.optionalString (a.account.patterns != null) (mkArchive a)}
+      ${lib.optionalString a.account.trash (mkTrash a)}
+      ### Account ${a.email} end ###
+
+    '') resolved)
+    ++ lib.optional (trashChannels != [ ]) ''
+      Group trash
+      Channels ${lib.concatStringsSep " " trashChannels}
+    '';
 in
 {
-  sops.templates = {
-    "mbsyncrc" = {
-      content = lib.concatMapStringsSep "\n\n" mkMbsyncEntry accounts;
-    };
+  sops.templates."mbsync/mbsyncrc" = {
+    content = lib.concatStringsSep "\n" sections;
   };
 
+  sops.templates."mbsync/env" = {
+    content = ''
+      ACCOUNTS="${lib.concatStringsSep " " (map (a: a.email) resolved)}"
+    '';
+  };
 }

@@ -207,8 +207,7 @@ let
         "mbsync/accounts/${account}/imap" = { };
       };
 
-      # 5 accounts: email_1, email_2, ...
-      accounts = lib.map (i: "email_${toString i}") (lib.range 1 5);
+      accounts = builtins.attrNames config.custom.mail.mbsyncAccounts;
     in
     mapMergeAttrsList mkSecret accounts;
 

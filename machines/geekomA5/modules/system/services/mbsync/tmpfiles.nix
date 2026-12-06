@@ -10,6 +10,7 @@ let
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     "archive"
+    "trash"
   ];
 
   foldersToSetPermissions = [
@@ -17,6 +18,7 @@ let
   ];
 
   rule = {
+    user = config.users.users.mbsync.name;
     group = config.users.groups.mail.name;
     mode = "0770";
   };
