@@ -3,6 +3,8 @@
   ...
 }:
 {
+  # See also
+  #LINK - shared-modules/nixos/common/core/system/environment/packages.nix
   environment.systemPackages = with pkgs; [
     # Hardware inventory / partitioning
     lshw
@@ -16,12 +18,8 @@
 
     # Transfer
     rsync
-    curl
-    wget
 
     # Diagnostics (handy for emergency recovery / network debugging)
-    htop
-    bind # dig, host, nslookup
     nmap
   ];
 }

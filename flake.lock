@@ -273,12 +273,16 @@
         "nixpkgs": [
           "nixpkgs-unstable"
         ],
-        "nur": "nur",
+        "nur": [
+          "nur"
+        ],
         "otto-light-theme": "otto-light-theme",
         "otto-theme": "otto-theme",
         "plasma-manager": "plasma-manager",
         "rust-overlay": [],
-        "sops-nix": "sops-nix",
+        "sops-nix": [
+          "sops-nix"
+        ],
         "systems": [
           "systems"
         ],
@@ -286,11 +290,11 @@
         "zsh-tab-title": "zsh-tab-title"
       },
       "locked": {
-        "lastModified": 1796041517,
-        "narHash": "sha256-KlVQ6J9yKCybimmE+OxxP8Td4K29/i5txyqgLXFEhbM=",
+        "lastModified": 1796481309,
+        "narHash": "sha256-aTw8uNi2HavC68GHcyDMCpVMVLUdbcmPdcnng8IJVuc=",
         "ref": "refs/heads/main",
-        "rev": "9e19937da5c9c06b9f8cf5e6e80d4a8ec5c769ed",
-        "revCount": 607,
+        "rev": "ab021ac59dcfaf1a7a92cd47e2fb4fc3fe63ecef",
+        "revCount": 612,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config"
@@ -303,11 +307,11 @@
     "home-manager-config-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1794017704,
-        "narHash": "sha256-TaPwK4cNrAFw5Rt6RxAK5CiqxCQQRQ947E6N2G+qc2Q=",
+        "lastModified": 1794368218,
+        "narHash": "sha256-P6UoSjEdW5Rj7Qej1sCrWn7StPyVs1XdcYX3QXK245Q=",
         "ref": "refs/heads/main",
-        "rev": "09c1184004c670ad0a42855ab3b39d5024bd52f6",
-        "revCount": 11,
+        "rev": "cc53b4890f30252f88574d2e29fbc5c917437559",
+        "revCount": 12,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config-secrets"
       },
@@ -428,31 +432,6 @@
       }
     },
     "nur": {
-      "inputs": {
-        "flake-parts": [
-          "home-manager-config",
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "home-manager-config",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793525891,
-        "narHash": "sha256-1c5bwCbm1daTb2rVXWNA1OsHFIy8HQ5Mt71gYpOP0aI=",
-        "owner": "nix-community",
-        "repo": "NUR",
-        "rev": "d7b54980a9eabc6b1d29f638f03f82a97e0889b7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "NUR",
-        "type": "github"
-      }
-    },
-    "nur_2": {
       "inputs": {
         "flake-parts": [
           "flake-parts"
@@ -637,38 +616,17 @@
         "nix-minecraft": "nix-minecraft",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "nur": "nur_2",
+        "nur": "nur",
         "playit-nixos-module": "playit-nixos-module",
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
         "quadlet-nix": "quadlet-nix",
-        "sops-nix": "sops-nix_2",
+        "sops-nix": "sops-nix",
         "systems": "systems",
         "uv2nix": "uv2nix"
       }
     },
     "sops-nix": {
-      "inputs": {
-        "nixpkgs": [
-          "home-manager-config",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793052255,
-        "narHash": "sha256-Y/JIHTnMlOabDfyaSBubWGLDIVGihLEUuoMhFvQKaDo=",
-        "owner": "Mic92",
-        "repo": "sops-nix",
-        "rev": "60182817ee048ac94b4c68ea76d5ef2e8aac730d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Mic92",
-        "repo": "sops-nix",
-        "type": "github"
-      }
-    },
-    "sops-nix_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-unstable"

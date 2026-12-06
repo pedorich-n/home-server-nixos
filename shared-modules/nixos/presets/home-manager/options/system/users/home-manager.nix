@@ -24,10 +24,15 @@ let
   hmForUser =
     username:
     let
-      path = "${flake}/homes/${username}";
+      paths = [
+        "${flake}/homes/${username}"
+        "${flake}/homes/machines/${config.custom.machineName}/${username}"
+      ];
+
+      existingPaths = builtins.filter builtins.pathExists paths;
     in
-    lib.throwIfNot (builtins.pathExists path) "User '${username}' doesn't have a HomeManager config defined!" {
-      imports = flake.lib.loaders.listFilesRecursively { src = path; };
+    lib.throwIf (existingPaths == [ ]) "User '${username}' doesn't have a HomeManager config defined!" {
+      imports = lib.concatMap (path: flake.lib.loaders.listFilesRecursively { src = path; }) existingPaths;
     };
 
   enabledHmUsers = lib.foldl' (acc: user: acc // { ${user} = hmForUser user; }) { } config.custom.users.homeManagerUsers;

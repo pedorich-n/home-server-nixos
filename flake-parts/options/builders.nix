@@ -38,6 +38,7 @@ let
             inherit flake custom-packages-overlay;
           };
 
+          custom.machineName = name;
           networking.hostName = lib.mkDefault name;
         }
       ]
