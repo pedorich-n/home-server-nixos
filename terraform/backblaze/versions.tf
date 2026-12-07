@@ -7,7 +7,7 @@ terraform {
 
     b2 = {
       source  = "Backblaze/b2"
-      version = "~> 0.14"
+      version = "~> 0.15"
     }
 
     onepassword = {
