@@ -34,10 +34,10 @@ version = '1.7.23'
 versioning = 'semver'
 
 [homeassistant]
-digest = 'sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847'
+digest = 'sha256:c9919da0a62f34530d1c640e15c4ec145e86360e22c30d6c55fb59304824f6b6'
 image = 'homeassistant/home-assistant'
 registry = 'docker.io'
-version = '2026.11.3'
+version = '2026.12.0'
 versioning = 'regex:^(?<major>\d{4})\.(?<minor>\d+)\.(?<patch>\d+)$'
 
 [immich-machine-learning]
@@ -83,7 +83,7 @@ version = 'v0.8.9'
 versioning = 'semver'
 
 [librechat-mongodb]
-digest = 'sha256:747773029b84309981a3624a1af64ffc8c4d792283cc0834f26fe01fc6d28b34'
+digest = 'sha256:a387ca714af4a646dc05ae2006998315875726f93be45fe83be5f7076b636afa'
 image = 'library/mongo'
 registry = 'docker.io'
 version = '8.3.17'
@@ -111,24 +111,24 @@ version = '0.6.0'
 versioning = 'semver'
 
 [multiscrobbler]
-digest = 'sha256:24a3047e6e34788e64bee652ee3a44dd17b13a2786c13e0a9cede96f54b3ac6d'
+digest = 'sha256:1af623231a300fa00fc8b563ab7aa4944e44618d8a822b03cbf123413b866f3a'
 image = 'foxxmd/multi-scrobbler'
 registry = 'ghcr.io'
-version = '0.21.4'
+version = '0.21.5'
 versioning = 'semver'
 
 [n8n]
-digest = 'sha256:ef1beab04097e3200cc9a595b23ae98aa8922da6b1ee63908482eaae139ab0df'
+digest = 'sha256:ee7b3e874b0e178087d9533c72b07d5d96faa8ebd0cb920f762ad9d75dcbbd08'
 image = 'n8nio/n8n'
 registry = 'docker.io'
-version = '2.50.6'
+version = '2.50.8'
 versioning = 'semver'
 
 [n8n-runners]
-digest = 'sha256:5b20dbff5c63dc3d8690631ac649fbda0047ed0513400b4d2424e93260035bf6'
+digest = 'sha256:8393f061d696d233d6f09e6fdd5a31cb669cdc9bc215945f159c82d5cecced41'
 image = 'n8nio/runners'
 registry = 'docker.io'
-version = '2.50.6'
+version = '2.50.8'
 versioning = 'semver'
 
 [shelfmark]
@@ -139,10 +139,10 @@ version = 'v1.8.0'
 versioning = 'semver'
 
 [trawl]
-digest = 'sha256:0d999d9685f46cbb2483da43d8468e3395bc044b64552cf199bce4dd70dc42d0'
+digest = 'sha256:b052df764fddc3ad83df897a1d325343157669bc810fe58570f8f916a26f9937'
 image = 'germondai/trawl'
 registry = 'ghcr.io'
-version = '1.12.0'
+version = '1.13.0'
 versioning = 'semver'
 
 [qbittorrent]
@@ -154,10 +154,10 @@ versioning = 'regex:^v?(?<major>5)\.(?<minor>2)\.(?<patch>\d+)?$'
 # Looks like the versioning scheme was different in the past, because there are tags like 20.04.1, which with semver comparison would be considered newer than 5.1.2.
 
 [searxng]
-digest = 'sha256:dbc1c8537d6f646625b3ac65df115ace2abf707cf2ff3dec19166cda32a8b32a'
+digest = 'sha256:64f0f6704d451030105159e37ed0fc68facbdddfd94bed09efefaf63ea99353a'
 image = 'searxng/searxng'
 registry = 'docker.io'
-version = '2026.12.1-6438ff578'
+version = '2026.12.6-fb4f59582'
 versioning = 'regex:^(?<major>\d{4})\.(?<minor>\d{1,2})\.(?<patch>\d{1,2})-(?<build>[a-z0-9]+)$'
 
 [trek]
