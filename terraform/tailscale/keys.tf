@@ -1,10 +1,3 @@
-locals {
-  oauth_clients = {
-    server = tailscale_oauth_client.server
-    initrd = tailscale_oauth_client.initrd
-  }
-}
-
 resource "tailscale_oauth_client" "server" {
   depends_on = [
     tailscale_acl.acl
@@ -13,18 +6,6 @@ resource "tailscale_oauth_client" "server" {
   scopes      = ["auth_keys"]
   tags = [
     local.tags.server,
-    local.tags.ssh
-  ]
-}
-
-resource "tailscale_oauth_client" "initrd" {
-  depends_on = [
-    tailscale_acl.acl
-  ]
-  description = "Client to issue Auth Keys for Initrd"
-  scopes      = ["auth_keys"]
-  tags = [
-    local.tags.initrd,
     local.tags.ssh
   ]
 }

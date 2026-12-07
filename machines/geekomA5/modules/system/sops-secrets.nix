@@ -372,8 +372,6 @@ in
 
         "tailscale/oauth_clients/server/id" = { };
         "tailscale/oauth_clients/server/secret" = { };
-        "tailscale/oauth_clients/initrd/id" = { };
-        "tailscale/oauth_clients/initrd/secret" = { };
 
         "renovate/github_app_private_key" = {
           sopsFile = sopsFilePathFor "renovate/github_renovate_app.pem";
