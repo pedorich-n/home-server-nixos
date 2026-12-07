@@ -42,8 +42,8 @@
     },
     {
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["mauriceboe/trek"],
-      "sourceUrl": "https://github.com/liketrek/TREK"
+      "matchPackageNames": ["germondai/trawl"],
+      "sourceUrl": "https://github.com/germondai/trawl"
     },
     {
       "matchDatasources": ["docker"],
