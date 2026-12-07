@@ -21,18 +21,4 @@
       network.networks."10-uplink" = config.systemd.network.networks."10-uplink";
     };
   };
-
-  custom.boot.initrd.network.tailscale = {
-    enable = true;
-
-    authKeyFile = config.sops.secrets."tailscale/oauth_clients/initrd/secret".path;
-    authKeyParameters = {
-      ephemeral = true;
-    };
-
-    extraUpFlags = [
-      "--ssh"
-      "--advertise-tags=tag:ssh,tag:initramfs"
-    ];
-  };
 }
