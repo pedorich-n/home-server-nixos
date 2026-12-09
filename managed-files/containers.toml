@@ -6,7 +6,7 @@ version = 'v3.14.0'
 versioning = 'semver'
 
 [airtrail-postgresql]
-digest = 'sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71'
+digest = 'sha256:4239b4eefbca93fc6c8acc998198c6fdccfdf74d1c05f4aebf882998bdc01411'
 image = 'library/postgres'
 registry = 'docker.io'
 version = '18.7-alpine'
@@ -34,10 +34,10 @@ version = '1.7.23'
 versioning = 'semver'
 
 [homeassistant]
-digest = 'sha256:c9919da0a62f34530d1c640e15c4ec145e86360e22c30d6c55fb59304824f6b6'
+digest = 'sha256:fabc5f84d03dec802ed41cf744f6b66440d5b02a93ab5760d30e6b18d0abd630'
 image = 'homeassistant/home-assistant'
 registry = 'docker.io'
-version = '2026.12.0'
+version = '2026.12.1'
 versioning = 'regex:^(?<major>\d{4})\.(?<minor>\d+)\.(?<patch>\d+)$'
 
 [immich-machine-learning]
@@ -83,10 +83,10 @@ version = 'v0.8.9'
 versioning = 'semver'
 
 [librechat-mongodb]
-digest = 'sha256:a387ca714af4a646dc05ae2006998315875726f93be45fe83be5f7076b636afa'
+digest = 'sha256:19ff07e5287e53fda5f44b72880109fda006d97f3120f512b10af9ccbf6c2b77'
 image = 'library/mongo'
 registry = 'docker.io'
-version = '8.3.17'
+version = '8.3.18'
 versioning = 'regex:^v?(?<major>8)\.(?<minor>\d+)\.(?<patch>\d+)?$'
 
 [librechat-rag]
@@ -111,10 +111,10 @@ version = '0.6.0'
 versioning = 'semver'
 
 [multiscrobbler]
-digest = 'sha256:1af623231a300fa00fc8b563ab7aa4944e44618d8a822b03cbf123413b866f3a'
+digest = 'sha256:9da35f8806a737ff9027c8aaf04c43f166c83ac93ce3fd62a9be44ab7c705dd5'
 image = 'foxxmd/multi-scrobbler'
 registry = 'ghcr.io'
-version = '0.21.5'
+version = '0.21.6'
 versioning = 'semver'
 
 [n8n]
