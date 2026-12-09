@@ -1,7 +1,4 @@
 [[roles]]
-name = "watchdog"
-routes = [
-  "GET /v1/publicip/ip",
-  "GET /v1/vpn/status",
-]
 auth = "none"
+name = "watchdog"
+routes = ["GET /v1/publicip/ip", "GET /v1/vpn/status"]

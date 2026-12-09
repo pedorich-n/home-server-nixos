@@ -6,20 +6,20 @@
   },
   "customManagers": [
     {
-      "customType": "regex",
+      "customType": "jsonata",
+      "fileFormat": "toml",
       "description": "Docker containers from a TOML file",
       "managerFilePatterns": ["/^managed-files/containers\\.toml$/"],
       "matchStrings": [
-        "\\[(?<depName>[^\\]]+)\\][^\\[]*?digest = '(?<currentDigest>[^']+)'[^\\[]*?image = '(?<packageName>[^']+)'[^\\[]*?registry = '(?<registry>[^']+)'[^\\[]*?version = '(?<currentValue>[^']+)'[^\\[]*?versioning = '(?<versioning>[^']+)'"
+        "$each(function($v, $k) { {\"depName\": $k, \"packageName\": $v.image, \"registryUrl\": \"https://\" & ($v.registry = \"docker.io\" ? \"index.docker.io\" : $v.registry), \"currentValue\": $v.version, \"currentDigest\": $v.digest, \"versioning\": $v.versioning} })"
       ],
-      "datasourceTemplate": "docker",
-      "registryUrlTemplate": "https://{{#if (equals registry 'docker.io')}}index.docker.io{{else}}{{registry}}{{/if}}"
+      "datasourceTemplate": "docker"
     },
     {
       "customType": "jsonata",
-      "fileFormat": "json",
-      "description": "MCP servers from a JSON file",
-      "managerFilePatterns": ["/^managed-files/mcp-servers\\.json$/"],
+      "fileFormat": "toml",
+      "description": "MCP servers from a TOML file",
+      "managerFilePatterns": ["/^managed-files/mcp-servers\\.toml$/"],
       "matchStrings": [
         "$each(function($v, $k) { { \"depName\": $k, \"packageName\": $v.package , \"currentValue\": $v.version,  \"datasource\": $v.datasource,  \"versioning\": $v.versioning } })"
       ]
@@ -37,7 +37,7 @@
       "groupName": "All MCP servers",
       "groupSlug": "all-mcp-servers",
       "description": "Group all MCP servers together",
-      "matchFileNames": ["managed-files/mcp-servers.json"],
+      "matchFileNames": ["managed-files/mcp-servers.toml"],
       "separateMultipleMajor": true
     },
     {

@@ -73,7 +73,7 @@ in
           package
           version
           ;
-      }) (lib.importJSON "${flake}/managed-files/mcp-servers.json");
+      }) (lib.importTOML "${flake}/managed-files/mcp-servers.toml");
     };
 
   };

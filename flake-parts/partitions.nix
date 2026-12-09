@@ -64,6 +64,11 @@
               typos = {
                 configFile = "typos.toml";
               };
+
+              taplo = {
+                enable = true;
+                settings.formatting.reorder_keys = true;
+              };
             };
           };
         };
