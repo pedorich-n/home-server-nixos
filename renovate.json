@@ -6,14 +6,14 @@
   },
   "customManagers": [
     {
-      "customType": "regex",
+      "customType": "jsonata",
+      "fileFormat": "toml",
       "description": "Docker containers from a TOML file",
       "managerFilePatterns": ["/^managed-files/containers\\.toml$/"],
       "matchStrings": [
-        "\\[(?<depName>[^\\]]+)\\][^\\[]*?digest = '(?<currentDigest>[^']+)'[^\\[]*?image = '(?<packageName>[^']+)'[^\\[]*?registry = '(?<registry>[^']+)'[^\\[]*?version = '(?<currentValue>[^']+)'[^\\[]*?versioning = '(?<versioning>[^']+)'"
+        "$each(function($v, $k) { {\"depName\": $k, \"packageName\": $v.image, \"registryUrl\": \"https://\" & ($v.registry = \"docker.io\" ? \"index.docker.io\" : $v.registry), \"currentValue\": $v.version, \"currentDigest\": $v.digest, \"versioning\": $v.versioning} })"
       ],
-      "datasourceTemplate": "docker",
-      "registryUrlTemplate": "https://{{#if (equals registry 'docker.io')}}index.docker.io{{else}}{{registry}}{{/if}}"
+      "datasourceTemplate": "docker"
     },
     {
       "customType": "jsonata",
