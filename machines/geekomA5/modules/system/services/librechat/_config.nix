@@ -94,27 +94,6 @@ writers.writeYAML "librechat.yaml" {
       };
     };
 
-    LLMSandbox = {
-      command = "uvx";
-      args = [
-        "--from"
-        "${mcpServersCfg.llm_sandbox.package}[mcp-podman]==${mcpServersCfg.llm_sandbox.version}"
-        "python3"
-        "-m"
-        "llm_sandbox.mcp_server.server"
-      ];
-      iconPath = "https://img.icons8.com/?size=128&id=16230";
-      env = {
-        BACKEND = "podman";
-        DOCKER_HOST = "unix:///run/podman.sock";
-        COMMIT_CONTAINER = "false";
-        SANDBOX_CAP_DROP = "ALL";
-        SANDBOX_PRIVILEGED = "false";
-        SANDBOX_MEMORY = "4g";
-        SANDBOX_CPU_COUNT = "4";
-      };
-    };
-
     N8N = {
       command = "npx";
       iconPath = mkDashboardIconUrl "n8n";
@@ -145,14 +124,6 @@ writers.writeYAML "librechat.yaml" {
       requiresOAuth = false;
     };
 
-    Time = {
-      command = "uvx";
-      iconPath = "https://img.icons8.com/?size=128&id=423";
-      args = [
-        (mkPackageWithVersionFor "time")
-      ];
-    };
-
     Trek = {
       type = "streamable-http";
       url = "${networkingLib.mkLocalUrl "trek"}/mcp";
@@ -163,7 +134,7 @@ writers.writeYAML "librechat.yaml" {
     Trawl = {
       type = "streamable-http";
       url = "${networkingLib.mkLocalUrl "trawl"}/mcp";
-      iconPath = "https://raw.githubusercontent.com/germondai/trawl/4a1a3fcfb/apps/docs/public/logo-light.svg";
+      iconPath = mkDashboardIconUrl "trawl";
       requiresOAuth = false;
     };
   };

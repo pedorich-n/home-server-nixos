@@ -5,12 +5,6 @@
     "version": "2026.11.27",
     "versioning": "pep440"
   },
-  "llm_sandbox": {
-    "datasource": "pypi",
-    "package": "llm-sandbox",
-    "version": "0.3.46",
-    "versioning": "semver"
-  },
   "n8n": {
     "datasource": "npm",
     "package": "n8n-mcp",
@@ -22,11 +16,5 @@
     "package": "mcp-nixos",
     "version": "3.1.1",
     "versioning": "semver"
-  },
-  "time": {
-    "datasource": "pypi",
-    "package": "mcp-server-time",
-    "version": "2026.11.27",
-    "versioning": "pep440"
   }
 }
