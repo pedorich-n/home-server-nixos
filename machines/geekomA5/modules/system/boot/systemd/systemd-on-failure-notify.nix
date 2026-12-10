@@ -9,7 +9,7 @@ in
 {
   sops.templates.${filename}.file = pkgs.writers.writeYAML filename {
     urls = [
-      config.sops.placeholder."apprise/urls/telegram"
+      config.sops.placeholder."apprise/urls/telegram_systemd"
     ];
   };
 

@@ -339,7 +339,8 @@ in
 
     secrets = lib.mkMerge [
       {
-        "apprise/urls/telegram" = { };
+        "apprise/urls/telegram_systemd" = { };
+        "apprise/urls/telegram_fs_scrub" = { };
 
         "home-automation/homeassistant_secrets.yaml" = {
           sopsFile = sopsFilePathFor "home-automation/homeassistant_secrets.yaml";
