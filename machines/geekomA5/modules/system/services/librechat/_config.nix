@@ -68,9 +68,11 @@ writers.writeYAML "librechat.yaml" {
   };
 
   mcpSettings = {
-    allowedDomains = [
-      (networkingLib.mkLocalDomain "*")
-      "host.containers.internal" # Host machine from within Podman containers
+    allowedAddresses = map (service: "${networkingLib.mkLocalDomain service}:443") [
+      "grist"
+      "searxng"
+      "trek"
+      "trawl"
     ];
   };
 
