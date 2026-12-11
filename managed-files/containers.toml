@@ -139,10 +139,10 @@ version = 'v1.8.0'
 versioning = 'semver'
 
 [trawl]
-digest = 'sha256:b052df764fddc3ad83df897a1d325343157669bc810fe58570f8f916a26f9937'
+digest = 'sha256:b8e63a34a6c726866c76a0475c66b8c3ee0e78286195f9af83054c2f8ad7d3e9'
 image = 'germondai/trawl'
 registry = 'ghcr.io'
-version = '1.13.0'
+version = '2.0.0'
 versioning = 'semver'
 
 [qbittorrent]
