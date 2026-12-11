@@ -9,7 +9,7 @@ let
   mkPackageWithVersionFor = name: "${mcpServersCfg.${name}.package}@${mcpServersCfg.${name}.version}";
 in
 writers.writeYAML "librechat.yaml" {
-  version = "1.2.1";
+  version = "1.3.19";
   cache = true;
 
   interface = {
@@ -68,9 +68,11 @@ writers.writeYAML "librechat.yaml" {
   };
 
   mcpSettings = {
-    allowedDomains = [
-      (networkingLib.mkLocalDomain "*")
-      "host.containers.internal" # Host machine from within Podman containers
+    allowedAddresses = map (service: "${networkingLib.mkLocalDomain service}:443") [
+      "grist"
+      "searxng"
+      "trek"
+      "trawl"
     ];
   };
 
