@@ -22,6 +22,7 @@ resource "b2_application_key" "managed_keys" {
 
   key_name = "${each.key}-restic"
   capabilities = [
+    # keep-sorted start
     "deleteFiles",
     "listBuckets",
     "listFiles",
@@ -35,6 +36,7 @@ resource "b2_application_key" "managed_keys" {
     "writeBucketNotifications",
     "writeBucketReplications",
     "writeFiles"
+    # keep-sorted end
   ]
 
   bucket_ids = [
