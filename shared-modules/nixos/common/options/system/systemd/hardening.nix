@@ -30,6 +30,7 @@
           config.serviceConfig = lib.mkIf cfg.enable (
             lib.mkMerge [
               {
+                # keep-sorted start block=yes
                 AmbientCapabilities = lib.mkDefault [ ];
                 CapabilityBoundingSet = lib.mkDefault "";
                 LockPersonality = lib.mkDefault true;
@@ -59,6 +60,7 @@
                   "@system-service"
                   "~@privileged"
                 ];
+                # keep-sorted end
               }
               (lib.mkIf cfg.dynamicUser {
                 DynamicUser = lib.mkDefault true;

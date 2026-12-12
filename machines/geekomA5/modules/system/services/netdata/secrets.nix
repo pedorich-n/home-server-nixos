@@ -86,6 +86,7 @@ in
         update_every = 30;
         autodetection_retry = 15;
         jobs = [
+          # keep-sorted start block=yes
           {
             name = "Airtrail";
             url = "${networkingLib.mkLocalUrl "airtrail"}/api/ping";
@@ -97,10 +98,6 @@ in
           {
             name = "Authelia";
             url = "${networkingLib.mkLocalUrl "authelia"}/api/health";
-          }
-          {
-            name = "Librechat";
-            url = "${networkingLib.mkLocalUrl "chat"}/health";
           }
           {
             name = "Forgejo";
@@ -134,12 +131,16 @@ in
             url = "${networkingLib.mkLocalUrl "koito"}/apis/web/v1/health";
           }
           {
-            name = "Lidarr";
-            url = "${networkingLib.mkLocalUrl "lidarr"}/ping";
-          }
-          {
             name = "LLDAP";
             url = "${networkingLib.mkLocalUrl "lldap"}/health";
+          }
+          {
+            name = "Librechat";
+            url = "${networkingLib.mkLocalUrl "chat"}/health";
+          }
+          {
+            name = "Lidarr";
+            url = "${networkingLib.mkLocalUrl "lidarr"}/ping";
           }
           {
             name = "Mousehole";
@@ -164,10 +165,6 @@ in
           {
             name = "Prowlarr";
             url = "${networkingLib.mkLocalUrl "prowlarr"}/ping";
-          }
-          {
-            name = "qBittorrent";
-            url = "${networkingLib.mkLocalUrl "qbittorrent"}/api/v2/app/buildInfo";
           }
           {
             name = "Radarr";
@@ -201,6 +198,11 @@ in
             name = "Trek";
             url = "${networkingLib.mkLocalUrl "trek"}/api/health";
           }
+          {
+            name = "qBittorrent";
+            url = "${networkingLib.mkLocalUrl "qbittorrent"}/api/v2/app/buildInfo";
+          }
+          # keep-sorted end
           # Zigbee2MQTT doesn't have any meaningful healthcheck endpoints
         ];
       };

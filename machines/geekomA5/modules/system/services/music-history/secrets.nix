@@ -10,6 +10,7 @@ let
 
   artistRenames = {
     # Spotify name -> MusicBrainz name
+    # keep-sorted start
     "Aquarium" = "Аквариум";
     "DakhaBrakha" = "ДахаБраха";
     "Kino" = "Кино";
@@ -28,6 +29,7 @@ let
     "[Би-2]" = "Би-2";
     "И Друг Мой Грузовик..." = "...и Друг Мой Грузовик";
     "Морэ & Рэльсы" = "МОРЭ&РЭЛЬСЫ";
+    # keep-sorted end
   };
 
   mkRenameRule = source: target: {
@@ -102,25 +104,7 @@ in
         };
 
         sources = [
-          {
-            name = "Spotify";
-            enable = true;
-            type = "spotify";
-            id = "spotify";
-            data = {
-              clientId = config.sops.placeholder."music-history/multiscrobbler/spotify/client_id";
-              clientSecret = config.sops.placeholder."music-history/multiscrobbler/spotify/client_secret";
-              redirectUri = "${networkingLib.mkLocalUrl "multiscrobbler"}/callback";
-            };
-            clients = [
-              "koito"
-              "listenbrainz"
-            ];
-            options = {
-              scrobbleBacklog = true;
-              playTransform = defaultPlayTransform;
-            };
-          }
+          # keep-sorted start block=yes
           {
             name = "Jellyfin";
             enable = true;
@@ -140,6 +124,26 @@ in
               playTransform = defaultPlayTransform;
             };
           }
+          {
+            name = "Spotify";
+            enable = true;
+            type = "spotify";
+            id = "spotify";
+            data = {
+              clientId = config.sops.placeholder."music-history/multiscrobbler/spotify/client_id";
+              clientSecret = config.sops.placeholder."music-history/multiscrobbler/spotify/client_secret";
+              redirectUri = "${networkingLib.mkLocalUrl "multiscrobbler"}/callback";
+            };
+            clients = [
+              "koito"
+              "listenbrainz"
+            ];
+            options = {
+              scrobbleBacklog = true;
+              playTransform = defaultPlayTransform;
+            };
+          }
+          # keep-sorted end
         ];
 
         clientDefaults = {
@@ -152,6 +156,7 @@ in
         };
 
         clients = [
+          # keep-sorted start block=yes
           {
             name = "Koito";
             enable = true;
@@ -164,7 +169,6 @@ in
               url = networkingLib.mkLocalUrl "koito";
             };
           }
-
           {
             name = "LastFM";
             enable = true;
@@ -177,7 +181,6 @@ in
               redirectUri = "${networkingLib.mkLocalUrl "multiscrobbler"}/lastfm/callback";
             };
           }
-
           {
             name = "ListenBrainz";
             enable = true;
@@ -189,6 +192,7 @@ in
               username = config.sops.placeholder."music-history/multiscrobbler/listenbrainz/username";
             };
           }
+          # keep-sorted end
         ];
 
         transformers = [
