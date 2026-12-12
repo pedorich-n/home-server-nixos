@@ -7,7 +7,7 @@ versioning = 'pep440'
 [n8n]
 datasource = 'npm'
 package = 'n8n-mcp'
-version = '2.103.2'
+version = '2.107.0'
 versioning = 'semver'
 
 [nixos]
