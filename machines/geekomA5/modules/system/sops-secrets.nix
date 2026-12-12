@@ -66,56 +66,43 @@ let
   autheliaSecrets =
     let
       secrets = [
+        # keep-sorted start
         "authelia/jwt_secret"
-        "authelia/session_secret"
-        "authelia/storage_encryption_key"
-        "authelia/redis/password"
-
-        "authelia/smtp/username"
-        "authelia/smtp/password"
-
-        "authelia/oidc/hmac_secret"
-
+        "authelia/oidc/airtrail/client_id"
+        "authelia/oidc/airtrail/client_secret_hashed"
         "authelia/oidc/audiobookshelf/client_id"
         "authelia/oidc/audiobookshelf/client_secret_hashed"
-
-        "authelia/oidc/grist/client_id"
-        "authelia/oidc/grist/client_secret_hashed"
-
-        "authelia/oidc/homeassistant/client_id"
-        "authelia/oidc/homeassistant/client_secret_hashed"
-
-        "authelia/oidc/immich/client_id"
-        "authelia/oidc/immich/client_secret_hashed"
-
-        "authelia/oidc/jellyfin/client_id"
-        "authelia/oidc/jellyfin/client_secret_hashed"
-
-        "authelia/oidc/librechat/client_id"
-        "authelia/oidc/librechat/client_secret_hashed"
-
-        "authelia/oidc/shelfmark/client_id"
-        "authelia/oidc/shelfmark/client_secret_hashed"
-
         "authelia/oidc/forgejo/client_id"
         "authelia/oidc/forgejo/client_secret_hashed"
-
-        "authelia/oidc/trek/client_id"
-        "authelia/oidc/trek/client_secret_hashed"
-
+        "authelia/oidc/grist/client_id"
+        "authelia/oidc/grist/client_secret_hashed"
+        "authelia/oidc/hmac_secret"
+        "authelia/oidc/homeassistant/client_id"
+        "authelia/oidc/homeassistant/client_secret_hashed"
+        "authelia/oidc/immich/client_id"
+        "authelia/oidc/immich/client_secret_hashed"
+        "authelia/oidc/jellyfin/client_id"
+        "authelia/oidc/jellyfin/client_secret_hashed"
+        "authelia/oidc/librechat/client_id"
+        "authelia/oidc/librechat/client_secret_hashed"
         "authelia/oidc/olivetin/client_id"
         "authelia/oidc/olivetin/client_secret_hashed"
         "authelia/oidc/olivetin/client_secret_raw"
-
-        "authelia/oidc/airtrail/client_id"
-        "authelia/oidc/airtrail/client_secret_hashed"
-
-        "authelia/oidc/safebucket/client_id"
-        "authelia/oidc/safebucket/client_secret_hashed"
-
         "authelia/oidc/papra/client_id"
         "authelia/oidc/papra/client_secret_hashed"
         "authelia/oidc/papra/client_secret_raw"
+        "authelia/oidc/safebucket/client_id"
+        "authelia/oidc/safebucket/client_secret_hashed"
+        "authelia/oidc/shelfmark/client_id"
+        "authelia/oidc/shelfmark/client_secret_hashed"
+        "authelia/oidc/trek/client_id"
+        "authelia/oidc/trek/client_secret_hashed"
+        "authelia/redis/password"
+        "authelia/session_secret"
+        "authelia/smtp/password"
+        "authelia/smtp/username"
+        "authelia/storage_encryption_key"
+        # keep-sorted end
       ];
 
       mkSecret = secret: {
@@ -140,37 +127,32 @@ let
   lldapSecrets =
     let
       secrets = [
-        "lldap/key_seed"
+        # keep-sorted start
         "lldap/jwt_secret"
-
-        "lldap/users/admin/username"
+        "lldap/key_seed"
         "lldap/users/admin/email"
         "lldap/users/admin/password"
-
-        "lldap/users/authelia/username"
+        "lldap/users/admin/username"
         "lldap/users/authelia/email"
         "lldap/users/authelia/password"
-
-        "lldap/users/jellyfin/username"
+        "lldap/users/authelia/username"
         "lldap/users/jellyfin/email"
         "lldap/users/jellyfin/password"
-
-        "lldap/users/radicale/username"
+        "lldap/users/jellyfin/username"
         "lldap/users/radicale/email"
         "lldap/users/radicale/password"
-
-        "lldap/users/user_1/username"
+        "lldap/users/radicale/username"
+        "lldap/users/service_jksv/email"
+        "lldap/users/service_jksv/password"
+        "lldap/users/service_jksv/username"
+        "lldap/users/service_radicale_holidays/email"
+        "lldap/users/service_radicale_holidays/password"
+        "lldap/users/service_radicale_holidays/username"
         "lldap/users/user_1/displayname"
         "lldap/users/user_1/email"
         "lldap/users/user_1/password"
-
-        "lldap/users/service_jksv/username"
-        "lldap/users/service_jksv/email"
-        "lldap/users/service_jksv/password"
-
-        "lldap/users/service_radicale_holidays/username"
-        "lldap/users/service_radicale_holidays/email"
-        "lldap/users/service_radicale_holidays/password"
+        "lldap/users/user_1/username"
+        # keep-sorted end
       ];
 
       mkSecret = secret: {
@@ -339,9 +321,16 @@ in
 
     secrets = lib.mkMerge [
       {
-        "apprise/urls/telegram_systemd" = { };
+        # keep-sorted start block=yes
+        "anki-sync-server/users/user_1/password" = { };
         "apprise/urls/telegram_fs_scrub" = { };
-
+        "apprise/urls/telegram_systemd" = { };
+        "forgejo-mirror-seeder/forgejo_token" = { };
+        "forgejo-mirror-seeder/github_token" = { };
+        "forgejo-mirror-seeder/repos.json" = {
+          sopsFile = sopsFilePathFor "forgejo-mirror-seeder/repos_json.txt";
+          format = "binary";
+        };
         "home-automation/homeassistant_secrets.yaml" = {
           sopsFile = sopsFilePathFor "home-automation/homeassistant_secrets.yaml";
           owner = config.users.users.user.name;
@@ -352,33 +341,35 @@ in
           sopsFile = sopsFilePathFor "home-automation/zigbee2mqtt_secrets.yaml";
           key = "";
         };
-
+        "homeassistant/api/key" = { };
         "immich/api/immich-go/key" = { };
-
+        "jellyfin/api/restic_key" = { };
         "mosquitto/users/homeassistant/password" = { };
-        "mosquitto/users/zigbee2mqtt/password" = { };
         "mosquitto/users/iot-device/password" = { };
         "mosquitto/users/observer/password" = { };
-
-        "music-history/multiscrobbler/koito/username" = { };
+        "mosquitto/users/zigbee2mqtt/password" = { };
+        "music-history/multiscrobbler/jellyfin/api_key" = { };
+        "music-history/multiscrobbler/jellyfin/username" = { };
         "music-history/multiscrobbler/koito/api_key" = { };
-        "music-history/multiscrobbler/spotify/client_id" = { };
-        "music-history/multiscrobbler/spotify/client_secret" = { };
+        "music-history/multiscrobbler/koito/username" = { };
         "music-history/multiscrobbler/lastfm/api_key" = { };
         "music-history/multiscrobbler/lastfm/secret" = { };
-        "music-history/multiscrobbler/jellyfin/username" = { };
-        "music-history/multiscrobbler/jellyfin/api_key" = { };
-        "music-history/multiscrobbler/listenbrainz/username" = { };
         "music-history/multiscrobbler/listenbrainz/api_key" = { };
-
-        "tailscale/oauth_clients/server/id" = { };
-        "tailscale/oauth_clients/server/secret" = { };
-
+        "music-history/multiscrobbler/listenbrainz/username" = { };
+        "music-history/multiscrobbler/spotify/client_id" = { };
+        "music-history/multiscrobbler/spotify/client_secret" = { };
+        "playit/secret" = {
+          sopsFile = sopsFilePathFor "playit/secret.toml";
+          format = "binary";
+        };
+        "radarr/api/key" = { };
         "renovate/github_app_private_key" = {
           sopsFile = sopsFilePathFor "renovate/github_renovate_app.pem";
           format = "binary";
         };
-
+        "sonarr/api/key" = { };
+        "tailscale/oauth_clients/server/id" = { };
+        "tailscale/oauth_clients/server/secret" = { };
         "telegram-airtable-lessons/calendar_loader.toml" = {
           sopsFile = sopsFilePathFor "telegram-airtable-lessons/calendar_loader.toml";
           format = "binary";
@@ -391,27 +382,7 @@ in
           owner = config.users.users.user.name;
           group = config.users.users.user.group;
         };
-
-        "playit/secret" = {
-          sopsFile = sopsFilePathFor "playit/secret.toml";
-          format = "binary";
-        };
-
-        "jellyfin/api/restic_key" = { };
-
-        "sonarr/api/key" = { };
-        "radarr/api/key" = { };
-        "homeassistant/api/key" = { };
-
-        "anki-sync-server/users/user_1/password" = { };
-
-        "forgejo-mirror-seeder/github_token" = { };
-        "forgejo-mirror-seeder/forgejo_token" = { };
-
-        "forgejo-mirror-seeder/repos.json" = {
-          sopsFile = sopsFilePathFor "forgejo-mirror-seeder/repos_json.txt";
-          format = "binary";
-        };
+        # keep-sorted end
       }
       osUserPasswords
       envSecrets
