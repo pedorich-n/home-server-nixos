@@ -174,6 +174,16 @@ in
         };
 
         clients = [
+          # keep-sorted start block=yes by_regex=['name = "([^"]+)"']
+          (mkOidcProviderPrivate {
+            name = "airtrail";
+            redirectUris = [
+              "${networkingLib.mkLocalUrl "airtrail"}/login"
+            ];
+            extraArgs = {
+              token_endpoint_auth_method = "client_secret_post";
+            };
+          })
           (mkOidcProviderPrivate {
             name = "audiobookshelf";
             redirectUris = [
@@ -189,14 +199,37 @@ in
               ];
             };
           })
-
+          (mkOidcProviderPublic {
+            name = "dashy";
+            id = "dashy";
+            redirectUris = [
+              (networkingLib.mkLocalUrl "dashy")
+            ];
+            extraArgs = {
+              claims_policy = "dashy";
+              scopes = defaultScopes ++ [
+                "roles"
+              ];
+            };
+          })
+          (mkOidcProviderPrivate {
+            name = "forgejo";
+            redirectUris = [
+              "${networkingLib.mkLocalUrl "git"}/user/oauth2/authelia/callback"
+            ];
+            extraArgs = {
+              claims_policy = "ssh_public_key";
+              scopes = defaultScopes ++ [
+                "ssh_public_key"
+              ];
+            };
+          })
           (mkOidcProviderPrivate {
             name = "grist";
             redirectUris = [
               "${networkingLib.mkLocalUrl "grist"}/oauth2/callback"
             ];
           })
-
           (mkOidcProviderPrivate {
             name = "homeassistant";
             redirectUris = [
@@ -206,7 +239,6 @@ in
               token_endpoint_auth_method = "client_secret_post";
             };
           })
-
           (mkOidcProviderPrivate {
             name = "immich";
             redirectUris = [
@@ -222,7 +254,6 @@ in
               ];
             };
           })
-
           (mkOidcProviderPrivate {
             name = "librechat";
             redirectUris = [
@@ -236,51 +267,6 @@ in
               ];
             };
           })
-
-          (mkOidcProviderPrivate {
-            name = "shelfmark";
-            redirectUris = [
-              "${networkingLib.mkLocalUrl "shelfmark"}/api/auth/oidc/callback"
-            ];
-          })
-
-          (mkOidcProviderPrivate {
-            name = "forgejo";
-            redirectUris = [
-              "${networkingLib.mkLocalUrl "git"}/user/oauth2/authelia/callback"
-            ];
-            extraArgs = {
-              claims_policy = "ssh_public_key";
-              scopes = defaultScopes ++ [
-                "ssh_public_key"
-              ];
-            };
-          })
-
-          (mkOidcProviderPublic {
-            name = "dashy";
-            id = "dashy";
-            redirectUris = [
-              (networkingLib.mkLocalUrl "dashy")
-            ];
-            extraArgs = {
-              claims_policy = "dashy";
-              scopes = defaultScopes ++ [
-                "roles"
-              ];
-            };
-          })
-
-          (mkOidcProviderPrivate {
-            name = "trek";
-            redirectUris = [
-              "${networkingLib.mkLocalUrl "trek"}/api/auth/oidc/callback"
-            ];
-            extraArgs = {
-              token_endpoint_auth_method = "client_secret_post";
-            };
-          })
-
           (mkOidcProviderPrivate {
             name = "olivetin";
             redirectUris = [
@@ -293,27 +279,6 @@ in
               ];
             };
           })
-
-          (mkOidcProviderPrivate {
-            name = "airtrail";
-            redirectUris = [
-              "${networkingLib.mkLocalUrl "airtrail"}/login"
-            ];
-            extraArgs = {
-              token_endpoint_auth_method = "client_secret_post";
-            };
-          })
-
-          (mkOidcProviderPrivate {
-            name = "safebucket";
-            redirectUris = [
-              "${networkingLib.mkUrl "safebucket"}/api/v1/auth/providers/authelia/callback"
-            ];
-            extraArgs = {
-              token_endpoint_auth_method = "client_secret_post";
-            };
-          })
-
           (mkOidcProviderPrivate {
             name = "papra";
             redirectUris = [
@@ -323,6 +288,31 @@ in
               token_endpoint_auth_method = "client_secret_post";
             };
           })
+          (mkOidcProviderPrivate {
+            name = "safebucket";
+            redirectUris = [
+              "${networkingLib.mkUrl "safebucket"}/api/v1/auth/providers/authelia/callback"
+            ];
+            extraArgs = {
+              token_endpoint_auth_method = "client_secret_post";
+            };
+          })
+          (mkOidcProviderPrivate {
+            name = "shelfmark";
+            redirectUris = [
+              "${networkingLib.mkLocalUrl "shelfmark"}/api/auth/oidc/callback"
+            ];
+          })
+          (mkOidcProviderPrivate {
+            name = "trek";
+            redirectUris = [
+              "${networkingLib.mkLocalUrl "trek"}/api/auth/oidc/callback"
+            ];
+            extraArgs = {
+              token_endpoint_auth_method = "client_secret_post";
+            };
+          })
+          # keep-sorted end
         ];
       };
     };

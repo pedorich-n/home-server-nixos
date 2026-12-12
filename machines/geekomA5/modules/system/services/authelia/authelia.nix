@@ -23,6 +23,7 @@ let
     });
 
   adminApps = [
+    # keep-sorted start
     "lidarr"
     "mousehole"
     "multiscrobbler"
@@ -34,9 +35,11 @@ let
     "shelfmark"
     "sonarr"
     "zigbee2mqtt"
+    # keep-sorted end
   ];
 
   regularApps = [
+    # keep-sorted start
     "airtrail"
     "audiobookshelf"
     "dashy"
@@ -48,6 +51,7 @@ let
     "papra"
     "safebucket"
     "shelfmark"
+    # keep-sorted end
   ];
 
   serviceApps = [
