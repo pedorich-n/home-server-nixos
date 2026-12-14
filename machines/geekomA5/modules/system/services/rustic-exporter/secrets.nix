@@ -22,7 +22,6 @@ let
   excludedBackups = {
     # These services have been retired, so they have no new snapshots.
     # But for archival purposes they're still listed in the secrets and configs.
-    maloja = true;
     paperless = true;
     obsidian-couchdb = true;
   };
