@@ -1,8 +1,8 @@
 [airtrail-server]
-digest = 'sha256:69ef0a421d6a5f99c06d04ea6b66445a5d1261dd533d6efe3bd8bc3e2dfd018f'
+digest = 'sha256:1642c69f4966ec08e5231be92919ae8407c91f7dee389da71b5e9b461943fac7'
 image = 'johly/airtrail'
 registry = 'docker.io'
-version = 'v3.14.0'
+version = 'v3.15.0'
 versioning = 'semver'
 
 [airtrail-postgresql]
@@ -13,10 +13,10 @@ version = '18.7-alpine'
 versioning = 'docker'
 
 [audiobookshelf]
-digest = 'sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3'
+digest = 'sha256:2a75a62a6f03133ec03a9464f925269fb97c9ccc2d044a469641d79297cf10ed'
 image = 'advplyr/audiobookshelf'
 registry = 'ghcr.io'
-version = '2.38.0'
+version = '2.39.0'
 versioning = 'semver'
 
 [gluetun]
@@ -118,17 +118,17 @@ version = '0.21.7'
 versioning = 'semver'
 
 [n8n]
-digest = 'sha256:e6d17232954915cb69d6dbba17286bdb108a427ea31e550e0dc17dbb4f0f6f14'
+digest = 'sha256:247e0f7c001c5e7bf3ec5bec22ee0cd265250342fb37ca5f8529bd700cb19444'
 image = 'n8nio/n8n'
 registry = 'docker.io'
-version = '3.6.2'
+version = '3.6.3'
 versioning = 'semver'
 
 [n8n-runners]
-digest = 'sha256:a0c4fe39928da81c825a90d34efba1973e6d0f1a886014f023e60992a267f81c'
+digest = 'sha256:f2375ba2bf4d84592245beea6ac7dfc7804a48abd2e889981cca8f81b869ca55'
 image = 'n8nio/runners'
 registry = 'docker.io'
-version = '3.6.2'
+version = '3.6.3'
 versioning = 'semver'
 
 [shelfmark]
@@ -154,10 +154,10 @@ versioning = 'regex:^v?(?<major>5)\.(?<minor>2)\.(?<patch>\d+)?$'
 # Looks like the versioning scheme was different in the past, because there are tags like 20.04.1, which with semver comparison would be considered newer than 5.1.2.
 
 [searxng]
-digest = 'sha256:67af0a37a3c4e391971a4926940070a1716b28100922ca4275e759d650391c9e'
+digest = 'sha256:d48dcf140e2ab93a253f4ecf68dde0eff4b358e7ca411b255827a5b3063b3fb2'
 image = 'searxng/searxng'
 registry = 'docker.io'
-version = '2026.12.11-810901eb5'
+version = '2026.12.12-782b59810'
 versioning = 'regex:^(?<major>\d{4})\.(?<minor>\d{1,2})\.(?<patch>\d{1,2})-(?<build>[a-z0-9]+)$'
 
 [trek]
