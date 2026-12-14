@@ -23,7 +23,6 @@ let
     # These services have been retired, so they have no new snapshots.
     # But for archival purposes they're still listed in the secrets and configs.
     paperless = true;
-    obsidian-couchdb = true;
   };
   resticBackups = lib.filter (backup: !excludedBackups.${backup} or false) (lib.attrNames config.services.restic.backups);
 in
