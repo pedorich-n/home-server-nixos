@@ -440,6 +440,7 @@ in
             inherit (containerLib.containerIds) PUID PGID;
             CWA_WATCH_MODE = "poll";
           };
+          environmentFiles = [ config.sops.secrets."data-library/calibre_web_automated.env".path ];
           volumes = [
             (mkMappedVolumeForCwa {
               hostPath = "${storeRoot}/cwa/config";
