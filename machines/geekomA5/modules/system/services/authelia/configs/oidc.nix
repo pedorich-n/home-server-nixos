@@ -199,6 +199,12 @@ in
               ];
             };
           })
+          (mkOidcProviderPrivate {
+            name = "cwa";
+            redirectUris = [
+              "${networkingLib.mkLocalUrl "cwa"}/login/generic/authorized"
+            ];
+          })
           (mkOidcProviderPublic {
             name = "dashy";
             id = "dashy";

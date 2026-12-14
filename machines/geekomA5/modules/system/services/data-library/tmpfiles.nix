@@ -12,6 +12,8 @@ let
     "audiobookshelf/config"
     "audiobookshelf/metadata"
 
+    "cwa/config"
+
     "prowlarr/config"
 
     "mousehole"

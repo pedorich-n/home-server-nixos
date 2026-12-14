@@ -113,6 +113,12 @@ in
           order = 5;
           dir = "music";
         };
+        books = {
+          name = "books";
+          priority = -100;
+          order = 6;
+          dir = "books";
+        };
       };
 
       servers = {
