@@ -28,8 +28,6 @@ let
 
   portsCfg = config.custom.networking.ports.tcp;
 
-  cwaUpstream = "http://127.0.0.1:${portsCfg.cwa.portStr}";
-
   # CWA's s6 init runs as root, chowns its volumes, and then drops permissions to PUID/GUID.
   # So we need to idmap volumes for both users
   mkMappedVolumeForCwa =
@@ -127,8 +125,8 @@ in
           }
         ];
       };
-      cwa = {
-        upstream = cwaUpstream;
+      cwa = rec {
+        upstream = "http://127.0.0.1:${portsCfg.cwa.portStr}";
         extraConfig = ''
           # CWA trusts Remote-User once reverse-proxy auth is on, so a client must never set it
           request_header -Remote-User
@@ -141,7 +139,7 @@ in
             import forward-auth-authelia-basic
             # OPDS only falls back to the proxy header when no Authorization header is present
             request_header -Authorization
-            reverse_proxy ${cwaUpstream}
+            reverse_proxy ${upstream}
           }
         '';
       };
@@ -382,8 +380,6 @@ in
 
             INGEST_DIR = "/data/ingest/books";
             CALIBRE_WEB_URL = networkingLib.mkLocalUrl "cwa";
-            # CWA's ingest folder takes flat files and lays out the library itself, so
-            # books are renamed here but never organized into folders (and not hardlinked).
             FILE_ORGANIZATION = "rename";
             TEMPLATE_RENAME = "{Author} - {Title} ({Year})";
 
