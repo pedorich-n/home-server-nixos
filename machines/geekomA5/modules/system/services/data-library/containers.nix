@@ -28,6 +28,42 @@ let
 
   portsCfg = config.custom.networking.ports.tcp;
 
+  cwaUpstream = "http://127.0.0.1:${portsCfg.cwa.portStr}";
+
+  # CWA's s6 init runs as root, chowns its volumes, and then drops permissions to PUID/GUID.
+  # So we need to idmap volumes for both users
+  mkMappedVolumeForCwa =
+    {
+      hostPath,
+      containerPath,
+      hostGroup,
+    }:
+    containerLib.mkIdMappedVolume {
+      inherit hostPath containerPath;
+
+      uidMappings = [
+        {
+          idNamespace = 0;
+          idHost = config.users.users.nobody.uid;
+        }
+        {
+          idNamespace = containerLib.containerIds.uid;
+          idHost = config.users.users.user.uid;
+        }
+      ];
+
+      gidMappings = [
+        {
+          idNamespace = 0;
+          idHost = config.users.groups.${config.users.users.nobody.group}.gid;
+        }
+        {
+          idNamespace = containerLib.containerIds.gid;
+          idHost = hostGroup;
+        }
+      ];
+    };
+
   # Set in AirVPN client area settings
   vpnForwardedPort = 48445;
 in
@@ -58,6 +94,10 @@ in
         port = 31300;
         openFirewall = false;
       };
+      cwa = {
+        port = 31700;
+        openFirewall = false;
+      };
     };
 
     services.caddy.hosts = {
@@ -86,6 +126,24 @@ in
             auth = null;
           }
         ];
+      };
+      cwa = {
+        upstream = cwaUpstream;
+        extraConfig = ''
+          # CWA trusts Remote-User once reverse-proxy auth is on, so a client must never set it
+          request_header -Remote-User
+          request_header -Remote-Groups
+          request_header -Remote-Email
+          request_header -Remote-Name
+
+          @proxyAuthPaths path /opds* /kosync/users/* /kosync/syncs/*
+          handle @proxyAuthPaths {
+            import forward-auth-authelia-basic
+            # OPDS only falls back to the proxy header when no Authorization header is present
+            request_header -Authorization
+            reverse_proxy ${cwaUpstream}
+          }
+        '';
       };
     };
   };
@@ -322,6 +380,13 @@ in
             SEARCH_MODE = "universal";
             DEFAULT_RELEASE_SOURCE = "prowlarr";
 
+            INGEST_DIR = "/data/ingest/books";
+            CALIBRE_WEB_URL = networkingLib.mkLocalUrl "cwa";
+            # CWA's ingest folder takes flat files and lays out the library itself, so
+            # books are renamed here but never organized into folders (and not hardlinked).
+            FILE_ORGANIZATION = "rename";
+            TEMPLATE_RENAME = "{Author} - {Title} ({Year})";
+
             AUDIOBOOK_LIBRARY_URL = networkingLib.mkLocalUrl "audiobookshelf";
             DESTINATION_AUDIOBOOK = "/data/media/audiobooks";
             HARDLINK_TORRENTS_AUDIOBOOK = "true";
@@ -336,10 +401,12 @@ in
 
             PROWLARR_TORRENT_CLIENT = "qbittorrent";
             QBITTORRENT_URL = networkingLib.mkLocalUrl "qbittorrent";
+            QBITTORRENT_CATEGORY = "books";
             QBITTORRENT_CATEGORY_AUDIOBOOK = "audiobooks";
 
             PROWLARR_USENET_CLIENT = "sabnzbd";
             SABNZBD_URL = networkingLib.mkLocalUrl "sabnzbd";
+            SABNZBD_CATEGORY = "books";
             SABNZBD_CATEGORY_AUDIOBOOK = "audiobooks";
             PROWLARR_USENET_ACTION = "move";
           };
@@ -353,6 +420,46 @@ in
         };
 
         unitConfig = afterDownloaders;
+      };
+
+      cwa = {
+        wantsCaddy = true;
+        wantsAuthelia = true;
+        useGlobalContainers = true;
+        storageMounts = [
+          storageLib.store
+          (storageLib.externalDataset "data-library")
+        ];
+        usernsAuto = {
+          enable = true;
+          size = containerLib.containerIds.uid + 500;
+        };
+
+        containerConfig = {
+          environments = defaultEnvs // {
+            inherit (containerLib.containerIds) PUID PGID;
+            CWA_WATCH_MODE = "poll";
+          };
+          volumes = [
+            (mkMappedVolumeForCwa {
+              hostPath = "${storeRoot}/cwa/config";
+              containerPath = "/config";
+              hostGroup = config.users.groups.${config.users.users.user.group}.gid;
+            })
+            (mkMappedVolumeForCwa {
+              hostPath = "${externalStoreRoot}/media/books";
+              containerPath = "/calibre-library";
+              hostGroup = config.users.groups.media.gid;
+            })
+            (mkMappedVolumeForCwa {
+              hostPath = "${externalStoreRoot}/ingest/books";
+              containerPath = "/cwa-book-ingest";
+              hostGroup = config.users.groups.media.gid;
+            })
+          ];
+          publishPorts = [ "127.0.0.1:${portsCfg.cwa.portStr}:8083" ];
+          inherit networks;
+        };
       };
     };
   };
