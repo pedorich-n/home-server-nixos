@@ -42,6 +42,7 @@ let
     # keep-sorted start
     "airtrail"
     "audiobookshelf"
+    "cwa"
     "dashy"
     "forgejo"
     "grist"
