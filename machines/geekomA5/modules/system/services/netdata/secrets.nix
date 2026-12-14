@@ -100,6 +100,10 @@ in
             url = "${networkingLib.mkLocalUrl "authelia"}/api/health";
           }
           {
+            name = "CWA";
+            url = "${networkingLib.mkLocalUrl "cwa"}/health";
+          }
+          {
             name = "Forgejo";
             url = "${networkingLib.mkLocalUrl "git"}/api/healthz";
           }
