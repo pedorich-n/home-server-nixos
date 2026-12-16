@@ -59,7 +59,10 @@ in
       "amd_pstate=active"
     ];
 
-    loader.systemd-boot.enable = true;
+    loader.systemd-boot = {
+      enable = true;
+      memtest86.enable = true;
+    };
 
     zfs = {
       forceImportRoot = false;
