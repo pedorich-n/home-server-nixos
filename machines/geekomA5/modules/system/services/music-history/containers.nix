@@ -11,6 +11,7 @@ let
   networks = [ "music-history-internal.network" ];
 
   portsCfg = config.custom.networking.ports.tcp;
+  inherit (config.virtualisation.quadlet) containers;
 in
 {
   custom = {
@@ -70,6 +71,13 @@ in
           publishPorts = [ "127.0.0.1:${portsCfg.multiscrobbler.portStr}:9078" ];
           inherit networks;
           inherit (containerLib.containerIds) user;
+        };
+
+        unitConfig = {
+          After = [
+            config.systemd.services.jellyfin.name
+            containers.koito.ref
+          ];
         };
       };
 
