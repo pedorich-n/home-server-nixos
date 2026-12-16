@@ -16,10 +16,14 @@ let
         { unitType, priority }:
         pkgs.writeTextDir "/etc/systemd/system/${unitType}.d/${lib.fixedWidthNumber 2 priority}-on-failure-notify.conf" ''
           [Unit]
-          OnFailure=${unitName}%N.service
+          OnFailure=${unitName}%n.service
         '';
     in
-    builtins.map mkOverride cfg.enableForUnits;
+    (map mkOverride cfg.enableForUnits)
+    ++ [
+      # Shadow the type-wide drop-in for the notifier itself, so a failing notifier can never trigger another copy of itself.
+      (pkgs.writeTextDir "etc/systemd/system/${unitName}.service.d/50-on-failure-notify.conf" "")
+    ];
 
   overrideUnitType =
     with lib;
@@ -43,7 +47,7 @@ in
       enable = lib.mkEnableOption "Systemd On Failure Notify" // {
         description = ''
           If systemd units fail, this service gets triggered and notifies the targets using the Apprise app.
-          This modules utilizes what's called "Systemd Top-Level Drop-In Override" 
+          This modules utilizes what's called "Systemd Top-Level Drop-In Override"
           to add `OnFailure` override to all units of the specified type(s) without modifying their Nix definition.
         '';
       };
@@ -69,13 +73,19 @@ in
         onFailure = lib.mkForce [ ];
 
         unitConfig = {
+          # Don't pull in sysinit/basic.target (and their dependencies), otherwise this can stall boot process
+          DefaultDependencies = false;
           StartLimitIntervalSec = "5m";
           StartLimitBurst = 1;
+          ConditionFileNotEmpty = cfg.appriseConfigPath;
         };
 
         serviceConfig = {
-          ExecStart = "${lib.getExe cfg.package} --apprise-config ${cfg.appriseConfigPath} --unit %i";
+          ExecStart = "${lib.getExe cfg.package} --apprise-config ${cfg.appriseConfigPath} --unit %I";
           Type = "oneshot";
+          # Bound the notification attempt so a hanging apprise call cannot leave a job pending forever.
+          TimeoutStartSec = "30s";
+          Slice = "system.slice";
         };
       };
     };
