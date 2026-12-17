@@ -9,12 +9,11 @@ let
   storeRoot = storageLib.storePath "papra";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
-    "data"
+    # keep-sorted start
+    "" # storeRoot itself
     "backup"
-  ];
-
-  foldersToSetPermissions = [
-    storeRoot
+    "data"
+    # keep-sorted end
   ];
 
   rule = {
@@ -24,8 +23,7 @@ let
   };
 in
 {
-  systemd.tmpfiles.settings = {
-    "90-papra-create" = tmpfilesLib.applyRuleToFolders { "d" = rule; } foldersToCreate;
-    "91-papra-set" = tmpfilesLib.applyRuleToFolders { "Z" = rule; } foldersToSetPermissions;
-  };
+  systemd.tmpfiles.settings."90-papra-create" = tmpfilesLib.applyRuleToFolders {
+    "d" = rule;
+  } foldersToCreate;
 }

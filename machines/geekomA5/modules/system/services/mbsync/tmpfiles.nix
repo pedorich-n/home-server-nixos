@@ -9,12 +9,11 @@ let
   storeRoot = storageLib.storePath "mail";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
+    # keep-sorted start
+    "" # storeRoot itself
     "archive"
     "trash"
-  ];
-
-  foldersToSetPermissions = [
-    storeRoot
+    # keep-sorted end
   ];
 
   rule = {
@@ -24,8 +23,7 @@ let
   };
 in
 {
-  systemd.tmpfiles.settings = {
-    "90-mail-create" = tmpfilesLib.applyRuleToFolders { "d" = rule; } foldersToCreate;
-    "91-mail-set" = tmpfilesLib.applyRuleToFolders { "Z" = rule; } foldersToSetPermissions;
-  };
+  systemd.tmpfiles.settings."90-mail-create" = tmpfilesLib.applyRuleToFolders {
+    "d" = rule;
+  } foldersToCreate;
 }

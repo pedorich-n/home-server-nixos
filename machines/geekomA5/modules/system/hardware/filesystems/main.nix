@@ -50,6 +50,7 @@
                 mountOptions = [
                   "compress=zstd"
                   "noatime"
+                  "nofail"
                 ];
 
                 subvolumes = {

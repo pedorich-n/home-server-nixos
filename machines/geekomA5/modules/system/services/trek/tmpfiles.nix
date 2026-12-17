@@ -8,18 +8,13 @@ let
   storeRoot = storageLib.storePath "trek";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
+    # keep-sorted start
+    "" # storeRoot itself
     "data"
-
     "uploads"
-  ];
-
-  foldersToSetPermissions = [
-    storeRoot
+    # keep-sorted end
   ];
 in
 {
-  systemd.tmpfiles.settings = {
-    "90-trek-create" = tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate;
-    "91-trek-set" = tmpfilesLib.setPermissionsUsingDefaultRule foldersToSetPermissions;
-  };
+  systemd.tmpfiles.settings."90-trek-create" = tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate;
 }
