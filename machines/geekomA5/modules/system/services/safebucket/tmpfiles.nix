@@ -8,18 +8,15 @@ let
   storeRoot = storageLib.storePath "safebucket";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
-    "notifications"
+    # keep-sorted start
+    "" # storeRoot itself
     "activity"
+    "activity/store"
     "db"
-  ];
-
-  foldersToSetPermissions = [
-    storeRoot
+    "notifications"
+    # keep-sorted end
   ];
 in
 {
-  systemd.tmpfiles.settings = {
-    "90-safebucket-create" = tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate;
-    "91-safebucket-set" = tmpfilesLib.setPermissionsUsingDefaultRule foldersToSetPermissions;
-  };
+  systemd.tmpfiles.settings."90-safebucket-create" = tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate;
 }

@@ -8,19 +8,14 @@ let
   storeRoot = storageLib.storePath "airtrail";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
+    # keep-sorted start
+    "" # storeRoot itself
     "postgresql"
-
     "server"
     "server/uploads"
-  ];
-
-  foldersToSetPermissions = [
-    storeRoot
+    # keep-sorted end
   ];
 in
 {
-  systemd.tmpfiles.settings = {
-    "90-airtrail-create" = tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate;
-    "91-airtrail-set" = tmpfilesLib.setPermissionsUsingDefaultRule foldersToSetPermissions;
-  };
+  systemd.tmpfiles.settings."90-airtrail-create" = tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate;
 }

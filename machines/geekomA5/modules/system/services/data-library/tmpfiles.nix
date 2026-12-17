@@ -6,65 +6,75 @@
 }:
 let
   storeRoot = storageLib.storePath "data-library";
-  # externalRoot = storageLib.externalDataset "data-library";
+  externalRoot = storageLib.externalDataset "data-library";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
+    # keep-sorted start
+    "" # storeRoot itself
+    "audiobookshelf"
     "audiobookshelf/config"
     "audiobookshelf/metadata"
-
+    "cwa"
     "cwa/config"
-
-    "prowlarr/config"
-
+    "jellyfin"
+    "jellyfin/config"
     "mousehole"
-
+    "prowlarr"
+    "prowlarr/config"
+    "qbittorrent"
     "qbittorrent/config"
-
+    "radarr"
+    "radarr/config"
+    "recyclarr"
+    "recyclarr/config"
+    "sabnzbd"
+    "sabnzbd/config"
+    "shelfmark"
     "shelfmark/config"
-
+    "sonarr"
+    "sonarr/config"
     "trawl"
+    # keep-sorted end
   ];
 
-  # foldersToCreateExternal = lib.map (folder: "${externalRoot}/${folder}") [
-  #   "downloads/usenet/incomplete"
-  #   "downloads/usenet/complete/tv"
-  #   "downloads/usenet/complete/movies"
-  #   "downloads/usenet/complete/audiobooks"
-  #   "downloads/usenet/complete/prowlarr"
-
-  #   "downloads/torrent/incomplete"
-  #   "downloads/torrent/complete/tv"
-  #   "downloads/torrent/complete/movies"
-  #   "downloads/torrent/complete/audiobooks"
-  #   "downloads/torrent/complete/prowlarr"
-  #   "downloads/torrent/complete/others"
-
-  #   "media/tv"
-  #   "media/movies"
-  #   "media/music-videos"
-  #   "media/audiobooks"
-
-  #   "share"
-  # ];
-
-  foldersToSetPermissions = [
-    storeRoot
+  foldersToCreateExternal = lib.map (folder: "${externalRoot}/${folder}") [
+    # keep-sorted start
+    "downloads"
+    "downloads/torrent"
+    "downloads/torrent/complete"
+    "downloads/torrent/complete/audiobooks"
+    "downloads/torrent/complete/books"
+    "downloads/torrent/complete/movies"
+    "downloads/torrent/complete/music"
+    "downloads/torrent/complete/others"
+    "downloads/torrent/complete/prowlarr"
+    "downloads/torrent/complete/tv"
+    "downloads/torrent/incomplete"
+    "downloads/usenet"
+    "downloads/usenet/complete"
+    "downloads/usenet/complete/audiobooks"
+    "downloads/usenet/complete/books"
+    "downloads/usenet/complete/movies"
+    "downloads/usenet/complete/music"
+    "downloads/usenet/complete/prowlarr"
+    "downloads/usenet/complete/tv"
+    "downloads/usenet/incomplete"
+    "ingest"
+    "ingest/books"
+    "media"
+    "media/audiobooks"
+    "media/books"
+    "media/movies"
+    "media/music"
+    "media/tv"
+    "share"
+    # keep-sorted end
   ];
-
-  # foldersToSetPermissionsExternal = [
-  #   externalRoot
-  # ];
 
 in
 {
-  systemd.tmpfiles.settings = {
-    "90-data-library-create" = lib.mkMerge [
-      (tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate)
-      # (tmpfilesLib.createFoldersUsingDefaultMediaRule foldersToCreateExternal)
-    ];
-    "91-data-library-set" = lib.mkMerge [
-      (tmpfilesLib.setPermissionsUsingDefaultRule foldersToSetPermissions)
-      # (tmpfilesLib.setPermissionsUsingDefaultMediaRule foldersToSetPermissionsExternal)
-    ];
-  };
+  systemd.tmpfiles.settings."90-data-library-create" = lib.mkMerge [
+    (tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate)
+    (tmpfilesLib.createFoldersUsingDefaultMediaRule foldersToCreateExternal)
+  ];
 }

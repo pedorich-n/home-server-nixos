@@ -31,9 +31,6 @@
     #LINK - See https://www.freedesktop.org/software/systemd/man/tmpfiles.d.html
 
     createFoldersUsingDefaultRule = folders: applyRuleToFolders { "d" = mkDefaultTmpDirectory ""; } folders;
-    setPermissionsUsingDefaultRule = folders: applyRuleToFolders { "Z" = mkDefaultTmpDirectory ""; } folders;
-
     createFoldersUsingDefaultMediaRule = folders: applyRuleToFolders { "d" = mkDefaultMediaTmpDirectory ""; } folders;
-    setPermissionsUsingDefaultMediaRule = folders: applyRuleToFolders { "Z" = mkDefaultMediaTmpDirectory ""; } folders;
   };
 }

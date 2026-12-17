@@ -14,12 +14,8 @@ let
   };
 in
 {
-  systemd.tmpfiles.settings = {
-    "90-radicale-create" = tmpfilesLib.applyRuleToFolders { "d" = rule; } [
-      "${storeRoot}/collections"
-    ];
-    "91-radicale-set" = tmpfilesLib.applyRuleToFolders { "Z" = rule; } [
-      storeRoot
-    ];
-  };
+  systemd.tmpfiles.settings."90-radicale-create" = tmpfilesLib.applyRuleToFolders { "d" = rule; } [
+    storeRoot
+    "${storeRoot}/collections"
+  ];
 }

@@ -14,17 +14,18 @@ let
   };
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
+    # keep-sorted start
+    "" # storeRoot itself
     "android"
     "android/apps"
-  ];
-
-  foldersToSetPermissions = [
-    storeRoot
+    "switch"
+    "switch/saves"
+    "websites"
+    # keep-sorted end
   ];
 in
 {
-  systemd.tmpfiles.settings = {
-    "90-manual-backup-create" = tmpfilesLib.applyRuleToFolders { "d" = rule; } foldersToCreate;
-    "91-manual-backup-set" = tmpfilesLib.applyRuleToFolders { "Z" = rule; } foldersToSetPermissions;
-  };
+  systemd.tmpfiles.settings."90-manual-backup-create" = tmpfilesLib.applyRuleToFolders {
+    "d" = rule;
+  } foldersToCreate;
 }

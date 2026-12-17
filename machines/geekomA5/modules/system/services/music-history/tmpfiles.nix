@@ -8,18 +8,16 @@ let
   storeRoot = storageLib.storePath "music-history";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
-    "multi-scrobbler/config"
-
+    # keep-sorted start
+    "" # storeRoot itself
+    "koito"
     "koito/config"
-  ];
-
-  foldersToSetPermissions = [
-    storeRoot
+    "koito/import"
+    "multi-scrobbler"
+    "multi-scrobbler/config"
+    # keep-sorted end
   ];
 in
 {
-  systemd.tmpfiles.settings = {
-    "90-music-history-create" = tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate;
-    "91-music-history-set" = tmpfilesLib.setPermissionsUsingDefaultRule foldersToSetPermissions;
-  };
+  systemd.tmpfiles.settings."90-music-history-create" = tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate;
 }
