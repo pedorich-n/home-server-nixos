@@ -1,5 +1,7 @@
 {
   config,
+  storageLib,
+  systemdLib,
   ...
 }:
 {
@@ -8,8 +10,12 @@
     openFirewall = true;
   };
 
+  systemd.services.mosquitto.unitConfig = systemdLib.writableMountConditions [ storageLib.store ];
+
   services.mosquitto = {
     enable = true;
+
+    dataDir = storageLib.storePath "home-automation/mosquitto";
 
     persistence = true;
 
