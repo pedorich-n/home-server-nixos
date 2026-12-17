@@ -2,6 +2,7 @@
 .pre-commit-config.yaml
 /pkgs/minecraft-server-check/config.toml
 *.env
+debug
 
 # Nix
 result
