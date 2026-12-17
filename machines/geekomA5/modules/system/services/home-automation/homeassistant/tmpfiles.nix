@@ -16,21 +16,17 @@ let
     cp -rL --no-preserve=mode ${renderedTemplates}/. $out/
     cp -rL --no-preserve=mode ${./static}/. $out/
   '';
+
+  storeRoot = storageLib.storePath "home-automation";
 in
 {
   systemd.tmpfiles.settings = {
     "90-homeassistant" = {
-      "${storageLib.storePath "home-automation/homeassistant"}" = {
+      "${storeRoot}/homeassistant" = {
         "C+" = tmpfilesLib.mkDefaultTmpDirectory "${mergedHaSource}";
       };
-    };
-
-    "91-homeassistant-set" = {
-      # C+ rule for a folder doesn't apply the permissions to nested files. So an additional rule is needed.
-      "${storageLib.storePath "home-automation/homeassistant/*"}" = {
-        "Z" = (tmpfilesLib.mkDefaultTmpDirectory "") // {
-          mode = "0754";
-        };
+      "${storeRoot}/homeassistant/local" = {
+        "d" = tmpfilesLib.mkDefaultTmpDirectory "";
       };
     };
   };

@@ -6,6 +6,7 @@
 }:
 let
   storeRoot = storageLib.storePath "immich";
+  externalRoot = storageLib.externalDataset "immich-library";
 
   foldersToCreate = lib.map (folder: "${storeRoot}/${folder}") [
     # keep-sorted start
@@ -21,5 +22,12 @@ let
   ];
 in
 {
-  systemd.tmpfiles.settings."90-immich-create" = tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate;
+  systemd.tmpfiles.settings = {
+    "90-immich-create" = tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate;
+    "91-immich-library-set" = {
+      "${externalRoot}" = {
+        "z" = tmpfilesLib.mkDefaultTmpDirectory "";
+      };
+    };
+  };
 }
