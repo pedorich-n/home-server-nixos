@@ -22,11 +22,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794799405,
-        "narHash": "sha256-95sVpba276gBpE19S4DQF4vHcPEpVloH5bxK/rf4lmg=",
+        "lastModified": 1797339060,
+        "narHash": "sha256-EBnMji8U2erxaLNq+7xf/K93dc5bUzV2FUjFET/Qxgw=",
         "ref": "refs/heads/main",
-        "rev": "8f24cef31a5f7b8fcc2cd3b5ca7233d1b2756a64",
-        "revCount": 188,
+        "rev": "403ee0d342205ca5e4d43cfd13623f3882f1b4a9",
+        "revCount": 193,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/airtable-telegram-lessons"
@@ -59,11 +59,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794718136,
-        "narHash": "sha256-jF+fldN438agVj+13TA+Cb4QOYiMmx8Wa6OklP6zONI=",
+        "lastModified": 1797338990,
+        "narHash": "sha256-9zpBXZq85aeO+B9u8sN9WEktXMH96+EmVskQWCxjE/E=",
         "ref": "refs/heads/main",
-        "rev": "d6546b4eefb9f8376049a6386a4dc5835be7fc51",
-        "revCount": 72,
+        "rev": "8cefba909c7685653bb6f56861d61b614d2b517f",
+        "revCount": 75,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/book-sync"
@@ -84,11 +84,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795982659,
-        "narHash": "sha256-fiweQfHqwEaYXDzVtqWlgJr08HDGGCfXBIAYXijB4L8=",
+        "lastModified": 1796566465,
+        "narHash": "sha256-N/jDoUCHaGbZfc9jMjxAxjLsc0wbxWsF3ivWR41YOMQ=",
         "owner": "9001",
         "repo": "copyparty",
-        "rev": "a0a2d5211d7196c5fdc485a58b3e4fb94aa0b177",
+        "rev": "c61965396b3f61c284fc90c49bd22672e2b91a00",
         "type": "github"
       },
       "original": {
@@ -110,11 +110,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792446739,
-        "narHash": "sha256-eINUtQW48bf9G3EYprthHMll8VDKxaXQP52TZFuwMmE=",
+        "lastModified": 1797272072,
+        "narHash": "sha256-KFW8PbTm27l0LlIF98I5TprjrFcnWW5trr3DjbMG04U=",
         "owner": "serokell",
         "repo": "deploy-rs",
-        "rev": "1cec0527bd09074bbee6d4461900ce5d58267217",
+        "rev": "0dda8bf218e333833cb7490fab343f86c5e26237",
         "type": "github"
       },
       "original": {
@@ -130,11 +130,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796026689,
-        "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
+        "lastModified": 1797487853,
+        "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
+        "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
         "type": "github"
       },
       "original": {
@@ -166,11 +166,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793576659,
-        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -221,11 +221,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794718120,
-        "narHash": "sha256-xoU+MbF7pC2xvrkwD3r+Gl1ogwRc8PJqaX6ifD5+Im4=",
+        "lastModified": 1797339022,
+        "narHash": "sha256-FdZN1M/Xnz8ITdcXegziApyqTK3ja4/mQmkRCG3o4Gk=",
         "ref": "refs/heads/main",
-        "rev": "3366e53d0b4b7df0fc007fd74c9786d0469f7b96",
-        "revCount": 76,
+        "rev": "214189ff1337c36c1f96fac428665e61e24f0dca",
+        "revCount": 79,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/geekdo-sync"
@@ -243,11 +243,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795827905,
-        "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
+        "lastModified": 1797414674,
+        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
+        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
         "type": "github"
       },
       "original": {
@@ -290,11 +290,11 @@
         "zsh-tab-title": "zsh-tab-title"
       },
       "locked": {
-        "lastModified": 1796481309,
-        "narHash": "sha256-aTw8uNi2HavC68GHcyDMCpVMVLUdbcmPdcnng8IJVuc=",
+        "lastModified": 1797090745,
+        "narHash": "sha256-EnXUKM0ymVeSLVDT3ZBD9OknGPKQXfn25t6qJJvTArU=",
         "ref": "refs/heads/main",
-        "rev": "ab021ac59dcfaf1a7a92cd47e2fb4fc3fe63ecef",
-        "revCount": 612,
+        "rev": "d7d6a4d975637248fec17eea5bf8e3ce19b234ff",
+        "revCount": 621,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config"
@@ -307,11 +307,11 @@
     "home-manager-config-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1794368218,
-        "narHash": "sha256-P6UoSjEdW5Rj7Qej1sCrWn7StPyVs1XdcYX3QXK245Q=",
+        "lastModified": 1797078615,
+        "narHash": "sha256-RESmBhq17zplbkCnimvQxuFTPF/GnovPWj4+KaIESD4=",
         "ref": "refs/heads/main",
-        "rev": "cc53b4890f30252f88574d2e29fbc5c917437559",
-        "revCount": 12,
+        "rev": "6480b3616f0cbb331694d6db1bee60d4f0b233db",
+        "revCount": 14,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config-secrets"
       },
@@ -386,11 +386,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796024664,
-        "narHash": "sha256-UnTC9lImbzmO3j4hdjQRWXDcf5XSpUIF8RBxImggaWk=",
+        "lastModified": 1797485472,
+        "narHash": "sha256-ngNHhfqsNKIMm0EWvp92P6QMStLfl+N3Kqqcqv30j5I=",
         "owner": "Infinidoge",
         "repo": "nix-minecraft",
-        "rev": "ba02e6a37a9facb3b9f9ce2a32e3890d192bae87",
+        "rev": "8e3f76ea0c3706cdaef792c7056467e564e637e6",
         "type": "github"
       },
       "original": {
@@ -401,11 +401,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796288735,
-        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
+        "lastModified": 1797330049,
+        "narHash": "sha256-SLcNXthx/POOy9VnQ0bF5uYRz3e6WL+MZzaslFSGesA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
+        "rev": "1a164748c5d5451df848db85587cb879247d700a",
         "type": "github"
       },
       "original": {
@@ -417,11 +417,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1795911899,
-        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
@@ -524,11 +524,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794619036,
-        "narHash": "sha256-qtEvNBtgRcpC+K84zMprIkn82U902RLN7HhF2xkyGuk=",
+        "lastModified": 1796226057,
+        "narHash": "sha256-FGeG45A463SLV4Pf1lFny+4Dp7DlQ1T4rpdNQ1ak/sQ=",
         "owner": "pedorich-n",
         "repo": "playit-nixos-module",
-        "rev": "2174c0960ca53c987b3dd17e5d9dadb8f686dea4",
+        "rev": "a0f45eea3f5e9f55a90e436e5311477ddf2cd33f",
         "type": "github"
       },
       "original": {
@@ -585,11 +585,11 @@
     },
     "quadlet-nix": {
       "locked": {
-        "lastModified": 1793557434,
-        "narHash": "sha256-+MfKGbBtZ2Khe6qx1ePVxtDdh190sM25U64pBXRDXOM=",
+        "lastModified": 1796575557,
+        "narHash": "sha256-f/TfjgSAk5hwm/vLku7p2yYzXLBvrc8o3WuEcasPr60=",
         "owner": "SEIAROTg",
         "repo": "quadlet-nix",
-        "rev": "07e4bc60fa9a5872da69f86d1d57b474a086d6dd",
+        "rev": "b1ab23cc9daa0e293318516fc7b85a226e2dc1e7",
         "type": "github"
       },
       "original": {
@@ -633,11 +633,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795471345,
-        "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
+        "lastModified": 1796436265,
+        "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
+        "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
         "type": "github"
       },
       "original": {
