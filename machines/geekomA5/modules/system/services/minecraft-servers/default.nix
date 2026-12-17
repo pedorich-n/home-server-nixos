@@ -1,5 +1,4 @@
 {
-  config,
   storageLib,
   ...
 }:
@@ -13,11 +12,6 @@
       managementSystem = {
         systemd-socket.enable = true;
       };
-    };
-
-    playit = {
-      enable = true;
-      secretPath = config.sops.secrets."playit/secret".path;
     };
   };
 }
