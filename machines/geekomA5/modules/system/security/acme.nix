@@ -34,4 +34,10 @@
       };
     };
   };
+
+  systemd.services = {
+    acme-setup.serviceConfig.TimeoutStartSec = "2min";
+    acme-local.serviceConfig.TimeoutStartSec = "2min";
+    acme-order-renew-local.serviceConfig.TimeoutStartSec = "5min";
+  };
 }
