@@ -3,10 +3,6 @@ module "onepassword" {
   items  = ["Netbird_Terraform"]
 }
 
-data "netbird_group" "all" {
-  name = "All"
-}
-
 data "netbird_group" "servers" {
   name = "servers"
 }

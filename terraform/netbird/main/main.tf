@@ -3,7 +3,7 @@ resource "netbird_dns_zone" "local" {
   domain               = var.local_domain
   enabled              = true
   enable_search_domain = false
-  distribution_groups  = [data.netbird_group.all.id]
+  distribution_groups  = [netbird_group.clients.id]
 }
 
 resource "netbird_dns_record" "local" {
