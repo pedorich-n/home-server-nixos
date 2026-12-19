@@ -36,10 +36,6 @@ build-iso machine="minimal" *args:
 generate-host-keys:
     just _run generate-host-keys
 
-[doc('Convert SSH host keys from a given folder to AGE')]
-convert-host-keys root:
-    just _run convert-host-keys {{ root }}
-
 [doc('Enter the OpenTofu development shell')]
 shell-tf:
     just _develop tf
