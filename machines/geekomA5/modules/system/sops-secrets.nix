@@ -367,6 +367,7 @@ in
         "music-history/multiscrobbler/listenbrainz/username" = { };
         "music-history/multiscrobbler/spotify/client_id" = { };
         "music-history/multiscrobbler/spotify/client_secret" = { };
+        "netbird/setup_key" = { };
         "playit/secret" = {
           sopsFile = sopsFilePathFor "playit/secret.toml";
           format = "binary";
