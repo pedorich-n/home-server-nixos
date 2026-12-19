@@ -324,6 +324,10 @@ in
       sshKeyPaths = [ ];
     };
 
+    gnupg = {
+      sshKeyPaths = [ ];
+    };
+
     secrets = lib.mkMerge [
       {
         # keep-sorted start block=yes
