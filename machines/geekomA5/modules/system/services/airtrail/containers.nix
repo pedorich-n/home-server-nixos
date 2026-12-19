@@ -68,9 +68,12 @@ in
             OAUTH_ENABLED = "true";
             # Yes, this is correct. This url is used as discovery: https://github.com/johanohly/AirTrail/blob/55c5d710a68b432d6/src/lib/server/utils/oauth.ts#L61
             OAUTH_ISSUER_URL = autheliaLib.discoveryUrl;
-            OAUTH_SCOPE = "openid profile email";
+            OAUTH_SCOPE = "openid profile email groups";
             OAUTH_AUTO_REGISTER = "true";
             OAUTH_BUTTON_TEXT = "Log in with Authelia";
+            OAUTH_ROLE_MAPPING_MODE = "on_login";
+            OAUTH_ROLE_CLAIM = "groups";
+            OAUTH_ROLE_MAPPINGS = "${autheliaLib.groups.Admins}=Administrator,${autheliaLib.groups.Users}=User";
           };
           volumes = [
             (containerLib.mkMappedVolumeForUser "${storeRoot}/server/uploads" "/app/uploads")
