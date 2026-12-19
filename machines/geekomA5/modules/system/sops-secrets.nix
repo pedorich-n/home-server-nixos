@@ -317,6 +317,8 @@ in
     # Required to make the Podman mounts with idmap work, as ramfs doesn't support idmap
     useTmpfs = true;
 
+    useSystemdActivation = true;
+
     age = {
       sshKeyFile = "/etc/ssh/ssh_host_ed25519_key";
       sshKeyPaths = [ ];
