@@ -318,7 +318,8 @@ in
     useTmpfs = true;
 
     age = {
-      generateKey = true;
+      sshKeyFile = "/etc/ssh/ssh_host_ed25519_key";
+      sshKeyPaths = [ ];
     };
 
     secrets = lib.mkMerge [
