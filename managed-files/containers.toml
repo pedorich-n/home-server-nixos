@@ -1,12 +1,12 @@
 [airtrail-server]
-digest = 'sha256:1642c69f4966ec08e5231be92919ae8407c91f7dee389da71b5e9b461943fac7'
+digest = 'sha256:0d81f5f09affe6ece156cdd504a9dc573cac45014ddf73555a5ef1da65c4654b'
 image = 'johly/airtrail'
 registry = 'docker.io'
-version = 'v3.15.0'
+version = 'v3.15.1'
 versioning = 'semver'
 
 [airtrail-postgresql]
-digest = 'sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58'
+digest = 'sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5'
 image = 'library/postgres'
 registry = 'docker.io'
 version = '18.7-alpine'
@@ -48,10 +48,10 @@ version = '2026.12.2'
 versioning = 'regex:^(?<major>\d{4})\.(?<minor>\d+)\.(?<patch>\d+)$'
 
 [immich-machine-learning]
-digest = 'sha256:739405742a79bd7447227c553bb62ed5491aa36acf00bc667af7f9c93b6fae91'
+digest = 'sha256:a8a8c972335745250e80b45d4bbaa5f011c3d66f17729f4ecb0ce9147d07525d'
 image = 'immich-app/immich-machine-learning'
 registry = 'ghcr.io'
-version = 'v3.4.2'
+version = 'v3.4.3'
 versioning = 'semver'
 
 [immich-postgresql]
@@ -62,10 +62,10 @@ version = '14-vectorchord0.4.3-pgvectors0.3.0'
 versioning = 'regex:^(?<major>14)-vectorchord(?<minor>0\.4\.\d+)'
 
 [immich-server]
-digest = 'sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd'
+digest = 'sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440'
 image = 'immich-app/immich-server'
 registry = 'ghcr.io'
-version = 'v3.4.2'
+version = 'v3.4.3'
 versioning = 'semver'
 
 [immich-valkey]
@@ -90,14 +90,14 @@ version = 'v0.8.9'
 versioning = 'semver'
 
 [librechat-mongodb]
-digest = 'sha256:cfdf8c0faa29e1c50bc05925ce0851a5f358c43fe0ae352f605e6c17b1969b7b'
+digest = 'sha256:34be06c7f5c32c92e765027e9a06b6dd7765906e724a809e3e988155695bf236'
 image = 'library/mongo'
 registry = 'docker.io'
 version = '8.3.18'
 versioning = 'regex:^v?(?<major>8)\.(?<minor>\d+)\.(?<patch>\d+)?$'
 
 [librechat-rag]
-digest = 'sha256:31944d50e1e4dc5ad8ff38efcfadc022bac8e3dbd108c802db646a534f5236e9'
+digest = 'sha256:c9d23bc3ae380676d6c502e4a8357b55b6fb10f17d580c165084982e68f5d040'
 image = 'danny-avila/librechat-rag-api-dev-lite'
 registry = 'ghcr.io'
 version = 'latest'
@@ -125,17 +125,17 @@ version = '0.21.7'
 versioning = 'semver'
 
 [n8n]
-digest = 'sha256:247e0f7c001c5e7bf3ec5bec22ee0cd265250342fb37ca5f8529bd700cb19444'
+digest = 'sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c'
 image = 'n8nio/n8n'
 registry = 'docker.io'
-version = '3.6.3'
+version = '3.7.4'
 versioning = 'semver'
 
 [n8n-runners]
-digest = 'sha256:f2375ba2bf4d84592245beea6ac7dfc7804a48abd2e889981cca8f81b869ca55'
+digest = 'sha256:a77de73df46ee329a28f91cc59b6955e885a0b157314b98cb8ee17ea4df04137'
 image = 'n8nio/runners'
 registry = 'docker.io'
-version = '3.6.3'
+version = '3.7.4'
 versioning = 'semver'
 
 [shelfmark]
@@ -146,10 +146,10 @@ version = 'v1.8.0'
 versioning = 'semver'
 
 [trawl]
-digest = 'sha256:b8e63a34a6c726866c76a0475c66b8c3ee0e78286195f9af83054c2f8ad7d3e9'
+digest = 'sha256:136c163a887756d53dfd6e80763e2e8a449c1ec5dacfec5652cc4b25443e7047'
 image = 'germondai/trawl'
 registry = 'ghcr.io'
-version = '2.0.0'
+version = '2.0.1'
 versioning = 'semver'
 
 [qbittorrent]
@@ -161,10 +161,10 @@ versioning = 'regex:^v?(?<major>5)\.(?<minor>2)\.(?<patch>\d+)?$'
 # Looks like the versioning scheme was different in the past, because there are tags like 20.04.1, which with semver comparison would be considered newer than 5.1.2.
 
 [searxng]
-digest = 'sha256:d48dcf140e2ab93a253f4ecf68dde0eff4b358e7ca411b255827a5b3063b3fb2'
+digest = 'sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44'
 image = 'searxng/searxng'
 registry = 'docker.io'
-version = '2026.12.12-782b59810'
+version = '2026.12.18-f1f69fe65'
 versioning = 'regex:^(?<major>\d{4})\.(?<minor>\d{1,2})\.(?<patch>\d{1,2})-(?<build>[a-z0-9]+)$'
 
 [trek]
