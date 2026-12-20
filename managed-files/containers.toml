@@ -160,6 +160,13 @@ version = '5.2.4'
 versioning = 'regex:^v?(?<major>5)\.(?<minor>2)\.(?<patch>\d+)?$'
 # Looks like the versioning scheme was different in the past, because there are tags like 20.04.1, which with semver comparison would be considered newer than 5.1.2.
 
+[recyclarr]
+digest = 'sha256:943f593c32a28ef808a29e376adee475ec3fd17bfa85289285e3c5c18a4a1d9b'
+image = 'recyclarr/recyclarr'
+registry = 'ghcr.io'
+version = '9.2.0'
+versioning = 'semver'
+
 [searxng]
 digest = 'sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44'
 image = 'searxng/searxng'
