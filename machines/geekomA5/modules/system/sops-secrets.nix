@@ -93,6 +93,8 @@ let
         "authelia/oidc/papra/client_id"
         "authelia/oidc/papra/client_secret_hashed"
         "authelia/oidc/papra/client_secret_raw"
+        "authelia/oidc/recyclarr/client_id"
+        "authelia/oidc/recyclarr/client_secret_hashed"
         "authelia/oidc/safebucket/client_id"
         "authelia/oidc/safebucket/client_secret_hashed"
         "authelia/oidc/shelfmark/client_id"
