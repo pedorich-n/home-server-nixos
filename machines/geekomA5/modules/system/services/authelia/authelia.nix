@@ -32,7 +32,6 @@ let
     "qbittorrent"
     "radarr"
     "sabnzbd"
-    "shelfmark"
     "sonarr"
     "zigbee2mqtt"
     # keep-sorted end
@@ -51,7 +50,6 @@ let
     "librechat"
     "papra"
     "safebucket"
-    "shelfmark"
     # keep-sorted end
   ];
 
