@@ -72,7 +72,7 @@ in
         level = "Info";
       };
       server = {
-        bindAddress = "127.0.0.1";
+        bindAddress = "0.0.0.0";
         port = portsCfg.port;
         enableSsl = false;
       };
