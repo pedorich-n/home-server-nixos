@@ -11,53 +11,51 @@ let
   mkAccessRule =
     {
       apps,
-      groups ? [ ],
+      groups,
     }:
     {
       domain = lib.map networkingLib.mkLocalDomain apps;
       policy = "one_factor";
-    }
-    // (lib.optionalAttrs (groups != [ ]) {
-      # Subject can be either a single item or a list of items
-      subject = lib.map (group: if (lib.isList group) then (lib.map (g: "group:${g}") group) else "group:${group}") groups;
-    });
+      subject = autheliaLib.mkSubject groups;
+    };
 
-  adminApps = [
-    # keep-sorted start
-    "lidarr"
-    "mousehole"
-    "multiscrobbler"
-    "netdata"
-    "prowlarr"
-    "qbittorrent"
-    "radarr"
-    "sabnzbd"
-    "shelfmark"
-    "sonarr"
-    "zigbee2mqtt"
-    # keep-sorted end
-  ];
+  policies = {
+    admins = {
+      apps = [
+        # keep-sorted start
+        "lidarr"
+        "mousehole"
+        "multiscrobbler"
+        "netdata"
+        "prowlarr"
+        "qbittorrent"
+        "radarr"
+        "sabnzbd"
+        "sonarr"
+        "zigbee2mqtt"
+        # keep-sorted end
+      ];
+      groups = [ autheliaLib.groups.Admins ];
+    };
 
-  regularApps = [
-    # keep-sorted start
-    "airtrail"
-    "audiobookshelf"
-    "cwa"
-    "dashy"
-    "forgejo"
-    "grist"
-    "homeassistant"
-    "immich"
-    "librechat"
-    "papra"
-    "safebucket"
-    "shelfmark"
-    # keep-sorted end
-  ];
+    regular = {
+      apps = [
+        # keep-sorted start
+        # keep-sorted end
+      ];
+      groups = [ autheliaLib.groups.Users ];
+    };
 
-  serviceApps = [
-    "copyparty"
-  ];
+    service = {
+      apps = [
+        "copyparty"
+      ];
+      groups = [
+        autheliaLib.groups.Users
+        autheliaLib.groups.Service
+      ];
+    };
+  };
 
   stateRoot = "/var/lib/authelia-main";
 
@@ -190,23 +188,17 @@ in
 
         access_control = {
           default_policy = "deny";
-          rules = [
-            (mkAccessRule {
-              apps = adminApps;
-              groups = [ autheliaLib.groups.Admins ];
-            })
-            (mkAccessRule {
-              apps = regularApps;
-              groups = [ autheliaLib.groups.Users ];
-            })
-            (mkAccessRule {
-              apps = serviceApps;
-              groups = [
-                autheliaLib.groups.Users
-                autheliaLib.groups.Service
-              ];
-            })
-          ];
+          rules = lib.concatLists (
+            lib.mapAttrsToList (
+              name: policy:
+              if policy.apps == [ ] then
+                [ ]
+              else if policy.groups == [ ] then
+                lib.warn "Authelia policy '${name}' has apps but no groups; skipping rule" [ ]
+              else
+                [ (mkAccessRule policy) ]
+            ) policies
+          );
         };
       };
     };

@@ -6,7 +6,6 @@
   ...
 }:
 let
-
   defaultScopes = [
     "openid"
     "profile"
@@ -18,6 +17,7 @@ let
     {
       name,
       redirectUris,
+      authorizationPolicy ? "users",
       extraArgs ? { },
     }:
     {
@@ -26,7 +26,7 @@ let
       client_secret = config.sops.placeholder."authelia/oidc/${name}/client_secret_hashed";
       redirect_uris = redirectUris;
       public = false;
-      authorization_policy = "one_factor";
+      authorization_policy = authorizationPolicy;
       consent_mode = "implicit";
       scopes = defaultScopes;
     }
@@ -37,6 +37,7 @@ let
       name,
       id ? config.sops.placeholder."authelia/oidc/${name}/client_id",
       redirectUris,
+      authorizationPolicy ? "users",
       extraArgs ? { },
     }:
     {
@@ -44,7 +45,7 @@ let
       client_id = id;
       redirect_uris = redirectUris;
       public = true;
-      authorization_policy = "one_factor";
+      authorization_policy = authorizationPolicy;
       consent_mode = "implicit";
       require_pkce = true;
       pkce_challenge_method = "S256";
@@ -54,6 +55,16 @@ let
       ];
     }
     // extraArgs;
+
+  mkAuthorizationPolicy = groups: {
+    default_policy = "deny";
+    rules = [
+      {
+        policy = "one_factor";
+        subject = autheliaLib.mkSubject groups;
+      }
+    ];
+  };
 
 in
 {
@@ -173,6 +184,12 @@ in
           ];
         };
 
+        authorization_policies = {
+          admins_only = mkAuthorizationPolicy [ autheliaLib.groups.Admins ];
+          # Admins are expected to be users as well, so this should include every real user
+          users = mkAuthorizationPolicy [ autheliaLib.groups.Users ];
+        };
+
         clients = [
           # keep-sorted start block=yes by_regex=['name = "([^"]+)"']
           (mkOidcProviderPrivate {
@@ -278,6 +295,7 @@ in
             redirectUris = [
               "${networkingLib.mkLocalUrl "olivetin"}/oauth/callback"
             ];
+            authorizationPolicy = "admins_only";
             extraArgs = {
               claims_policy = "groups_concatenated";
               scopes = defaultScopes ++ [

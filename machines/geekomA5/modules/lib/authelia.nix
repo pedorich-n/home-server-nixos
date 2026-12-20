@@ -14,5 +14,8 @@
       Users = "Users";
       Service = "Service";
     };
+
+    # Authelia subjects are OR-of-ANDs: outer list entries are alternatives, and an inner list requires matching all groups in it.
+    mkSubject = groups: map (group: map (g: "group:${g}") (if builtins.isList group then group else [ group ])) groups;
   };
 }
