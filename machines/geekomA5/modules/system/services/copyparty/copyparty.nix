@@ -14,7 +14,10 @@ in
 {
   custom.services.caddy.hosts.copyparty = {
     upstream = "unix/${socketPath}";
-    auth = "authelia-basic";
+    auth = {
+      mode = "authelia-basic";
+      policy = "service";
+    };
   };
 
   systemd.services.caddy.serviceConfig.SupplementaryGroups = [

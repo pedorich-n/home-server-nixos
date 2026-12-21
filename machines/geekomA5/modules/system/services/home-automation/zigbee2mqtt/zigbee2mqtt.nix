@@ -18,7 +18,9 @@ in
 
     services.caddy.hosts.zigbee2mqtt = {
       upstream = "http://127.0.0.1:${portsCfg.zigbee2mqtt.portStr}";
-      auth = "authelia";
+      auth = {
+        policy = "admins";
+      };
     };
   };
 

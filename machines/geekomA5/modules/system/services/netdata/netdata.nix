@@ -17,7 +17,9 @@ in
     {
       custom.services.caddy.hosts.netdata = {
         upstream = "unix/${socketPath}";
-        auth = "authelia";
+        auth = {
+          policy = "admins";
+        };
         routes = [
           {
             path = "/mcp";

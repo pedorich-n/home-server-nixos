@@ -101,7 +101,9 @@ in
     services.caddy.hosts = {
       qbittorrent = {
         upstream = "http://127.0.0.1:${portsCfg.qbittorrent.portStr}";
-        auth = "authelia";
+        auth = {
+          policy = "admins";
+        };
         routes = [
           {
             path = "/api*";
@@ -117,7 +119,9 @@ in
       };
       mousehole = {
         upstream = "http://127.0.0.1:${portsCfg.mousehole.portStr}";
-        auth = "authelia";
+        auth = {
+          policy = "admins";
+        };
         routes = [
           {
             path = "/health";
@@ -144,6 +148,14 @@ in
         '';
       };
     };
+
+    # CWA's OPDS/KoSync paths use forward-auth directly in extraConfig rather than a Caddy host auth block.
+    services.authelia.extraRules = [
+      {
+        domain = config.custom.services.caddy.hosts.cwa.domain;
+        policy = "users";
+      }
+    ];
   };
 
   systemd = {
