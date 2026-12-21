@@ -373,12 +373,10 @@ in
           sopsFile = sopsFilePathFor "playit/secret.toml";
           format = "binary";
         };
-        "radarr/api/key" = { };
         "renovate/github_app_private_key" = {
           sopsFile = sopsFilePathFor "renovate/github_renovate_app.pem";
           format = "binary";
         };
-        "sonarr/api/key" = { };
         "tailscale/oauth_clients/server/id" = { };
         "tailscale/oauth_clients/server/secret" = { };
         "telegram-airtable-lessons/calendar_loader.toml" = {
