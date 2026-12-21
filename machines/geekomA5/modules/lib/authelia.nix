@@ -3,7 +3,7 @@
   ...
 }:
 {
-  _module.args.autheliaLib = {
+  _module.args.autheliaLib = rec {
     issuerUrl = networkingLib.mkLocalUrl "authelia";
     discoveryUrl = "${networkingLib.mkLocalUrl "authelia"}/.well-known/openid-configuration";
 
@@ -13,6 +13,22 @@
       Admins = "Admins";
       Users = "Users";
       Service = "Service";
+    };
+
+    # Named authorization tiers, expressed in mkSubject's OR-of-ANDs format.
+    policies = {
+      admins = [
+        groups.Admins
+      ];
+      users = [
+        groups.Admins
+        groups.Users
+      ];
+      service = [
+        groups.Admins
+        groups.Users
+        groups.Service
+      ];
     };
 
     # Authelia subjects are OR-of-ANDs: outer list entries are alternatives, and an inner list requires matching all groups in it.
