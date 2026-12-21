@@ -93,6 +93,8 @@ let
         "authelia/oidc/papra/client_id"
         "authelia/oidc/papra/client_secret_hashed"
         "authelia/oidc/papra/client_secret_raw"
+        "authelia/oidc/recyclarr/client_id"
+        "authelia/oidc/recyclarr/client_secret_hashed"
         "authelia/oidc/safebucket/client_id"
         "authelia/oidc/safebucket/client_secret_hashed"
         "authelia/oidc/shelfmark/client_id"
@@ -371,12 +373,10 @@ in
           sopsFile = sopsFilePathFor "playit/secret.toml";
           format = "binary";
         };
-        "radarr/api/key" = { };
         "renovate/github_app_private_key" = {
           sopsFile = sopsFilePathFor "renovate/github_renovate_app.pem";
           format = "binary";
         };
-        "sonarr/api/key" = { };
         "tailscale/oauth_clients/server/id" = { };
         "tailscale/oauth_clients/server/secret" = { };
         "telegram-airtable-lessons/calendar_loader.toml" = {

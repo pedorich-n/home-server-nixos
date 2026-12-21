@@ -30,6 +30,7 @@ let
         "prowlarr"
         "qbittorrent"
         "radarr"
+        "recyclarr"
         "sabnzbd"
         "sonarr"
         "zigbee2mqtt"

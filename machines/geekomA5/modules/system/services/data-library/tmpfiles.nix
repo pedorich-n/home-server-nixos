@@ -25,8 +25,6 @@ let
     "qbittorrent/config"
     "radarr"
     "radarr/config"
-    "recyclarr"
-    "recyclarr/config"
     "sabnzbd"
     "sabnzbd/config"
     "shelfmark"

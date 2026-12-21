@@ -313,6 +313,13 @@ in
             };
           })
           (mkOidcProviderPrivate {
+            name = "recyclarr";
+            redirectUris = [
+              "${networkingLib.mkLocalUrl "recyclarr"}/api/v1/auth/oidc/callback"
+            ];
+            authorizationPolicy = "admins_only";
+          })
+          (mkOidcProviderPrivate {
             name = "safebucket";
             redirectUris = [
               "${networkingLib.mkUrl "safebucket"}/api/v1/auth/providers/authelia/callback"
