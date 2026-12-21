@@ -21,6 +21,11 @@ in
       openFirewall = false;
     };
 
+    networking.ports.tcp.recyclarr-management = {
+      port = 32601;
+      openFirewall = false;
+    };
+
     services.caddy.hosts.recyclarr = {
       upstream = "http://127.0.0.1:${portsCfg.recyclarr.portStr}";
       auth = "authelia";
@@ -63,7 +68,10 @@ in
         (containerLib.mkMappedVolumeForUser "${storeRoot}/state" "/state")
         (containerLib.mkMappedVolumeForUser "${storeRoot}/data" "/data")
       ];
-      publishPorts = [ "127.0.0.1:${portsCfg.recyclarr.portStr}:7982" ];
+      publishPorts = [
+        "127.0.0.1:${portsCfg.recyclarr.portStr}:7982"
+        "127.0.0.1:${portsCfg.recyclarr-management.portStr}:7983"
+      ];
       inherit (containerLib.containerIds) user;
     };
   };

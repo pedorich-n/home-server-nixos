@@ -7,6 +7,7 @@
 }:
 let
   metricsBaseUrl = config.custom.services.caddy.metrics.host;
+  portsCfg = config.custom.networking.ports.tcp;
 
   prometheusOverrides = {
     rustic-exporter = {
@@ -109,7 +110,7 @@ in
           }
           {
             name = "Gluetun";
-            url = "http://127.0.0.1:${config.custom.networking.ports.tcp.gluetun-health.portStr}";
+            url = "http://127.0.0.1:${portsCfg.gluetun-health.portStr}";
           }
           {
             name = "Grist";
@@ -177,6 +178,10 @@ in
           {
             name = "Radicale";
             url = "${networkingLib.mkLocalUrl "radicale"}/.web/";
+          }
+          {
+            name = "Recyclarr";
+            url = "http://127.0.0.1:${portsCfg.recyclarr-management.portStr}/livez";
           }
           {
             name = "SABnzbd";
