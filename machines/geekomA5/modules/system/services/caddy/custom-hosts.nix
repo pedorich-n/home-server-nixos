@@ -1,21 +1,24 @@
 {
   config,
   lib,
+  autheliaLib,
   networkingLib,
   ...
 }:
 let
   cfg = config.custom.services.caddy.hosts;
 
-  #LINK - machines/geekomA5/modules/system/services/authelia/authelia.nix:63
+  #LINK - machines/geekomA5/modules/system/services/authelia/authelia.nix:36
   autheliaAddress = "unix//run/authelia-main/authelia.sock";
   copyHeaders = "Remote-User Remote-Groups Remote-Email Remote-Name";
+
+  hostAuthMode = host: lib.mapNullable (auth: auth.mode) host.auth;
 
   mkRouteMatcher = route: if route.matcher != null then route.matcher else route.path;
 
   mkRouteUpstream = route: host: if route.upstream != null then route.upstream else host.upstream;
 
-  mkRouteAuth = route: host: if route.auth == "inherit" then host.auth else route.auth;
+  mkRouteAuth = route: host: if route.auth == "inherit" then hostAuthMode host else route.auth;
 
   mkRouteHandle =
     route: host:
@@ -32,7 +35,7 @@ let
   mkProxyBody =
     host:
     let
-      auth = host.auth;
+      auth = hostAuthMode host;
       lines = lib.optional (auth != null) "import forward-auth-${auth}" ++ [ "reverse_proxy ${host.upstream}" ];
       body = lib.concatStringsSep "\n" lines;
     in
@@ -127,19 +130,29 @@ in
 
             auth = lib.mkOption {
               type = lib.types.nullOr (
-                lib.types.enum [
-                  "authelia"
-                  "authelia-basic"
-                ]
+                lib.types.submodule {
+                  options = {
+                    mode = lib.mkOption {
+                      type = lib.types.enum [
+                        "authelia"
+                        "authelia-basic"
+                      ];
+                      default = "authelia";
+                      description = ''
+                        Forward-auth endpoint/snippet:
+                        - "authelia": cookie session SSO, for browser-facing UIs
+                        - "authelia-basic": all the previous plus HTTP Basic Auth, for WebDAV/API clients
+                      '';
+                    };
+                    policy = lib.mkOption {
+                      type = lib.types.enum (lib.attrNames autheliaLib.policies);
+                      description = "Authelia authorization tier for this host's forward-auth requests.";
+                    };
+                  };
+                }
               );
               default = null;
-              description = ''
-                Default forward auth variant for the catch-all:
-                - "authelia": cookie session SSO, for browser-facing UIs
-                - "authelia-basic": also accepts HTTP Basic Auth, for WebDAV/API clients
-                - null: no auth
-                Can be overridden per route.
-              '';
+              description = "Default forward-auth configuration for the catch-all; null disables auth. Can be overridden per route.";
             };
 
             routes = lib.mkOption {
@@ -168,19 +181,14 @@ in
                       description = "Override host upstream for this route.";
                     };
                     auth = lib.mkOption {
-                      type = lib.types.nullOr (
-                        lib.types.enum [
-                          "inherit"
-                          "authelia"
-                          "authelia-basic"
-                        ]
-                      );
+                      type = lib.types.enum [
+                        null
+                        "inherit"
+                      ];
                       default = "inherit";
                       description = ''
                         Auth strategy for this route:
                         - "inherit" (default): use the host's auth setting
-                        - "authelia": cookie SSO
-                        - "authelia-basic": also accepts HTTP Basic Auth
                         - null: no auth on this route
                       '';
                     };
@@ -221,6 +229,12 @@ in
           assertion = (route.path == null) != (route.matcher == null);
           message = "custom.services.caddy.hosts.${hostName}.routes[${toString idx}]: exactly one of `path` or `matcher` must be set.";
         }) host.routes
+        ++ [
+          {
+            assertion = host.kind == "proxy" || (host.auth == null && host.routes == [ ]);
+            message = "custom.services.caddy.hosts.${hostName}: auth and routes are only supported when kind = \"proxy\".";
+          }
+        ]
       ) cfg
     );
 
