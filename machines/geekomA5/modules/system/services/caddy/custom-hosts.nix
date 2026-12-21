@@ -37,7 +37,7 @@ let
     let
       auth = hostAuthMode host;
       lines = lib.optional (auth != null) "import forward-auth-${auth}" ++ [ "reverse_proxy ${host.upstream}" ];
-      body = lib.concatStringsSep "\n" lines;
+      body = lib.concatLines lines;
     in
     if host.routes == [ ] then
       body
@@ -66,7 +66,7 @@ let
         else if host.kind == "redirect" then
           mkRedirectBody host
         else
-          lib.concatStringsSep "\n" (lib.map (route: mkRouteHandle route host) host.routes ++ [ (mkProxyBody host) ]);
+          lib.concatLines (lib.map (route: mkRouteHandle route host) host.routes ++ [ (mkProxyBody host) ]);
     in
     lib.concatLines [
       main

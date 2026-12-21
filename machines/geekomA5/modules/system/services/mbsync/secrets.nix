@@ -104,7 +104,7 @@ let
 in
 {
   sops.templates."mbsync/mbsyncrc" = {
-    content = lib.concatStringsSep "\n" sections;
+    content = lib.concatLines sections;
   };
 
   sops.templates."mbsync/env" = {
