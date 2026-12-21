@@ -40,22 +40,29 @@
 
         # Properties of the zpool (zpool create -o <options>)
         options = {
+          # LINK - https://openzfs.github.io/openzfs-docs/man/v2.4/7/zpoolprops.7.html#ashift
           ashift = "12"; # Means 4KiB sector size
         };
 
         # Properties of the FS on the zpool (zfs set <options>)
         rootFsOptions = {
+          # LINK - https://openzfs.github.io/openzfs-docs/man/v2.4/7/zfsprops.7.html#compression
           compression = "zstd"; # ZSTD is based on LZ4
+          # LINK - https://openzfs.github.io/openzfs-docs/man/v2.4/7/zfsprops.7.html#atime
           atime = "off"; # Disable Access Time
+          # LINK - https://openzfs.github.io/openzfs-docs/man/v2.4/7/zfsprops.7.html#xattr
           xattr = "sa"; # Store Linux attributes in inodes rather than files in hidden folders
-          mountpoint = storageLib.external; # ZFS prop: https://openzfs.github.io/openzfs-docs/man/v2.2/7/zfsprops.7.html#mountpoint
+          # LINK - https://openzfs.github.io/openzfs-docs/man/v2.4/7/zfsprops.7.html#mountpoint
+          mountpoint = storageLib.external;
+          # LINK - https://openzfs.github.io/openzfs-docs/man/v2.4/8/zfs-mount-generator.8.html#org.openzfs.systemd:nofail
+          "org.openzfs.systemd:nofail" = "on";
         };
 
         datasets = {
           immich = {
             type = "zfs_fs";
             options = {
-              mountpoint = storageLib.externalDataset "immich-library"; # ZFS prop: https://openzfs.github.io/openzfs-docs/man/v2.2/7/zfsprops.7.html#mountpoint
+              mountpoint = storageLib.externalDataset "immich-library";
               recordsize = "1M"; # Better read performance for "large" files like images, videos, etc.
               snapdir = "visible"; # Mounts snapshots directory under .zfs folder
             };
@@ -92,7 +99,7 @@
             type = "zfs_fs";
             options = {
               mountpoint = storageLib.externalDataset "rustfs";
-              quota = "500G";
+              quota = "10G";
             };
           };
         };
