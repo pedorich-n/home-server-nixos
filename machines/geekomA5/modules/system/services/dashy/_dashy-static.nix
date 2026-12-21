@@ -188,6 +188,9 @@ let
             slug = "prowlarr";
           })
           (mkEntry {
+            slug = "recyclarr";
+          })
+          (mkEntry {
             slug = "shelfmark";
           })
           (mkEntry {
