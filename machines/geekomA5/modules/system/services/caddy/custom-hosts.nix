@@ -1,13 +1,14 @@
 {
   config,
   lib,
+  autheliaLib,
   networkingLib,
   ...
 }:
 let
   cfg = config.custom.services.caddy.hosts;
 
-  #LINK - machines/geekomA5/modules/system/services/authelia/authelia.nix:63
+  #LINK - machines/geekomA5/modules/system/services/authelia/authelia.nix:37
   autheliaAddress = "unix//run/authelia-main/authelia.sock";
   copyHeaders = "Remote-User Remote-Groups Remote-Email Remote-Name";
 
@@ -34,7 +35,7 @@ let
     let
       auth = host.auth;
       lines = lib.optional (auth != null) "import forward-auth-${auth}" ++ [ "reverse_proxy ${host.upstream}" ];
-      body = lib.concatStringsSep "\n" lines;
+      body = lib.concatLines lines;
     in
     if host.routes == [ ] then
       body
@@ -63,7 +64,7 @@ let
         else if host.kind == "redirect" then
           mkRedirectBody host
         else
-          lib.concatStringsSep "\n" (lib.map (route: mkRouteHandle route host) host.routes ++ [ (mkProxyBody host) ]);
+          lib.concatLines (lib.map (route: mkRouteHandle route host) host.routes ++ [ (mkProxyBody host) ]);
     in
     lib.concatLines [
       main
@@ -76,6 +77,7 @@ in
     type = lib.types.attrsOf (
       lib.types.submodule (
         {
+          config,
           name,
           ...
         }:
@@ -126,19 +128,28 @@ in
             };
 
             auth = lib.mkOption {
-              type = lib.types.nullOr (
-                lib.types.enum [
-                  "authelia"
-                  "authelia-basic"
-                ]
-              );
+              type = lib.types.enum [
+                null
+                "authelia"
+                "authelia-basic"
+              ];
               default = null;
               description = ''
-                Default forward auth variant for the catch-all:
+                Forward-auth mode for the catch-all:
                 - "authelia": cookie session SSO, for browser-facing UIs
                 - "authelia-basic": also accepts HTTP Basic Auth, for WebDAV/API clients
                 - null: no auth
-                Can be overridden per route.
+                Routes can bypass auth by setting route auth to null.
+              '';
+            };
+
+            policy = lib.mkOption {
+              type = lib.types.enum ([ null ] ++ lib.attrNames autheliaLib.policies);
+              default = if config.auth != null then "admins" else null;
+              description = ''
+                Authelia authorization tier for forward-auth requests on this host.
+                Defaults to "admins" when auth is enabled and null otherwise.
+                Set without auth when forward-auth is configured manually in extraConfig.
               '';
             };
 
@@ -168,19 +179,14 @@ in
                       description = "Override host upstream for this route.";
                     };
                     auth = lib.mkOption {
-                      type = lib.types.nullOr (
-                        lib.types.enum [
-                          "inherit"
-                          "authelia"
-                          "authelia-basic"
-                        ]
-                      );
+                      type = lib.types.enum [
+                        null
+                        "inherit"
+                      ];
                       default = "inherit";
                       description = ''
                         Auth strategy for this route:
                         - "inherit" (default): use the host's auth setting
-                        - "authelia": cookie SSO
-                        - "authelia-basic": also accepts HTTP Basic Auth
                         - null: no auth on this route
                       '';
                     };
@@ -221,6 +227,12 @@ in
           assertion = (route.path == null) != (route.matcher == null);
           message = "custom.services.caddy.hosts.${hostName}.routes[${toString idx}]: exactly one of `path` or `matcher` must be set.";
         }) host.routes
+        ++ [
+          {
+            assertion = host.kind == "proxy" || (host.auth == null && host.routes == [ ]);
+            message = "custom.services.caddy.hosts.${hostName}: auth and routes are only supported when kind = \"proxy\".";
+          }
+        ]
       ) cfg
     );
 

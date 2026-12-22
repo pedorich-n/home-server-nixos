@@ -8,55 +8,22 @@
   ...
 }:
 let
+  hosts = config.custom.services.caddy.hosts;
+
+  hostPolicies = lib.mapAttrsToList (_: host: {
+    inherit (host) domain policy;
+  }) (lib.filterAttrs (_: host: host.policy != null) hosts);
+
   mkAccessRule =
     {
-      apps,
-      groups,
+      domain,
+      policy,
     }:
     {
-      domain = lib.map networkingLib.mkLocalDomain apps;
+      inherit domain;
       policy = "one_factor";
-      subject = autheliaLib.mkSubject groups;
+      subject = autheliaLib.mkSubject autheliaLib.policies.${policy};
     };
-
-  policies = {
-    admins = {
-      apps = [
-        # keep-sorted start
-        "lidarr"
-        "mousehole"
-        "multiscrobbler"
-        "netdata"
-        "prowlarr"
-        "qbittorrent"
-        "radarr"
-        "recyclarr"
-        "sabnzbd"
-        "sonarr"
-        "zigbee2mqtt"
-        # keep-sorted end
-      ];
-      groups = [ autheliaLib.groups.Admins ];
-    };
-
-    regular = {
-      apps = [
-        # keep-sorted start
-        # keep-sorted end
-      ];
-      groups = [ autheliaLib.groups.Users ];
-    };
-
-    service = {
-      apps = [
-        "copyparty"
-      ];
-      groups = [
-        autheliaLib.groups.Users
-        autheliaLib.groups.Service
-      ];
-    };
-  };
 
   stateRoot = "/var/lib/authelia-main";
 
@@ -189,17 +156,7 @@ in
 
         access_control = {
           default_policy = "deny";
-          rules = lib.concatLists (
-            lib.mapAttrsToList (
-              name: policy:
-              if policy.apps == [ ] then
-                [ ]
-              else if policy.groups == [ ] then
-                lib.warn "Authelia policy '${name}' has apps but no groups; skipping rule" [ ]
-              else
-                [ (mkAccessRule policy) ]
-            ) policies
-          );
+          rules = map mkAccessRule hostPolicies;
         };
       };
     };

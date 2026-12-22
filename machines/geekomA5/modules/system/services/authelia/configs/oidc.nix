@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  lib,
   autheliaLib,
   networkingLib,
   ...
@@ -55,16 +56,6 @@ let
       ];
     }
     // extraArgs;
-
-  mkAuthorizationPolicy = groups: {
-    default_policy = "deny";
-    rules = [
-      {
-        policy = "one_factor";
-        subject = autheliaLib.mkSubject groups;
-      }
-    ];
-  };
 
 in
 {
@@ -184,11 +175,15 @@ in
           ];
         };
 
-        authorization_policies = {
-          admins_only = mkAuthorizationPolicy [ autheliaLib.groups.Admins ];
-          # Admins are expected to be users as well, so this should include every real user
-          users = mkAuthorizationPolicy [ autheliaLib.groups.Users ];
-        };
+        authorization_policies = lib.mapAttrs (_name: groups: {
+          default_policy = "deny";
+          rules = [
+            {
+              policy = "one_factor";
+              subject = autheliaLib.mkSubject groups;
+            }
+          ];
+        }) autheliaLib.policies;
 
         clients = [
           # keep-sorted start block=yes by_regex=['name = "([^"]+)"']
@@ -295,7 +290,7 @@ in
             redirectUris = [
               "${networkingLib.mkLocalUrl "olivetin"}/oauth/callback"
             ];
-            authorizationPolicy = "admins_only";
+            authorizationPolicy = "admins";
             extraArgs = {
               claims_policy = "groups_concatenated";
               scopes = defaultScopes ++ [
@@ -317,7 +312,7 @@ in
             redirectUris = [
               "${networkingLib.mkLocalUrl "recyclarr"}/api/v1/auth/oidc/callback"
             ];
-            authorizationPolicy = "admins_only";
+            authorizationPolicy = "admins";
           })
           (mkOidcProviderPrivate {
             name = "safebucket";

@@ -28,7 +28,6 @@ in
 
     services.caddy.hosts.recyclarr = {
       upstream = "http://127.0.0.1:${portsCfg.recyclarr.portStr}";
-      auth = "authelia";
     };
   };
 
