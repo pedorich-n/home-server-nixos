@@ -41,6 +41,17 @@
       "separateMultipleMajor": true
     },
     {
+      "description": "Look up Immich versions from GitHub Releases instead of the large GHCR tag list",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "immich-app/immich-server",
+        "immich-app/immich-machine-learning"
+      ],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "immich-app/immich",
+      "registryUrls": ["https://github.com"]
+    },
+    {
       "matchDatasources": ["docker"],
       "matchPackageNames": ["germondai/trawl"],
       "sourceUrl": "https://github.com/germondai/trawl"
