@@ -8,17 +8,15 @@
 let
   cfg = config.custom.services.caddy.hosts;
 
-  #LINK - machines/geekomA5/modules/system/services/authelia/authelia.nix:36
+  #LINK - machines/geekomA5/modules/system/services/authelia/authelia.nix:37
   autheliaAddress = "unix//run/authelia-main/authelia.sock";
   copyHeaders = "Remote-User Remote-Groups Remote-Email Remote-Name";
-
-  hostAuthMode = host: lib.mapNullable (auth: auth.mode) host.auth;
 
   mkRouteMatcher = route: if route.matcher != null then route.matcher else route.path;
 
   mkRouteUpstream = route: host: if route.upstream != null then route.upstream else host.upstream;
 
-  mkRouteAuth = route: host: if route.auth == "inherit" then hostAuthMode host else route.auth;
+  mkRouteAuth = route: host: if route.auth == "inherit" then host.auth else route.auth;
 
   mkRouteHandle =
     route: host:
@@ -35,7 +33,7 @@ let
   mkProxyBody =
     host:
     let
-      auth = hostAuthMode host;
+      auth = host.auth;
       lines = lib.optional (auth != null) "import forward-auth-${auth}" ++ [ "reverse_proxy ${host.upstream}" ];
       body = lib.concatLines lines;
     in
@@ -79,6 +77,7 @@ in
     type = lib.types.attrsOf (
       lib.types.submodule (
         {
+          config,
           name,
           ...
         }:
@@ -129,30 +128,29 @@ in
             };
 
             auth = lib.mkOption {
-              type = lib.types.nullOr (
-                lib.types.submodule {
-                  options = {
-                    mode = lib.mkOption {
-                      type = lib.types.enum [
-                        "authelia"
-                        "authelia-basic"
-                      ];
-                      default = "authelia";
-                      description = ''
-                        Forward-auth endpoint/snippet:
-                        - "authelia": cookie session SSO, for browser-facing UIs
-                        - "authelia-basic": all the previous plus HTTP Basic Auth, for WebDAV/API clients
-                      '';
-                    };
-                    policy = lib.mkOption {
-                      type = lib.types.enum (lib.attrNames autheliaLib.policies);
-                      description = "Authelia authorization tier for this host's forward-auth requests.";
-                    };
-                  };
-                }
-              );
+              type = lib.types.enum [
+                null
+                "authelia"
+                "authelia-basic"
+              ];
               default = null;
-              description = "Default forward-auth configuration for the catch-all; null disables auth. Can be overridden per route.";
+              description = ''
+                Forward-auth mode for the catch-all:
+                - "authelia": cookie session SSO, for browser-facing UIs
+                - "authelia-basic": also accepts HTTP Basic Auth, for WebDAV/API clients
+                - null: no auth
+                Routes can bypass auth by setting route auth to null.
+              '';
+            };
+
+            policy = lib.mkOption {
+              type = lib.types.enum ([ null ] ++ lib.attrNames autheliaLib.policies);
+              default = if config.auth != null then "admins" else null;
+              description = ''
+                Authelia authorization tier for forward-auth requests on this host.
+                Defaults to "admins" when auth is enabled and null otherwise.
+                Set without auth when forward-auth is configured manually in extraConfig.
+              '';
             };
 
             routes = lib.mkOption {

@@ -8,17 +8,11 @@
   ...
 }:
 let
-  customCfg = config.custom.services.authelia;
+  hosts = config.custom.services.caddy.hosts;
 
-  hostPolicies =
-    let
-      hosts = config.custom.services.caddy.hosts;
-      hostsWithAuth = lib.filterAttrs (_: host: host.auth != null) hosts;
-    in
-    lib.mapAttrsToList (_: host: {
-      inherit (host) domain;
-      inherit (host.auth) policy;
-    }) hostsWithAuth;
+  hostPolicies = lib.mapAttrsToList (_: host: {
+    inherit (host) domain policy;
+  }) (lib.filterAttrs (_: host: host.policy != null) hosts);
 
   mkAccessRule =
     {
@@ -162,7 +156,7 @@ in
 
         access_control = {
           default_policy = "deny";
-          rules = map mkAccessRule (hostPolicies ++ customCfg.extraRules);
+          rules = map mkAccessRule hostPolicies;
         };
       };
     };
