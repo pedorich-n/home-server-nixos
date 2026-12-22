@@ -18,9 +18,7 @@ in
 
     services.caddy.hosts.radarr = {
       upstream = "http://127.0.0.1:${portsCfg.portStr}";
-      auth = {
-        policy = "admins";
-      };
+      auth = "authelia";
       routes = [
         {
           path = "/api*";

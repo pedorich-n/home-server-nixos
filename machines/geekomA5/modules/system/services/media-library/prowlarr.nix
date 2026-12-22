@@ -23,9 +23,7 @@ in
 
     services.caddy.hosts.prowlarr = {
       upstream = "http://127.0.0.1:${portsCfg.portStr}";
-      auth = {
-        policy = "admins";
-      };
+      auth = "authelia";
       routes = [
         {
           matcher = "@api";

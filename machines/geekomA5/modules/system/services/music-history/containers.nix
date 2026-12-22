@@ -29,9 +29,7 @@ in
     services.caddy.hosts = {
       multiscrobbler = {
         upstream = "http://127.0.0.1:${portsCfg.multiscrobbler.portStr}";
-        auth = {
-          policy = "admins";
-        };
+        auth = "authelia";
         routes = [
           {
             path = "/api*";

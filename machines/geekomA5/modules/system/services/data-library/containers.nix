@@ -101,9 +101,7 @@ in
     services.caddy.hosts = {
       qbittorrent = {
         upstream = "http://127.0.0.1:${portsCfg.qbittorrent.portStr}";
-        auth = {
-          policy = "admins";
-        };
+        auth = "authelia";
         routes = [
           {
             path = "/api*";
@@ -119,9 +117,7 @@ in
       };
       mousehole = {
         upstream = "http://127.0.0.1:${portsCfg.mousehole.portStr}";
-        auth = {
-          policy = "admins";
-        };
+        auth = "authelia";
         routes = [
           {
             path = "/health";
@@ -131,6 +127,8 @@ in
       };
       cwa = rec {
         upstream = "http://127.0.0.1:${portsCfg.cwa.portStr}";
+        # OPDS/KoSync paths use forward-auth directly in extraConfig.
+        policy = "users";
         extraConfig = ''
           # CWA trusts Remote-User once reverse-proxy auth is on, so a client must never set it
           request_header -Remote-User
@@ -148,14 +146,6 @@ in
         '';
       };
     };
-
-    # CWA's OPDS/KoSync paths use forward-auth directly in extraConfig rather than a Caddy host auth block.
-    services.authelia.extraRules = [
-      {
-        domain = config.custom.services.caddy.hosts.cwa.domain;
-        policy = "users";
-      }
-    ];
   };
 
   systemd = {
