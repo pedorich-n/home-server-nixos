@@ -19,7 +19,8 @@ let
       };
 
       digest = lib.mkOption {
-        type = lib.types.nonEmptyStr;
+        type = lib.types.nullOr lib.types.nonEmptyStr;
+        default = null;
       };
     };
   };
@@ -59,12 +60,8 @@ in
   config = {
     custom.managed-files = {
       containers = lib.mapAttrs (_: attrs: {
-        inherit (attrs)
-          registry
-          image
-          version
-          digest
-          ;
+        inherit (attrs) registry image version;
+        digest = attrs.digest or null;
       }) (lib.importTOML "${flake}/managed-files/containers.toml");
 
       mcp-servers = lib.mapAttrs (_: attrs: {

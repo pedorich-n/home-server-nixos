@@ -10,7 +10,8 @@
     validateSettings = true;
     package = pkgs-unstable.renovate;
 
-    schedule = "*-*-* 05,10,15,20:00:00"; # Every day 4 times a day
+    # Every day 4 times a day, off the top of the hour to avoid burst throttling from the providers
+    schedule = "*-*-* 05,10,15,20:07:00";
 
     runtimePackages = with pkgs; [
       nodejs
@@ -73,5 +74,10 @@
         }
       ];
     };
+  };
+
+  # Spread the four daily runs; Renovate is also off the top of the hour above.
+  systemd.timers.renovate.timerConfig = {
+    RandomizedDelaySec = "10m";
   };
 }
