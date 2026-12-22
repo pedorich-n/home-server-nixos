@@ -48,7 +48,6 @@ version = '2026.12.2'
 versioning = 'regex:^(?<major>\d{4})\.(?<minor>\d+)\.(?<patch>\d+)$'
 
 [immich-machine-learning]
-digest = 'sha256:a8a8c972335745250e80b45d4bbaa5f011c3d66f17729f4ecb0ce9147d07525d'
 image = 'immich-app/immich-machine-learning'
 registry = 'ghcr.io'
 version = 'v3.4.3'
@@ -62,7 +61,6 @@ version = '14-vectorchord0.4.3-pgvectors0.3.0'
 versioning = 'regex:^(?<major>14)-vectorchord(?<minor>0\.4\.\d+)'
 
 [immich-server]
-digest = 'sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440'
 image = 'immich-app/immich-server'
 registry = 'ghcr.io'
 version = 'v3.4.3'

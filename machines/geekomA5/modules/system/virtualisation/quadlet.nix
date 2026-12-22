@@ -11,8 +11,9 @@ let
   mkImage =
     name: useDigest:
     let
-      container = config.custom.managed-files.containers.${name} or (builtins.throw "Can't find container info for '${name}'");
-      version = if useDigest then "@${container.digest}" else ":${container.version}";
+      container = config.custom.managed-files.containers.${name} or (throw "Can't find container info for '${name}'");
+      digest = lib.throwIf (container.digest == null) "useDigest requires a digest for '${name}'" container.digest;
+      version = if useDigest then "@${digest}" else ":${container.version}";
     in
     "${container.registry}/${container.image}${version}";
 in
