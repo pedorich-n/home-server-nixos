@@ -49,7 +49,8 @@
       ],
       "overrideDatasource": "github-releases",
       "overridePackageName": "immich-app/immich",
-      "registryUrls": ["https://github.com"]
+      "registryUrls": ["https://github.com"],
+      "pinDigests": false
     },
     {
       "matchDatasources": ["docker"],
