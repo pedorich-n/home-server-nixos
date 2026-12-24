@@ -13,10 +13,10 @@ version = '19.0-alpine'
 versioning = 'docker'
 
 [audiobookshelf]
-digest = 'sha256:2a75a62a6f03133ec03a9464f925269fb97c9ccc2d044a469641d79297cf10ed'
+digest = 'sha256:75bb72d40f0bc36791f24c3a1aef95cd4ddab3e1e39ad5eab9ea4fca91a9ef69'
 image = 'advplyr/audiobookshelf'
 registry = 'ghcr.io'
-version = '2.39.0'
+version = '3.0.1'
 versioning = 'semver'
 
 [cwa]
