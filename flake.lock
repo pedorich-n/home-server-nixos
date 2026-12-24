@@ -96,18 +96,19 @@
         ]
       },
       "locked": {
-        "lastModified": 1798116955,
-        "narHash": "sha256-gn5yaOVk1xulCenSY6sBQyTs1abgyYeWhQUFJHH7Ns8=",
+        "lastModified": 1798120840,
+        "narHash": "sha256-tukNY78U89jtWXpyBsVEDL8Qe4h+NpIjt662QSAC8Zk=",
         "ref": "refs/heads/main",
-        "rev": "57ff97dba9b75a0977f8686daf7d9c5aa7280ed8",
-        "revCount": 6,
+        "rev": "4891c348394595607d8649a5064c43fdc6645b0f",
+        "revCount": 7,
         "submodules": true,
         "type": "git",
-        "url": "file:///home/nikita/Projects/calendar-sync"
+        "url": "ssh://git@github.com/pedorich-n/calendar-sync"
       },
       "original": {
+        "ref": "refs/heads/main",
         "type": "git",
-        "url": "file:///home/nikita/Projects/calendar-sync"
+        "url": "ssh://git@github.com/pedorich-n/calendar-sync"
       }
     },
     "copyparty": {
@@ -360,16 +361,16 @@
     "home-server-nixos-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1798120493,
-        "narHash": "sha256-Nr29K+9ffrowt3uw8eY8a5Zakh9ICG5Bd+xRIYa8zf8=",
-        "ref": "refs/heads/better-calendar-sync",
-        "rev": "9724a77b5f1d01cc4a4166d1b248a2bd00a6b212",
-        "revCount": 280,
+        "lastModified": 1798121399,
+        "narHash": "sha256-8bmchkMshxGG2zZwfMMH82ZIORJL9zJO7G3nB+M0wZA=",
+        "ref": "refs/heads/main",
+        "rev": "2dccaafb1e31e3b727d44d3fb7c6eb4029637644",
+        "revCount": 279,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-server-nixos-secrets"
       },
       "original": {
-        "ref": "refs/heads/better-calendar-sync",
+        "ref": "refs/heads/main",
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-server-nixos-secrets"
       }
