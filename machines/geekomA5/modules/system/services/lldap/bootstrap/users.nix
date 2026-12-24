@@ -112,16 +112,16 @@ in
       });
     };
 
-    "lldap/bootstrap/users/service_radicale_holidays.json" = {
+    "lldap/bootstrap/users/service_calendar_sync.json" = {
       owner = config.users.users.lldap.name;
       group = config.users.users.lldap.group;
       restartUnits = [
         config.systemd.services.lldap.name
       ];
 
-      path = "/var/lib/lldap/bootstrap/users/radicale_holidays.json";
-      file = pkgs.writers.writeJSON "lldap-service-radicale-holidays-template.json" (mkUserFromSops {
-        user = "service_radicale_holidays";
+      path = "/var/lib/lldap/bootstrap/users/calendar_sync.json";
+      file = pkgs.writers.writeJSON "lldap-service-calendar-sync-template.json" (mkUserFromSops {
+        user = "service_calendar_sync";
         extraArgs = {
           groups = [
             autheliaLib.groups.Service

@@ -146,12 +146,12 @@ let
         "lldap/users/radicale/email"
         "lldap/users/radicale/password"
         "lldap/users/radicale/username"
+        "lldap/users/service_calendar_sync/email"
+        "lldap/users/service_calendar_sync/password"
+        "lldap/users/service_calendar_sync/username"
         "lldap/users/service_jksv/email"
         "lldap/users/service_jksv/password"
         "lldap/users/service_jksv/username"
-        "lldap/users/service_radicale_holidays/email"
-        "lldap/users/service_radicale_holidays/password"
-        "lldap/users/service_radicale_holidays/username"
         "lldap/users/user_1/displayname"
         "lldap/users/user_1/email"
         "lldap/users/user_1/password"
@@ -336,6 +336,7 @@ in
         "anki-sync-server/users/user_1/password" = { };
         "apprise/urls/telegram_fs_scrub" = { };
         "apprise/urls/telegram_systemd" = { };
+        "calendar_sync/calendars/on_call" = { };
         "forgejo-mirror-seeder/forgejo_token" = { };
         "forgejo-mirror-seeder/github_token" = { };
         "forgejo-mirror-seeder/repos.json" = {

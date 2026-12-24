@@ -82,8 +82,6 @@
 
     quadlet-nix = {
       url = "github:SEIAROTg/quadlet-nix";
-      # url = "github:pedorich-n/quadlet-nix/fix-container-notify";
-      # url = "git+file:///home/pedorich_n/Projects/quadlet-nix";
     };
 
     sops-nix = {
@@ -95,7 +93,6 @@
 
     home-server-nixos-secrets = {
       url = "git+ssh://git@github.com/pedorich-n/home-server-nixos-secrets?ref=refs/heads/main";
-      # url = "git+file:///home/pedorich_n/Projects/home-server-nixos-secrets";
       flake = false;
     };
 
@@ -148,7 +145,6 @@
 
     geekdo-sync = {
       url = "git+ssh://git@github.com/pedorich-n/geekdo-sync?ref=refs/heads/main";
-      # url = "git+file:///home/pedorich_n/Projects/geekdo-sync";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
@@ -161,7 +157,18 @@
 
     book-sync = {
       url = "git+ssh://git@github.com/pedorich-n/book-sync?ref=refs/heads/main";
-      # url = "git+file:///home/pedorich_n/Projects/book-sync";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        systems.follows = "systems";
+        pyproject-nix.follows = "pyproject-nix";
+        uv2nix.follows = "uv2nix";
+        pyproject-build-systems.follows = "pyproject-build-systems";
+      };
+    };
+
+    calendar-sync = {
+      url = "git+ssh://git@github.com/pedorich-n/calendar-sync?ref=refs/heads/main";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";

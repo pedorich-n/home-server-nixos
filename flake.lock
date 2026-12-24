@@ -74,6 +74,43 @@
         "url": "ssh://git@github.com/pedorich-n/book-sync"
       }
     },
+    "calendar-sync": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pyproject-build-systems": [
+          "pyproject-build-systems"
+        ],
+        "pyproject-nix": [
+          "pyproject-nix"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "uv2nix": [
+          "uv2nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798120840,
+        "narHash": "sha256-tukNY78U89jtWXpyBsVEDL8Qe4h+NpIjt662QSAC8Zk=",
+        "ref": "refs/heads/main",
+        "rev": "4891c348394595607d8649a5064c43fdc6645b0f",
+        "revCount": 7,
+        "submodules": true,
+        "type": "git",
+        "url": "ssh://git@github.com/pedorich-n/calendar-sync"
+      },
+      "original": {
+        "ref": "refs/heads/main",
+        "type": "git",
+        "url": "ssh://git@github.com/pedorich-n/calendar-sync"
+      }
+    },
     "copyparty": {
       "inputs": {
         "flake-utils": [
@@ -324,11 +361,11 @@
     "home-server-nixos-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797850820,
-        "narHash": "sha256-IJov9hGJJjCdVoJ8OHt/1taLfmkk+hOZMmD2y2kV2wM=",
+        "lastModified": 1798121399,
+        "narHash": "sha256-8bmchkMshxGG2zZwfMMH82ZIORJL9zJO7G3nB+M0wZA=",
         "ref": "refs/heads/main",
-        "rev": "e62592e258cec498c6897439e844951c80bcba29",
-        "revCount": 277,
+        "rev": "2dccaafb1e31e3b727d44d3fb7c6eb4029637644",
+        "revCount": 279,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-server-nixos-secrets"
       },
@@ -576,6 +613,7 @@
       "inputs": {
         "airtable-telegram-bot": "airtable-telegram-bot",
         "book-sync": "book-sync",
+        "calendar-sync": "calendar-sync",
         "copyparty": "copyparty",
         "deploy-rs": "deploy-rs",
         "disko": "disko",
