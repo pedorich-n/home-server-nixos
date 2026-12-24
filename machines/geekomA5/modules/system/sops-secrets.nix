@@ -339,6 +339,7 @@ in
         "anki-sync-server/users/user_1/password" = { };
         "apprise/urls/telegram_fs_scrub" = { };
         "apprise/urls/telegram_systemd" = { };
+        "calendar_sync/calendars/on_call" = { };
         "forgejo-mirror-seeder/forgejo_token" = { };
         "forgejo-mirror-seeder/github_token" = { };
         "forgejo-mirror-seeder/repos.json" = {

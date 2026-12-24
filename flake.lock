@@ -74,6 +74,42 @@
         "url": "ssh://git@github.com/pedorich-n/book-sync"
       }
     },
+    "calendar-sync": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pyproject-build-systems": [
+          "pyproject-build-systems"
+        ],
+        "pyproject-nix": [
+          "pyproject-nix"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "uv2nix": [
+          "uv2nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798116955,
+        "narHash": "sha256-gn5yaOVk1xulCenSY6sBQyTs1abgyYeWhQUFJHH7Ns8=",
+        "ref": "refs/heads/main",
+        "rev": "57ff97dba9b75a0977f8686daf7d9c5aa7280ed8",
+        "revCount": 6,
+        "submodules": true,
+        "type": "git",
+        "url": "file:///home/nikita/Projects/calendar-sync"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/nikita/Projects/calendar-sync"
+      }
+    },
     "copyparty": {
       "inputs": {
         "flake-utils": [
@@ -576,6 +612,7 @@
       "inputs": {
         "airtable-telegram-bot": "airtable-telegram-bot",
         "book-sync": "book-sync",
+        "calendar-sync": "calendar-sync",
         "copyparty": "copyparty",
         "deploy-rs": "deploy-rs",
         "disko": "disko",

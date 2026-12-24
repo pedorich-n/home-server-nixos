@@ -172,6 +172,19 @@
       };
     };
 
+    calendar-sync = {
+      url = "git+file:///home/nikita/Projects/calendar-sync";
+      # url = "git+ssh://git@github.com/pedorich-n/calendar-sync?ref=refs/heads/main";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        systems.follows = "systems";
+        pyproject-nix.follows = "pyproject-nix";
+        uv2nix.follows = "uv2nix";
+        pyproject-build-systems.follows = "pyproject-build-systems";
+      };
+    };
+
   };
 
   outputs =
