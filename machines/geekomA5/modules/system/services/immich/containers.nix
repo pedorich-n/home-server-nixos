@@ -133,6 +133,9 @@ in
           environments = sharedEnvs // {
             IMMICH_CONFIG_SERVER_EXTERNAL_DOMAIN = networkingLib.mkLocalUrl "immich";
 
+            IMMICH_CONFIG_MACHINE_LEARNING_CLIP_MODEL_NAME = "ViT-SO400M-16-SigLIP2-384__webli";
+            IMMICH_CONFIG_MACHINE_LEARNING_FACIAL_RECOGNITION_MIN_FACES = "5";
+
             IMMICH_CONFIG_NEW_VERSION_CHECK_ENABLED = "false";
             IMMICH_CONFIG_NIGHTLY_TASKS_START_TIME = "01:00";
 
