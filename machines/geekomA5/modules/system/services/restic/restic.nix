@@ -30,6 +30,10 @@ in
                 "--one-file-system" # Skip nested mounts: .zfs/snapshot, btrfs subvolumes
               ];
 
+              pruneOpts = [
+                "--keep-tag noprune" # For manual tagging
+              ];
+
               environmentFile = lib.mkDefault config.sops.templates."restic/${name}/environment".path;
               repositoryFile = lib.mkDefault config.sops.templates."restic/${name}/repository".path;
               passwordFile = lib.mkDefault config.sops.secrets."restic/${name}/password".path;
