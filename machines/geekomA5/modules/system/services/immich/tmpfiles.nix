@@ -13,6 +13,7 @@ let
     "" # storeRoot itself
     "cache"
     "cache/profile"
+    "cache/server"
     "cache/thumbnails"
     "machine-learning"
     "machine-learning/model-cache"
