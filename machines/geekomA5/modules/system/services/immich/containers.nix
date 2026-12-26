@@ -1,6 +1,8 @@
 {
+  autheliaLib,
   config,
   containerLib,
+  networkingLib,
   systemdLib,
   lib,
   storageLib,
@@ -129,18 +131,32 @@ in
 
         containerConfig = {
           environments = sharedEnvs // {
+            IMMICH_CONFIG_SERVER_EXTERNAL_DOMAIN = networkingLib.mkLocalUrl "immich";
+
+            IMMICH_CONFIG_NEW_VERSION_CHECK_ENABLED = "false";
+            IMMICH_CONFIG_NIGHTLY_TASKS_START_TIME = "01:00";
+
+            IMMICH_CONFIG_USER_DELETE_DELAY = "30";
+
+            IMMICH_CONFIG_OAUTH_ENABLED = "true";
+            IMMICH_CONFIG_OAUTH_ISSUER_URL = autheliaLib.discoveryUrl;
+            IMMICH_CONFIG_OAUTH_ROLE_CLAIM = "role";
+
+            IMMICH_HELMET_FILE = "/etc/immich/helmet.json";
             # See https://immich.app/docs/features/monitoring#prometheus
             IMMICH_TELEMETRY_INCLUDE = "all";
           };
           environmentFiles = [ config.sops.secrets."immich/main.env".path ];
           addGroups = [
-            (builtins.toString config.users.groups.render.gid) # For HW Transcoding
+            (toString config.users.groups.render.gid) # For HW Transcoding
           ];
           devices = [
             "/dev/dri:/dev/dri" # HW Transcoding acceleration. See https://immich.app/docs/features/hardware-transcoding
           ];
           volumes = [
             "/etc/localtime:/etc/localtime:ro"
+            "${./helmet.json}:/etc/immich/helmet.json:ro"
+            (containerLib.mkMappedVolumeForUser "${storeRoot}/cache/server" "/cache")
             (containerLib.mkMappedVolumeForUser "${storeRoot}/cache/thumbnails" "/data/thumbs")
             (containerLib.mkMappedVolumeForUser "${storeRoot}/cache/profile" "/data/profile")
             (containerLib.mkMappedVolumeForUser externalStoreRoot "/data")
