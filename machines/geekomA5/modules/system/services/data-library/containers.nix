@@ -125,25 +125,8 @@ in
           }
         ];
       };
-      calibre = rec {
+      calibre = {
         upstream = "http://127.0.0.1:${portsCfg.calibre.portStr}";
-        # OPDS/KoSync paths use forward-auth directly in extraConfig.
-        policy = "users";
-        extraConfig = ''
-          # Calibre trusts Remote-User once reverse-proxy auth is on, so a client must never set it
-          request_header -Remote-User
-          request_header -Remote-Groups
-          request_header -Remote-Email
-          request_header -Remote-Name
-
-          @proxyAuthPaths path /opds* /kosync/users/* /kosync/syncs/*
-          handle @proxyAuthPaths {
-            import forward-auth-authelia-basic
-            # OPDS only falls back to the proxy header when no Authorization header is present
-            request_header -Authorization
-            reverse_proxy ${upstream}
-          }
-        '';
       };
     };
   };
