@@ -92,7 +92,7 @@
     };
 
     home-server-nixos-secrets = {
-      url = "git+ssh://git@github.com/pedorich-n/home-server-nixos-secrets?ref=refs/heads/main";
+      url = "git+ssh://git@github.com/pedorich-n/home-server-nixos-secrets?ref=refs/heads/immich-v4";
       flake = false;
     };
 
