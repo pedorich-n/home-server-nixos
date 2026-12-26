@@ -50,7 +50,7 @@ versioning = 'regex:^(?<major>\d{4})\.(?<minor>\d+)\.(?<patch>\d+)$'
 [immich-machine-learning]
 image = 'immich-app/immich-machine-learning'
 registry = 'ghcr.io'
-version = 'v3.4.3'
+version = 'v4.0.1'
 versioning = 'semver'
 
 [immich-postgresql]
@@ -63,7 +63,7 @@ versioning = 'regex:^(?<major>14)-vectorchord(?<minor>0\.4\.\d+)'
 [immich-server]
 image = 'immich-app/immich-server'
 registry = 'ghcr.io'
-version = 'v3.4.3'
+version = 'v4.0.1'
 versioning = 'semver'
 
 [immich-valkey]
