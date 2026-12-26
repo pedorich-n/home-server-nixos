@@ -28,9 +28,9 @@ let
 
   portsCfg = config.custom.networking.ports.tcp;
 
-  # CWA's s6 init runs as root, chowns its volumes, and then drops permissions to PUID/GUID.
+  # The image's s6 init runs as root, chowns its volumes, and then drops permissions to PUID/GUID.
   # So we need to idmap volumes for both users
-  mkMappedVolumeForCwa =
+  mkMappedVolumeForCalibre =
     {
       hostPath,
       containerPath,
@@ -92,7 +92,7 @@ in
         port = 31300;
         openFirewall = false;
       };
-      cwa = {
+      calibre = {
         port = 31700;
         openFirewall = false;
       };
@@ -125,25 +125,8 @@ in
           }
         ];
       };
-      cwa = rec {
-        upstream = "http://127.0.0.1:${portsCfg.cwa.portStr}";
-        # OPDS/KoSync paths use forward-auth directly in extraConfig.
-        policy = "users";
-        extraConfig = ''
-          # CWA trusts Remote-User once reverse-proxy auth is on, so a client must never set it
-          request_header -Remote-User
-          request_header -Remote-Groups
-          request_header -Remote-Email
-          request_header -Remote-Name
-
-          @proxyAuthPaths path /opds* /kosync/users/* /kosync/syncs/*
-          handle @proxyAuthPaths {
-            import forward-auth-authelia-basic
-            # OPDS only falls back to the proxy header when no Authorization header is present
-            request_header -Authorization
-            reverse_proxy ${upstream}
-          }
-        '';
+      calibre = {
+        upstream = "http://127.0.0.1:${portsCfg.calibre.portStr}";
       };
     };
   };
@@ -381,7 +364,7 @@ in
             DEFAULT_RELEASE_SOURCE = "prowlarr";
 
             INGEST_DIR = "/data/ingest/books";
-            CALIBRE_WEB_URL = networkingLib.mkLocalUrl "cwa";
+            CALIBRE_WEB_URL = networkingLib.mkLocalUrl "calibre";
             FILE_ORGANIZATION = "rename";
             TEMPLATE_RENAME = "{Author} - {Title} ({Year})";
 
@@ -420,7 +403,7 @@ in
         unitConfig = afterDownloaders;
       };
 
-      cwa = {
+      calibre = {
         wantsCaddy = true;
         wantsAuthelia = true;
         useGlobalContainers = true;
@@ -437,25 +420,25 @@ in
           environments = defaultEnvs // {
             inherit (containerLib.containerIds) PUID PGID;
           };
-          environmentFiles = [ config.sops.secrets."data-library/calibre_web_automated.env".path ];
+          environmentFiles = [ config.sops.secrets."data-library/calibre.env".path ];
           volumes = [
-            (mkMappedVolumeForCwa {
-              hostPath = "${storeRoot}/cwa/config";
+            (mkMappedVolumeForCalibre {
+              hostPath = "${storeRoot}/calibre/config";
               containerPath = "/config";
               hostGroup = config.users.groups.${config.users.users.user.group}.gid;
             })
-            (mkMappedVolumeForCwa {
+            (mkMappedVolumeForCalibre {
               hostPath = "${externalStoreRoot}/media/books";
               containerPath = "/calibre-library";
               hostGroup = config.users.groups.media.gid;
             })
-            (mkMappedVolumeForCwa {
+            (mkMappedVolumeForCalibre {
               hostPath = "${externalStoreRoot}/ingest/books";
               containerPath = "/cwa-book-ingest";
               hostGroup = config.users.groups.media.gid;
             })
           ];
-          publishPorts = [ "127.0.0.1:${portsCfg.cwa.portStr}:8083" ];
+          publishPorts = [ "127.0.0.1:${portsCfg.calibre.portStr}:8083" ];
           inherit networks;
         };
       };

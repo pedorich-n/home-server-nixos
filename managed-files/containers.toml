@@ -19,11 +19,11 @@ registry = 'ghcr.io'
 version = '3.0.1'
 versioning = 'semver'
 
-[cwa]
-digest = 'sha256:5e00373854247750cc3e4479b492ae09293ff5e06ed10177f226634d97888679'
-image = 'crocodilestick/calibre-web-automated'
-registry = 'docker.io'
-version = 'v4.0.8'
+[calibre]
+digest = 'sha256:55cfbd9b040d94fb61cd2a6f4b75ac03417c4cc9361ce2d22a029e9caf863787'
+image = 'new-usemame/calibre-web-nextgen'
+registry = 'ghcr.io'
+version = 'v4.1.97'
 versioning = 'semver'
 
 [gluetun]

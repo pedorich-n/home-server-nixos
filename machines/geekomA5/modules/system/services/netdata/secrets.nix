@@ -101,8 +101,8 @@ in
             url = "${networkingLib.mkLocalUrl "authelia"}/api/health";
           }
           {
-            name = "CWA";
-            url = "${networkingLib.mkLocalUrl "cwa"}/health";
+            name = "Calibre";
+            url = "${networkingLib.mkLocalUrl "calibre"}/health";
           }
           {
             name = "Forgejo";

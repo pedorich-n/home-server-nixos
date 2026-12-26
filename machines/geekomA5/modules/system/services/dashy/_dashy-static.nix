@@ -84,9 +84,7 @@ let
             slug = "koito";
           })
           (mkEntry {
-            slug = "cwa";
-            title = "Calibre Web";
-            iconName = "calibre";
+            slug = "calibre";
           })
         ];
       }

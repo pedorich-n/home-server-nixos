@@ -212,9 +212,9 @@ in
             };
           })
           (mkOidcProviderPrivate {
-            name = "cwa";
+            name = "calibre";
             redirectUris = [
-              "${networkingLib.mkLocalUrl "cwa"}/login/generic/authorized"
+              "${networkingLib.mkLocalUrl "calibre"}/login/generic/authorized"
             ];
           })
           (mkOidcProviderPublic {
