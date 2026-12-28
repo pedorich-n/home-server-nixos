@@ -8,7 +8,7 @@
 }:
 let
   storeRoot = storageLib.storePath "grist";
-  portsCfg = config.custom.networking.ports.tcp;
+  portsCfg = config.custom.networking.ports.tcp.grist;
 in
 {
   custom = {
@@ -18,7 +18,7 @@ in
     };
 
     services.caddy.hosts.grist = {
-      upstream = "http://127.0.0.1:${portsCfg.grist.portStr}";
+      upstream = "http://127.0.0.1:${portsCfg.portStr}";
     };
   };
 
@@ -64,15 +64,13 @@ in
         # See https://support.getgrist.com/self-managed/#how-do-i-sandbox-documents
         GRIST_SANDBOX_FLAVOR = "gvisor";
 
-        REDIS_URL = "redis://host.containers.internal:${portsCfg.redis-grist.portStr}/1";
-
         GRIST_MCP_ENABLED = "true";
       };
       environmentFiles = [ config.sops.secrets."grist/main.env".path ];
       volumes = [
         (containerLib.mkMappedVolumeForUser "${storeRoot}/persist" "/persist")
       ];
-      publishPorts = [ "127.0.0.1:${portsCfg.grist.portStr}:8484" ];
+      publishPorts = [ "127.0.0.1:${portsCfg.portStr}:8484" ];
       inherit (containerLib.containerIds) user;
     };
   };
