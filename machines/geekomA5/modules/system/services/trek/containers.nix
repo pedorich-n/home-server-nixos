@@ -9,28 +9,6 @@
 let
   storeRoot = storageLib.storePath "trek";
   portsCfg = config.custom.networking.ports.tcp.trek;
-
-  # Trek runs as 1000:1000 (node:node) in the container, with no real way to remap it,
-  # so we need to map the volume with the correct permissions.
-  # See https://github.com/mauriceboe/TREK/discussions/1021
-  mkMappedVolumeForCustom =
-    hostPath: containerPath:
-    containerLib.mkIdMappedVolume {
-      inherit hostPath containerPath;
-      uidMappings = [
-        {
-          idNamespace = 1000;
-          idHost = config.users.users.user.uid;
-        }
-      ];
-
-      gidMappings = [
-        {
-          idNamespace = 1000;
-          idHost = config.users.groups.${config.users.users.user.group}.gid;
-        }
-      ];
-    };
 in
 {
   custom = {
@@ -40,7 +18,7 @@ in
     };
 
     services.caddy.hosts.trek = {
-      upstream = "http://127.0.0.1:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
       # See https://github.com/mauriceboe/TREK/wiki/Reverse-Proxy#caddy
       extraConfig = ''
         request_body max_size 500mb
@@ -78,11 +56,24 @@ in
         SMTP_PORT = "465";
       };
       environmentFiles = [ config.sops.secrets."trek/main.env".path ];
+      # Trek runs as 1000:1000 (node:node) in the container, with no real way to remap it,
+      # so we need to map the volumes with the correct permissions.
+      # See https://github.com/mauriceboe/TREK/discussions/1021
       volumes = [
-        (mkMappedVolumeForCustom "${storeRoot}/data" "/app/data")
-        (mkMappedVolumeForCustom "${storeRoot}/uploads" "/app/uploads")
+        (containerLib.mkUserVolumeWith {
+          hostPath = "${storeRoot}/data";
+          containerPath = "/app/data";
+          containerUid = 1000;
+          containerGid = 1000;
+        })
+        (containerLib.mkUserVolumeWith {
+          hostPath = "${storeRoot}/uploads";
+          containerPath = "/app/uploads";
+          containerUid = 1000;
+          containerGid = 1000;
+        })
       ];
-      publishPorts = [ "127.0.0.1:${portsCfg.portStr}:3000" ];
+      publishPorts = [ "${portsCfg.loopbackAddr}:3000" ];
     };
   };
 

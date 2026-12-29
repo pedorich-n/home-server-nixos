@@ -4,10 +4,10 @@ This might happen if OAuth Identity Provider re-creates users with new IDs and s
 
 ### Immich
 
-1. Got to `https://immich.<domain>/user-settings?isOpen=oauth`
+1. Go to `https://immich.<domain>/user-settings?isOpen=oauth`
 2. Unlink OAuth
 3. Log out
-4. Log in with using IdP
+4. Log in using IdP
 
 ### Jellyfin
 

@@ -17,7 +17,7 @@ in
     };
 
     services.caddy.hosts.lidarr = {
-      upstream = "http://127.0.0.1:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
       auth = "authelia";
       routes = [
         {
@@ -86,6 +86,10 @@ in
     package = pkgs-unstable.lidarr;
     group = "media";
     dataDir = storageLib.storePath "media-library/lidarr";
+
+    environmentFiles = [
+      config.sops.secrets."media-library/lidarr.env".path
+    ];
 
     settings = {
       app = {

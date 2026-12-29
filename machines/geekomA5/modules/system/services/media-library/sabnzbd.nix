@@ -9,7 +9,7 @@
 let
   portsCfg = config.custom.networking.ports.tcp.sabnzbd;
 
-  usenetRoot = "/mnt/external/data-library/downloads/usenet";
+  usenetRoot = "${storageLib.externalDataset "data-library"}/downloads/usenet";
 in
 {
 
@@ -20,7 +20,7 @@ in
     };
 
     services.caddy.hosts.sabnzbd = {
-      upstream = "http://127.0.0.1:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
       auth = "authelia";
       routes = [
         {

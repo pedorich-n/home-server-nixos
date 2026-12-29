@@ -1,6 +1,9 @@
-{ inputs, ... }:
 {
-  flake.builders.nixosConfigurations = {
+  inputs,
+  ...
+}:
+{
+  builders.nixosConfigurations = {
     geekomA5 = {
       withPresets =
         presets: with presets; [

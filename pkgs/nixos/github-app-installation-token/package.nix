@@ -1,5 +1,6 @@
 {
   writeShellApplication,
+  coreutils,
   curl,
   jq,
   openssl,
@@ -8,6 +9,7 @@
 writeShellApplication {
   name = "github-app-installation-token";
   runtimeInputs = [
+    coreutils
     curl
     jq
     openssl

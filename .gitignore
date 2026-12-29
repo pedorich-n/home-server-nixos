@@ -10,7 +10,12 @@ result
 # Python
 **/*.pyc
 **/__pycache__
+**/.mypy_cache
 **/.ruff_cache
+
+# Editors/tools
+.codegraph
+.vscode
 
 # Terraform
 **/.terraform

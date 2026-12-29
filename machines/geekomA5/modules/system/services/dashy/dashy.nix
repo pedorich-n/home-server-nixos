@@ -11,13 +11,6 @@ let
   };
 in
 {
-  custom = {
-    networking.ports.tcp.dashy = {
-      port = 30000;
-      openFirewall = false;
-    };
-  };
-
   custom.services.caddy.hosts = {
     dashy = {
       kind = "static";

@@ -22,7 +22,7 @@ in
     };
 
     services.caddy.hosts.prowlarr = {
-      upstream = "http://127.0.0.1:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
       auth = "authelia";
       routes = [
         {
@@ -62,7 +62,7 @@ in
 
       preStart = ''
         bundle=${customCaBundle}
-        trawlCa=/mnt/store/trawl/proxy-ca/ca.crt
+        trawlCa=${storageLib.storePath "trawl/proxy-ca/ca.crt"}
         if [ -f "$trawlCa" ]; then
           cat /etc/ssl/certs/ca-certificates.crt "$trawlCa" > "$bundle"
         else

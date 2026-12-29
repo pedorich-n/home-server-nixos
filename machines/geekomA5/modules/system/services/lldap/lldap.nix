@@ -9,7 +9,7 @@ let
   portsCfg = config.custom.networking.ports.tcp;
 
   bootstrap = pkgs.callPackage ./bootstrap/_bootstrap.nix {
-    lldapHttpPort = portsCfg.lldap-http.portStr;
+    lldapHttpUrl = portsCfg.lldap-http.loopbackUrl;
     lldapAdminPasswordFile = config.sops.secrets."lldap/users/admin/password".path;
   };
 
@@ -34,7 +34,7 @@ in
   };
 
   custom.services.caddy.hosts.lldap = {
-    upstream = "http://127.0.0.1:${portsCfg.lldap-http.portStr}";
+    upstream = portsCfg.lldap-http.loopbackUrl;
   };
 
   users = {

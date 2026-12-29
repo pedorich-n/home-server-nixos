@@ -27,6 +27,21 @@ JWT_JOSE_HEADER='{
     "typ": "JWT"
 }'
 
+if [[ -z "${APP_ID:-}" || -z "${APP_LOGIN:-}" || -z "${APP_PRIVATE_KEY:-}" ]]; then
+	echo "APP_ID, APP_LOGIN and APP_PRIVATE_KEY must be set" >&2
+	exit 1
+fi
+
+if [[ ! "${APP_ID}" =~ ^[0-9]+$ ]]; then
+	echo "APP_ID must be numeric" >&2
+	exit 1
+fi
+
+if [[ ! "${APP_LOGIN}" =~ ^[A-Za-z0-9-]+$ ]]; then
+	echo "APP_LOGIN contains invalid characters" >&2
+	exit 1
+fi
+
 build_jwt_payload() {
 	now=$(date +%s)
 	iat=$((now - JWT_IAT_DRIFT))
@@ -60,20 +75,35 @@ request_access_token() {
 
 	auth_header="Authorization: Bearer ${generated_jwt}"
 	app_installations_response=$(
-		curl -sX GET \
-			-H "${auth_header}" \
-			-H "${API_HEADER}" \
+		curl --fail-with-body \
+			--silent \
+			--show-error \
+			--request GET \
+			--header "${auth_header}" \
+			--header "${API_HEADER}" \
 			"${APP_INSTALLATIONS_URI}"
 	)
 
-	access_token_url=$(echo "${app_installations_response}" | jq --raw-output '.[] | select (.account.login == "'"${APP_LOGIN}"'" and .app_id  == '"${APP_ID}"') .access_tokens_url')
+	access_token_url=$(echo "${app_installations_response}" | jq --raw-output \
+		--arg app_login "${APP_LOGIN}" \
+		--argjson app_id "${APP_ID}" \
+		'.[] | select(.account.login == $app_login and .app_id == $app_id) | .access_tokens_url')
 
-	curl -sX POST \
-		-H "${CONTENT_LENGTH_HEADER}" \
-		-H "${auth_header}" \
-		-H "${API_HEADER}" \
+	if [[ -z "${access_token_url}" || "${access_token_url}" == "null" ]]; then
+		echo "No installation found for app ${APP_ID} on ${APP_LOGIN}" >&2
+		exit 1
+	fi
+
+	curl --fail-with-body \
+		--silent \
+		--show-error \
+		--request POST \
+		--header "${CONTENT_LENGTH_HEADER}" \
+		--header "${auth_header}" \
+		--header "${API_HEADER}" \
 		"${access_token_url}" |
 		jq --raw-output .token
 }
 
 request_access_token
+unset generated_jwt encoded_mac jwt_payload encoded_jwt_parts auth_header app_installations_response access_token_url APP_PRIVATE_KEY

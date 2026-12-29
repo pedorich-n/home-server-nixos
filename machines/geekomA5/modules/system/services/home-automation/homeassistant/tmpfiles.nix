@@ -23,10 +23,12 @@ in
   systemd.tmpfiles.settings = {
     "90-homeassistant" = {
       "${storeRoot}/homeassistant" = {
-        "C+" = tmpfilesLib.mkDefaultTmpDirectory "${mergedHaSource}";
+        "C+" = tmpfilesLib.defaultDirRule // {
+          argument = "${mergedHaSource}";
+        };
       };
       "${storeRoot}/homeassistant/local" = {
-        "d" = tmpfilesLib.mkDefaultTmpDirectory "";
+        "d" = tmpfilesLib.defaultDirRule;
       };
     };
   };

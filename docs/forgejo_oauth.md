@@ -3,7 +3,7 @@
 ```bash
 ❯ nix shell nixpkgs#forgejo
 
-❯ sudo -u forgejo forgejo admin auth add-oauth \
+❯ sudo -u forgejo "$(command -v forgejo)" admin auth add-oauth \
   --work-path /var/lib/forgejo \
   --provider=openidConnect \
   --name=authelia \

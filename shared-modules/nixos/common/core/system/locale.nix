@@ -1,11 +1,15 @@
 {
+  lib,
+  ...
+}:
+{
   i18n = {
-    defaultLocale = "en_US.UTF-8";
+    defaultLocale = lib.mkDefault "en_US.UTF-8";
     extraLocaleSettings = {
-      "LC_TIME" = "en_GB.UTF-8"; # dd/MM/YYYY
-      "LC_MEASUREMENT" = "en_GB.UTF-8"; # Metric
-      "LC_PAPER" = "en_GB.UTF-8"; # A4
-      "LC_NUMERIC" = "C"; # Dot, no digit grouping
+      "LC_TIME" = lib.mkDefault "en_GB.UTF-8"; # dd/MM/YYYY
+      "LC_MEASUREMENT" = lib.mkDefault "en_GB.UTF-8"; # Metric
+      "LC_PAPER" = lib.mkDefault "en_GB.UTF-8"; # A4
+      "LC_NUMERIC" = lib.mkDefault "C"; # Dot, no digit grouping
     };
 
     supportedLocales = [
@@ -14,5 +18,5 @@
     ];
   };
 
-  time.timeZone = "Asia/Tokyo";
+  time.timeZone = lib.mkDefault "Asia/Tokyo";
 }

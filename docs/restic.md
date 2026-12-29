@@ -6,6 +6,10 @@ Restic backups are exposed as a service in nix under [`services.restic.backups`]
 
 ## Initializing new repository with Backblaze
 
+> [!NOTE]
+> Buckets and application keys for this host are normally created by `terraform/backblaze`.
+> The manual steps below are a fallback.
+
 1. Go to [Backblaze](https://secure.backblaze.com/b2_buckets.htm) and create new private Bucket.
    1. The bucket name has to be unique across all backblaze buckets of all users. So use naming scheme like `<something>-backup-<random>`. Random can be obtained from `pwgen`, for example `nix run nixpkgs#pwgen -- --secure 10 1`
    2. Change "Lifecycle Settings" to "Keep only the last version of the file" (restic will take care of versioning)

@@ -68,14 +68,6 @@
             };
           };
 
-          paperless = {
-            type = "zfs_fs";
-            options = {
-              mountpoint = storageLib.externalDataset "paperless-library";
-              quota = "10G";
-            };
-          };
-
           papra = {
             type = "zfs_fs";
             options = {

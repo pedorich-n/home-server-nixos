@@ -7,6 +7,16 @@
 let
   mapMergeAttrsList = f: list: lib.mergeAttrsList (lib.map f list);
 
+  mkSecretsWith = attrs: names: lib.genAttrs names (_: attrs);
+
+  mkOwnedSecrets =
+    {
+      owner,
+      group,
+      names,
+    }:
+    mkSecretsWith { inherit owner group; } names;
+
   secretsRoot = "${inputs.home-server-nixos-secrets}/sops/encrypted/${config.networking.hostName}";
   sopsFilePathFor = filePath: "${secretsRoot}/${filePath}";
 
@@ -40,21 +50,10 @@ let
     in
     mapMergeAttrsList mkResticSecrets backups;
 
-  osUserPasswords =
-    let
-      users = [
-        "root"
-        "user"
-      ];
-
-      mkUserPasswordSecret = user: {
-        "os_passwords/${user}" = {
-          neededForUsers = true;
-        };
-      };
-
-    in
-    mapMergeAttrsList mkUserPasswordSecret users;
+  osUserPasswords = mkSecretsWith { neededForUsers = true; } [
+    "os_passwords/root"
+    "os_passwords/user"
+  ];
 
   acmeSecrets = {
     "cloudflare/api_tokens/acme" = {
@@ -65,43 +64,39 @@ let
 
   autheliaSecrets =
     let
+      owner = config.services.authelia.instances.main.user;
+      group = config.services.authelia.instances.main.group;
+
+      mkOidcSecrets = service: {
+        "authelia/oidc/${service}/client_id" = { inherit owner group; };
+        "authelia/oidc/${service}/client_secret_hashed" = { inherit owner group; };
+      };
+
+      oidcServices = [
+        # keep-sorted start
+        "airtrail"
+        "audiobookshelf"
+        "calibre"
+        "forgejo"
+        "grist"
+        "homeassistant"
+        "immich"
+        "librechat"
+        "olivetin"
+        "papra"
+        "recyclarr"
+        "safebucket"
+        "shelfmark"
+        "trek"
+        # keep-sorted end
+      ];
+
       secrets = [
         # keep-sorted start
         "authelia/jwt_secret"
-        "authelia/oidc/airtrail/client_id"
-        "authelia/oidc/airtrail/client_secret_hashed"
-        "authelia/oidc/audiobookshelf/client_id"
-        "authelia/oidc/audiobookshelf/client_secret_hashed"
-        "authelia/oidc/calibre/client_id"
-        "authelia/oidc/calibre/client_secret_hashed"
-        "authelia/oidc/forgejo/client_id"
-        "authelia/oidc/forgejo/client_secret_hashed"
-        "authelia/oidc/grist/client_id"
-        "authelia/oidc/grist/client_secret_hashed"
         "authelia/oidc/hmac_secret"
-        "authelia/oidc/homeassistant/client_id"
-        "authelia/oidc/homeassistant/client_secret_hashed"
-        "authelia/oidc/immich/client_id"
-        "authelia/oidc/immich/client_secret_hashed"
-        "authelia/oidc/jellyfin/client_id"
-        "authelia/oidc/jellyfin/client_secret_hashed"
-        "authelia/oidc/librechat/client_id"
-        "authelia/oidc/librechat/client_secret_hashed"
-        "authelia/oidc/olivetin/client_id"
-        "authelia/oidc/olivetin/client_secret_hashed"
         "authelia/oidc/olivetin/client_secret_raw"
-        "authelia/oidc/papra/client_id"
-        "authelia/oidc/papra/client_secret_hashed"
         "authelia/oidc/papra/client_secret_raw"
-        "authelia/oidc/recyclarr/client_id"
-        "authelia/oidc/recyclarr/client_secret_hashed"
-        "authelia/oidc/safebucket/client_id"
-        "authelia/oidc/safebucket/client_secret_hashed"
-        "authelia/oidc/shelfmark/client_id"
-        "authelia/oidc/shelfmark/client_secret_hashed"
-        "authelia/oidc/trek/client_id"
-        "authelia/oidc/trek/client_secret_hashed"
-        "authelia/redis/password"
         "authelia/session_secret"
         "authelia/smtp/password"
         "authelia/smtp/username"
@@ -109,81 +104,76 @@ let
         # keep-sorted end
       ];
 
-      mkSecret = secret: {
-        ${secret} = {
-          owner = config.services.authelia.instances.main.user;
-          group = config.services.authelia.instances.main.group;
-        };
-      };
-
       extraSecrets = {
         "authelia/oidc/jwks.key" = {
           sopsFile = sopsFilePathFor "authelia/oidc/jwks.key";
           format = "binary";
-          owner = config.services.authelia.instances.main.user;
-          group = config.services.authelia.instances.main.group;
+          inherit owner group;
         };
       };
 
     in
-    (mapMergeAttrsList mkSecret secrets) // extraSecrets;
+    mkOwnedSecrets {
+      inherit owner group;
+      names = secrets;
+    }
+    // mapMergeAttrsList mkOidcSecrets oidcServices
+    // extraSecrets;
 
   lldapSecrets =
     let
+      owner = config.users.users.lldap.name;
+      group = config.users.users.lldap.group;
+
+      mkUserSecrets = user: {
+        "lldap/users/${user}/email" = { inherit owner group; };
+        "lldap/users/${user}/password" = { inherit owner group; };
+        "lldap/users/${user}/username" = { inherit owner group; };
+      };
+
+      users = [
+        # keep-sorted start
+        "admin"
+        "authelia"
+        "jellyfin"
+        "radicale"
+        "service_calendar_sync"
+        "service_jksv"
+        "user_1"
+        # keep-sorted end
+      ];
+
       secrets = [
         # keep-sorted start
         "lldap/jwt_secret"
         "lldap/key_seed"
-        "lldap/users/admin/email"
-        "lldap/users/admin/password"
-        "lldap/users/admin/username"
-        "lldap/users/authelia/email"
-        "lldap/users/authelia/password"
-        "lldap/users/authelia/username"
-        "lldap/users/jellyfin/email"
-        "lldap/users/jellyfin/password"
-        "lldap/users/jellyfin/username"
-        "lldap/users/radicale/email"
-        "lldap/users/radicale/password"
-        "lldap/users/radicale/username"
-        "lldap/users/service_calendar_sync/email"
-        "lldap/users/service_calendar_sync/password"
-        "lldap/users/service_calendar_sync/username"
-        "lldap/users/service_jksv/email"
-        "lldap/users/service_jksv/password"
-        "lldap/users/service_jksv/username"
         "lldap/users/user_1/displayname"
-        "lldap/users/user_1/email"
-        "lldap/users/user_1/password"
-        "lldap/users/user_1/username"
         # keep-sorted end
       ];
 
-      mkSecret = secret: {
-        ${secret} = {
-          owner = config.users.users.lldap.name;
-          group = config.users.users.lldap.group;
-        };
-      };
-
     in
-    mapMergeAttrsList mkSecret secrets;
+    mkOwnedSecrets {
+      inherit owner group;
+      names = secrets;
+    }
+    // mapMergeAttrsList mkUserSecrets users;
 
   redisSecrets =
     let
-      secrets = [
+      services = [
         "authelia"
         "safebucket"
       ];
-
-      mkSecret = service: {
+    in
+    mapMergeAttrsList (
+      service:
+      lib.optionalAttrs config.services.redis.servers.${service}.enable {
         "redis/${service}/password" = {
           owner = config.services.redis.servers.${service}.user;
           group = config.services.redis.servers.${service}.group;
         };
-      };
-    in
-    mapMergeAttrsList mkSecret secrets;
+      }
+    ) services;
 
   mbsyncSecrets =
     let
@@ -204,26 +194,30 @@ let
         "forgejo/secrets/secret_key"
       ];
 
-      mkSecret = secret: {
-        ${secret} = {
-          owner = config.services.forgejo.user;
-          group = config.services.forgejo.group;
-        };
-      };
     in
-    mapMergeAttrsList mkSecret secrets;
+    mkOwnedSecrets {
+      owner = config.services.forgejo.user;
+      group = config.services.forgejo.group;
+      names = secrets;
+    };
 
   cloudflaredSecrets = {
+    #LINK - terraform/cloudflare/credentials.tf
+    #LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
     "cloudflared/n8n_tunnel_credentials" = {
       sopsFile = sopsFilePathFor "cloudflared/n8n_credentials_json.txt";
       format = "binary";
     };
 
+    #LINK - terraform/cloudflare/credentials.tf
+    #LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
     "cloudflared/safebucket_tunnel_credentials" = {
       sopsFile = sopsFilePathFor "cloudflared/safebucket_credentials_json.txt";
       format = "binary";
     };
 
+    #LINK - terraform/cloudflare/credentials.tf
+    #LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
     "cloudflared/searxng_mcp_tunnel_credentials" = {
       sopsFile = sopsFilePathFor "cloudflared/searxng_mcp_credentials_json.txt";
       format = "binary";
@@ -237,14 +231,12 @@ let
         "netdata/notifications/telegram/recipient"
       ];
 
-      mkSecret = secret: {
-        ${secret} = {
-          owner = config.services.netdata.user;
-          group = config.services.netdata.group;
-        };
-      };
     in
-    mapMergeAttrsList mkSecret secrets;
+    mkOwnedSecrets {
+      owner = config.services.netdata.user;
+      group = config.services.netdata.group;
+      names = secrets;
+    };
 
   rustfsSecrets =
     let
@@ -258,25 +250,16 @@ let
         "grist"
       ];
 
-      secrets = lib.foldl' (acc: user: acc ++ (mkS3Credentials user)) [ ] s3Users;
-
-      mkSecret = secret: {
-        ${secret} = {
-          owner = config.services.rustfs.user;
-          group = config.services.rustfs.group;
-        };
-      };
+      secrets = lib.concatMap mkS3Credentials s3Users;
     in
-    mapMergeAttrsList mkSecret secrets;
+    mkOwnedSecrets {
+      owner = config.services.rustfs.user;
+      group = config.services.rustfs.group;
+      names = secrets;
+    };
 
   sabnzbdSecrets =
     let
-      mkSecret = secret: {
-        ${secret} = {
-          owner = config.services.sabnzbd.user;
-          group = config.services.sabnzbd.group;
-        };
-      };
       secrets = [
         "sabnzbd/api_key"
         "sabnzbd/nzb_key"
@@ -286,7 +269,11 @@ let
         "sabnzbd/servers/thundernews/password"
       ];
     in
-    mapMergeAttrsList mkSecret secrets;
+    mkOwnedSecrets {
+      owner = config.services.sabnzbd.user;
+      group = config.services.sabnzbd.group;
+      names = secrets;
+    };
 
   tombSecrets =
     let
@@ -354,7 +341,6 @@ in
           key = "";
         };
         "homeassistant/api/key" = { };
-        "immich/api/immich-go/key" = { };
         "jellyfin/api/restic_key" = { };
         "mosquitto/users/homeassistant/password" = { };
         "mosquitto/users/iot-device/password" = { };
@@ -378,7 +364,6 @@ in
           sopsFile = sopsFilePathFor "renovate/github_renovate_app.pem";
           format = "binary";
         };
-        "tailscale/oauth_clients/server/id" = { };
         "tailscale/oauth_clients/server/secret" = { };
         "telegram-airtable-lessons/calendar_loader.toml" = {
           sopsFile = sopsFilePathFor "telegram-airtable-lessons/calendar_loader.toml";

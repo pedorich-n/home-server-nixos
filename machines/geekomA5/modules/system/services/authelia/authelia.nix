@@ -26,12 +26,10 @@ let
     };
 
   stateRoot = "/var/lib/authelia-main";
-
-  socketPath = "/run/authelia-main/authelia.sock";
 in
 {
   custom.services.caddy.hosts.authelia = {
-    upstream = "unix/${socketPath}";
+    upstream = "unix/${autheliaLib.socketPath}";
   };
 
   systemd.services = {
@@ -48,6 +46,9 @@ in
       serviceConfig = {
         RuntimeDirectory = "authelia-main";
         RuntimeDirectoryMode = "0750";
+        LoadCredential = [
+          "redisPassword:${config.sops.secrets."redis/authelia/password".path}"
+        ];
         SupplementaryGroups = [
           config.services.redis.servers.authelia.group
         ];
@@ -76,7 +77,7 @@ in
 
       environmentVariables = {
         X_AUTHELIA_CONFIG_FILTERS = "template";
-        AUTHELIA_SESSION_REDIS_PASSWORD_FILE = config.sops.secrets."authelia/redis/password".path;
+        AUTHELIA_SESSION_REDIS_PASSWORD_FILE = "%d/redisPassword";
       };
 
       settings = {
@@ -88,7 +89,7 @@ in
         };
 
         server = {
-          address = "unix://${socketPath}?umask=0117"; # 660 permissions
+          address = "unix://${autheliaLib.socketPath}?umask=0117"; # 660 permissions
 
           buffers = {
             # default is 4096. Increasing this should help mitigate the "431 Request Header Fields Too Large" error

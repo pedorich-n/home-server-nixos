@@ -1,5 +1,9 @@
 {
+  lib,
+  ...
+}:
+{
   programs.zsh = {
-    enable = true;
+    enable = lib.mkDefault true;
   };
 }

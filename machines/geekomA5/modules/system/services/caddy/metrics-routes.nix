@@ -1,25 +1,20 @@
 {
   config,
   lib,
-  networkingLib,
   ...
 }:
 let
   portsCfg = config.custom.networking.ports.tcp;
   cfg = config.custom.services.caddy.metrics;
 
-  host = networkingLib.mkCustomUrl {
-    scheme = "http";
-    service = "metrics";
-    port = portsCfg.caddy-metrics.port;
-  };
+  host = portsCfg.caddy-metrics.loopbackUrl;
 in
 {
   options.custom.services.caddy.metrics = {
     host = lib.mkOption {
       type = lib.types.str;
       default = host;
-      description = "Host (including port) to serve Caddy metrics on, e.g. http://metrics:9200";
+      description = "Host (including port) to serve Caddy metrics on, e.g. http://127.0.0.1:9200";
     };
 
     routes = lib.mkOption {
@@ -45,6 +40,7 @@ in
 
   config = lib.mkIf (cfg.routes != { }) {
     services.caddy.virtualHosts."${cfg.host}" = {
+      listenAddresses = [ "127.0.0.1" ];
       logFormat = null; # Disable access logs for metrics host
       extraConfig = lib.concatLines (
         lib.mapAttrsToList (name: route: ''

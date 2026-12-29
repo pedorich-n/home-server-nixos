@@ -11,9 +11,9 @@ let
   portsCfg = config.custom.networking.ports.tcp;
 
   # SearXNG runs as 977:977 in the container, so we need to map the volume with the correct permissions.
-  mkMappedVolumeForCustom =
+  mkSearxngVolume =
     hostPath: containerPath:
-    containerLib.mkIdMappedVolume {
+    containerLib.mkVolumeWithIdmap {
       inherit hostPath containerPath;
       uidMappings = [
         {
@@ -46,11 +46,11 @@ in
     };
 
     services.caddy.hosts.searxng = {
-      upstream = "http://127.0.0.1:${portsCfg.searxng.portStr}";
+      upstream = portsCfg.searxng.loopbackUrl;
       routes = [
         {
           path = "/mcp";
-          upstream = "http://127.0.0.1:${portsCfg.searxng-mcp.portStr}";
+          upstream = portsCfg.searxng-mcp.loopbackUrl;
         }
       ];
     };
@@ -66,10 +66,10 @@ in
         SEARXNG_BASE_URL = networkingLib.mkLocalUrl "searxng";
       };
       environmentFiles = [ config.sops.secrets."searxng/main.env".path ];
-      publishPorts = [ "127.0.0.1:${portsCfg.searxng.portStr}:8080" ];
+      publishPorts = [ "${portsCfg.searxng.loopbackAddr}:8080" ];
       volumes = [
-        (mkMappedVolumeForCustom "${storeRoot}/data" "/var/cache/searxng")
-        (mkMappedVolumeForCustom "${storeRoot}/config" "/etc/searxng")
+        (mkSearxngVolume "${storeRoot}/data" "/var/cache/searxng")
+        (mkSearxngVolume "${storeRoot}/config" "/etc/searxng")
       ];
     };
   };

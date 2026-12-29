@@ -15,7 +15,7 @@ in
     services = {
       caddy.metrics.routes = {
         rustic-exporter = {
-          url = "http://127.0.0.1:${portsCfg.portStr}";
+          url = portsCfg.loopbackUrl;
         };
       };
 

@@ -26,16 +26,22 @@
     package = pkgs-unstable.cloudflared;
 
     tunnels = {
+      #LINK - terraform/cloudflare/tunnels.tf
+      #LINK - terraform/cloudflare/credentials.tf
       "2baf7b93-3b0f-4f3f-ac47-e8a91ec9a290" = {
         credentialsFile = config.sops.secrets."cloudflared/n8n_tunnel_credentials".path;
         default = "http_status:403";
       };
 
+      #LINK - terraform/cloudflare/tunnels.tf
+      #LINK - terraform/cloudflare/credentials.tf
       "730b50ac-035d-44e5-8b25-0c1c1e42ccac" = {
         credentialsFile = config.sops.secrets."cloudflared/safebucket_tunnel_credentials".path;
         default = "http_status:403";
       };
 
+      #LINK - terraform/cloudflare/tunnels.tf
+      #LINK - terraform/cloudflare/credentials.tf
       "91fbdfcd-dc19-4440-bad4-2d1accdf4464" = {
         credentialsFile = config.sops.secrets."cloudflared/searxng_mcp_tunnel_credentials".path;
         default = "http_status:403";

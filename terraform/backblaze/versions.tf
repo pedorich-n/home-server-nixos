@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= 1.10.0"
+
   required_providers {
     corefunc = {
       source  = "northwood-labs/corefunc"
@@ -12,7 +14,7 @@ terraform {
 
     onepassword = {
       source  = "1Password/onepassword"
-      version = "~> 3"
+      version = "~> 3.0"
     }
   }
 }

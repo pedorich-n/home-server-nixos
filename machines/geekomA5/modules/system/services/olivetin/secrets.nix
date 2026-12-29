@@ -10,6 +10,9 @@
     "olivetin/oidc.yaml" = {
       owner = config.services.olivetin.user;
       group = config.services.olivetin.group;
+      restartUnits = [
+        config.systemd.services.olivetin.name
+      ];
       file = pkgs.writers.writeYAML "olivetin-oidc.yaml" {
         authOAuth2RedirectURL = "${networkingLib.mkLocalUrl "olivetin"}/oauth/callback";
         # Despite this being called authHeader it actually also applies to OIDC.

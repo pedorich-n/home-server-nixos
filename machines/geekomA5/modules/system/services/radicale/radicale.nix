@@ -23,7 +23,7 @@ in
     };
 
     services.caddy.hosts.radicale = {
-      upstream = "http://127.0.0.1:${portsCfg.radicale.portStr}";
+      upstream = portsCfg.radicale.loopbackUrl;
 
       extraConfig = ''
         redir /.well-known/caldav / permanent
@@ -38,7 +38,7 @@ in
     package = pkgs.radicale;
 
     settings = {
-      server.hosts = [ "127.0.0.1:${portsCfg.radicale.portStr}" ];
+      server.hosts = [ portsCfg.radicale.loopbackAddr ];
       auth = {
         type = "ldap";
         ldap_uri = "ldaps://${networkingLib.mkLocalDomain "lldap"}:${portsCfg.lldap-ldaps.portStr}";

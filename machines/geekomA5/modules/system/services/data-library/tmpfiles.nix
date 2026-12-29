@@ -16,8 +16,6 @@ let
     "audiobookshelf/metadata"
     "calibre"
     "calibre/config"
-    "jellyfin"
-    "jellyfin/config"
     "mousehole"
     "prowlarr"
     "prowlarr/config"
@@ -31,7 +29,6 @@ let
     "shelfmark/config"
     "sonarr"
     "sonarr/config"
-    "trawl"
     # keep-sorted end
   ];
 

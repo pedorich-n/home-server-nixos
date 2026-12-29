@@ -22,7 +22,7 @@ in
     };
 
     services.caddy.hosts.olivetin = {
-      upstream = "http://localhost:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
     };
   };
 
@@ -53,7 +53,7 @@ in
     ];
 
     settings = {
-      ListenAddressSingleHTTPFrontend = "127.0.0.1:${portsCfg.portStr}";
+      ListenAddressSingleHTTPFrontend = portsCfg.loopbackAddr;
 
       accessControlLists = [
         {

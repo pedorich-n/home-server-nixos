@@ -16,7 +16,7 @@ in
     };
 
     services.caddy.hosts."calendar-loader" = {
-      upstream = "http://127.0.0.1:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
     };
   };
 
@@ -31,7 +31,7 @@ in
       enable = true;
       username = user;
 
-      baseUrl = "http://127.0.0.1:${portsCfg.portStr}";
+      baseUrl = portsCfg.loopbackUrl;
 
       schedules = {
         "3fde21a1-f908-420c-bba4-255446e89fab" = {

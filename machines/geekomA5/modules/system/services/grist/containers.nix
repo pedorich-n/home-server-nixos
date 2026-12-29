@@ -18,7 +18,7 @@ in
     };
 
     services.caddy.hosts.grist = {
-      upstream = "http://127.0.0.1:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
     };
   };
 
@@ -68,9 +68,9 @@ in
       };
       environmentFiles = [ config.sops.secrets."grist/main.env".path ];
       volumes = [
-        (containerLib.mkMappedVolumeForUser "${storeRoot}/persist" "/persist")
+        (containerLib.mkUserVolume "${storeRoot}/persist" "/persist")
       ];
-      publishPorts = [ "127.0.0.1:${portsCfg.portStr}:8484" ];
+      publishPorts = [ "${portsCfg.loopbackAddr}:8484" ];
       inherit (containerLib.containerIds) user;
     };
   };

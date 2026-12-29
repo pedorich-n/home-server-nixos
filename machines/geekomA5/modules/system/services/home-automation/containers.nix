@@ -10,25 +10,6 @@ let
 
   networks = [ "home-automation-internal.network" ];
 
-  mkMappedVolumeForUserContainerRoot =
-    hostPath: containerPath:
-    containerLib.mkIdMappedVolume {
-      inherit hostPath containerPath;
-      uidMappings = [
-        {
-          idNamespace = 0;
-          idHost = config.users.users.user.uid;
-        }
-      ];
-
-      gidMappings = [
-        {
-          idNamespace = 0;
-          idHost = config.users.groups.${config.users.users.user.group}.gid;
-        }
-      ];
-    };
-
   portsCfg = config.custom.networking.ports.tcp;
 in
 {
@@ -39,7 +20,7 @@ in
     };
 
     services.caddy.hosts.homeassistant = {
-      upstream = "http://127.0.0.1:${portsCfg.homeassistant.portStr}";
+      upstream = portsCfg.homeassistant.loopbackUrl;
     };
   };
 
@@ -48,7 +29,7 @@ in
       networkConfig = {
         name = "home-automation-internal";
         driver = "bridge";
-        # Hard-coded because HomeAssistant needs to know the trusted proxies subnet
+        # Fixed subnet for predictable container addressing.
         subnets = [ "172.32.0.0/24" ];
         gateways = [ "172.32.0.1" ];
       };
@@ -70,12 +51,28 @@ in
             TZ = "${config.time.timeZone}";
           };
           addCapabilities = [ "NET_RAW" ];
+          # Home Assistant runs as root in the container, so map container root to the host user.
           volumes = [
-            (mkMappedVolumeForUserContainerRoot "${storeRoot}/homeassistant" "/config")
-            (mkMappedVolumeForUserContainerRoot "${storeRoot}/homeassistant/local" "/.local")
-            (mkMappedVolumeForUserContainerRoot config.sops.secrets."home-automation/homeassistant_secrets.yaml".path "/config/secrets.yaml")
+            (containerLib.mkUserVolumeWith {
+              hostPath = "${storeRoot}/homeassistant";
+              containerPath = "/config";
+              containerUid = 0;
+              containerGid = 0;
+            })
+            (containerLib.mkUserVolumeWith {
+              hostPath = "${storeRoot}/homeassistant/local";
+              containerPath = "/.local";
+              containerUid = 0;
+              containerGid = 0;
+            })
+            (containerLib.mkUserVolumeWith {
+              hostPath = config.sops.secrets."home-automation/homeassistant_secrets.yaml".path;
+              containerPath = "/config/secrets.yaml";
+              containerUid = 0;
+              containerGid = 0;
+            })
           ];
-          publishPorts = [ "127.0.0.1:${portsCfg.homeassistant.portStr}:8123" ];
+          publishPorts = [ "${portsCfg.homeassistant.loopbackAddr}:8123" ];
           stopTimeout = 90;
           inherit networks;
         };

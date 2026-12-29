@@ -45,7 +45,7 @@ in
 
             mkdir -p "${dbBackupFolder}"
 
-            sqlite3 ${rootStoreFolder}/home-assistant_v2.db ".backup '${dbBackupFolder}/db-backup.sqlite'"
+            sqlite3 ${rootStoreFolder}/db/home-assistant_v2.db ".backup '${dbBackupFolder}/db-backup.sqlite'"
           '';
         }
       );

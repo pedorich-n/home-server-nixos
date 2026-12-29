@@ -72,13 +72,13 @@ in
 
     settings = {
       RUSTFS_VOLUMES = storageLib.externalDataset "rustfs";
-      RUSTFS_ADDRESS = "127.0.0.1:${portsCfg.portStr}";
+      RUSTFS_ADDRESS = portsCfg.loopbackAddr;
       RUSTFS_CONSOLE_ENABLE = "false";
     };
   };
 
   custom.services.caddy.hosts.storage = {
-    upstream = "http://127.0.0.1:${portsCfg.portStr}";
+    upstream = portsCfg.loopbackUrl;
   };
 
   systemd.services.rustfs-bootstrap = {

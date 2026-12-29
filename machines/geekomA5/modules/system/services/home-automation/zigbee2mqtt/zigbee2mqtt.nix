@@ -17,7 +17,7 @@ in
     };
 
     services.caddy.hosts.zigbee2mqtt = {
-      upstream = "http://127.0.0.1:${portsCfg.zigbee2mqtt.portStr}";
+      upstream = portsCfg.zigbee2mqtt.loopbackUrl;
       auth = "authelia";
     };
   };
@@ -60,7 +60,7 @@ in
 
       mqtt = {
         base_topic = "zigbee2mqtt";
-        server = "mqtt://127.0.0.1:${portsCfg.mosquitto.portStr}";
+        server = "mqtt://${portsCfg.mosquitto.loopbackAddr}";
         keepalive = 60;
         reject_unauthorized = true;
       };

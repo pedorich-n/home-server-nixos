@@ -1,5 +1,5 @@
 {
-  lldapHttpPort,
+  lldapHttpUrl,
   lldapAdminPasswordFile,
 
   writeShellApplication,
@@ -13,7 +13,7 @@ writeShellApplication {
   ];
 
   text = ''
-    export LLDAP_URL="http://127.0.0.1:${lldapHttpPort}"
+    export LLDAP_URL="${lldapHttpUrl}"
     export LLDAP_ADMIN_USERNAME="admin"
     export LLDAP_ADMIN_PASSWORD_FILE="${lldapAdminPasswordFile}"
     export USER_CONFIGS_DIR="/var/lib/lldap/bootstrap/users"

@@ -1,4 +1,8 @@
-{ lib, config, ... }:
+{
+  lib,
+  config,
+  ...
+}:
 let
   cfg = config.custom.networking.ports;
 
@@ -12,7 +16,15 @@ let
             type = types.port;
           };
           portStr = mkOption {
-            type = types.str;
+            type = types.nonEmptyStr;
+            readOnly = true;
+          };
+          loopbackAddr = mkOption {
+            type = types.nonEmptyStr;
+            readOnly = true;
+          };
+          loopbackUrl = mkOption {
+            type = types.nonEmptyStr;
             readOnly = true;
           };
           openFirewall = mkOption {
@@ -22,7 +34,9 @@ let
         };
 
         config = {
-          portStr = builtins.toString config.port;
+          portStr = toString config.port;
+          loopbackAddr = "127.0.0.1:${config.portStr}";
+          loopbackUrl = "http://${config.loopbackAddr}";
         };
       }
     );
