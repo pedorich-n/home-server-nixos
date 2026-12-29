@@ -29,7 +29,7 @@ in
       networkConfig = {
         name = "home-automation-internal";
         driver = "bridge";
-        # Hard-coded because HomeAssistant needs to know the trusted proxies subnet
+        # Fixed subnet for predictable container addressing.
         subnets = [ "172.32.0.0/24" ];
         gateways = [ "172.32.0.1" ];
       };
