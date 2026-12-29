@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= 1.10.0"
+
   required_providers {
     tailscale = {
       source  = "tailscale/tailscale"
@@ -7,7 +9,7 @@ terraform {
 
     onepassword = {
       source  = "1Password/onepassword"
-      version = "~> 3"
+      version = "~> 3.0"
     }
 
     assert = {
@@ -17,7 +19,7 @@ terraform {
 
     local = {
       source  = "hashicorp/local"
-      version = ">= 2"
+      version = "~> 2.0"
     }
   }
 }
