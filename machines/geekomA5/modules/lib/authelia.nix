@@ -6,6 +6,7 @@
   _module.args.autheliaLib = rec {
     issuerUrl = networkingLib.mkLocalUrl "authelia";
     discoveryUrl = "${networkingLib.mkLocalUrl "authelia"}/.well-known/openid-configuration";
+    socketPath = "/run/authelia-main/authelia.sock";
 
     # Should be the same as
     #LINK - machines/geekomA5/modules/system/services/lldap/bootstrap/_groups.nix

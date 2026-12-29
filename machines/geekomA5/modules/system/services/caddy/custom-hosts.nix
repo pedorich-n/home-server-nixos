@@ -8,8 +8,7 @@
 let
   cfg = config.custom.services.caddy.hosts;
 
-  #LINK - machines/geekomA5/modules/system/services/authelia/authelia.nix:37
-  autheliaAddress = "unix//run/authelia-main/authelia.sock";
+  autheliaAddress = "unix/${autheliaLib.socketPath}";
   copyHeaders = "Remote-User Remote-Groups Remote-Email Remote-Name";
 
   mkRouteMatcher = route: if route.matcher != null then route.matcher else route.path;

@@ -26,12 +26,10 @@ let
     };
 
   stateRoot = "/var/lib/authelia-main";
-
-  socketPath = "/run/authelia-main/authelia.sock";
 in
 {
   custom.services.caddy.hosts.authelia = {
-    upstream = "unix/${socketPath}";
+    upstream = "unix/${autheliaLib.socketPath}";
   };
 
   systemd.services = {
@@ -88,7 +86,7 @@ in
         };
 
         server = {
-          address = "unix://${socketPath}?umask=0117"; # 660 permissions
+          address = "unix://${autheliaLib.socketPath}?umask=0117"; # 660 permissions
 
           buffers = {
             # default is 4096. Increasing this should help mitigate the "431 Request Header Fields Too Large" error
