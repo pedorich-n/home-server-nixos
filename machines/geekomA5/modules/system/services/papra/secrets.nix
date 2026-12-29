@@ -12,6 +12,9 @@ in
     "papra/oidc.env" = {
       owner = config.services.papra.user;
       group = config.services.papra.group;
+      restartUnits = [
+        config.systemd.services.papra.name
+      ];
       file = keyValueFormat.generate "papra-oidc.env" {
         AUTH_PROVIDERS_CUSTOMS = builtins.toJSON [
           {
