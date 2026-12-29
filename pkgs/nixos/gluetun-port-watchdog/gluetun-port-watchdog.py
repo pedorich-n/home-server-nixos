@@ -47,7 +47,21 @@ class State:
         )
 
     def save(self, path: Path) -> None:
-        path.write_text(f"{json.dumps(asdict(self))}\n")
+        path.write_text(f"{json.dumps(asdict(self))}\n", encoding="utf-8")
+
+    def clear_failures(self, path: Path) -> None:
+        if self.fail_count == 0:
+            return
+        self.fail_count = 0
+        self.save(path)
+
+
+def _response_json_object(response: requests.Response) -> dict | None:
+    try:
+        payload = response.json()
+    except ValueError:
+        return None
+    return payload if isinstance(payload, dict) else None
 
 
 def tcp_connectable(host: str, port: int, timeout: float = TIMEOUT) -> tuple[bool, str]:
@@ -74,22 +88,26 @@ def vpn_running(session: requests.Session, base_url: str) -> bool:
     try:
         response = session.get(f"{base_url}/v1/vpn/status", timeout=TIMEOUT)
         response.raise_for_status()
-        return response.json().get("status") == "running"
-    except (requests.RequestException, ValueError):
+    except requests.RequestException:
         return False
+    payload = _response_json_object(response)
+    return payload is not None and payload.get("status") == "running"
 
 
 def exit_ip(session: requests.Session, base_url: str) -> str | None:
     try:
         response = session.get(f"{base_url}/v1/publicip/ip", timeout=TIMEOUT)
         response.raise_for_status()
-        address = response.json().get("public_ip")
-    except (requests.RequestException, ValueError):
+    except requests.RequestException:
         return None
+    payload = _response_json_object(response)
+    if payload is None:
+        return None
+    address = payload.get("public_ip")
     return address if isinstance(address, str) and address else None
 
 
-def main() -> int:
+def run_check() -> int:
 
     port = int(os.environ["VPN_FORWARDED_PORT"])
     health_port = int(os.environ["GLUETUN_HEALTH_PORT"])
@@ -106,26 +124,29 @@ def main() -> int:
     session.trust_env = False
 
     if not internet_up():
+        state.clear_failures(state_file)
         LOGGER.warning("host internet is down; skipping port check")
         return 0
 
     if not gluetun_healthy(session, health_port):
+        state.clear_failures(state_file)
         LOGGER.warning("gluetun health endpoint is not OK; leaving recovery to gluetun")
         return 0
 
     if not vpn_running(session, control_url):
+        state.clear_failures(state_file)
         LOGGER.warning("gluetun VPN is not running; skipping port check")
         return 0
 
     address = exit_ip(session, control_url)
     if address is None:
+        state.clear_failures(state_file)
         LOGGER.warning("cannot read gluetun exit IP; skipping port check")
         return 0
 
     reachable, error = tcp_connectable(address, port)
     if reachable:
-        state.fail_count = 0
-        state.save(state_file)
+        state.clear_failures(state_file)
         LOGGER.info(f"forwarded port {port} is reachable through {address}")
         return 0
 
@@ -146,6 +167,14 @@ def main() -> int:
     state.save(state_file)
     LOGGER.warning("forwarded port is still unreachable; requesting a gluetun restart")
     return 1
+
+
+def main() -> int:
+    try:
+        return run_check()
+    except Exception:
+        LOGGER.exception("unexpected watchdog failure")
+        return 0
 
 
 if __name__ == "__main__":
