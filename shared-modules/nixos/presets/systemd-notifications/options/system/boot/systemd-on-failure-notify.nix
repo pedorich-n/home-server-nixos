@@ -14,7 +14,7 @@ let
     let
       mkOverride =
         { unitType, priority }:
-        pkgs.writeTextDir "/etc/systemd/system/${unitType}.d/${lib.fixedWidthNumber 2 priority}-on-failure-notify.conf" ''
+        pkgs.writeTextDir "etc/systemd/system/${unitType}.d/${lib.fixedWidthNumber 2 priority}-on-failure-notify.conf" ''
           [Unit]
           OnFailure=${unitName}%n.service
         '';
@@ -31,7 +31,8 @@ let
       options = {
         unitType = mkOption {
           type = types.str;
-          example = "services";
+          example = "service";
+          description = "Systemd unit type to attach the OnFailure drop-in to.";
         };
 
         priority = mkOption {
@@ -86,6 +87,8 @@ in
           # Bound the notification attempt so a hanging apprise call cannot leave a job pending forever.
           TimeoutStartSec = "30s";
           Slice = "system.slice";
+          PrivateTmp = true;
+          UMask = "0077";
         };
       };
     };
