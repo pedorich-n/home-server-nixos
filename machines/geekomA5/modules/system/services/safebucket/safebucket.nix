@@ -30,6 +30,8 @@ in
     (systemdLib.writableMountConditions [ storageLib.store ])
   ];
 
+  systemd.services.safebucket.serviceConfig.RestartSec = "10s";
+
   services.safebucket = {
     enable = true;
 
