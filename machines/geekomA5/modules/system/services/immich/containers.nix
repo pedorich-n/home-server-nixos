@@ -34,7 +34,7 @@ in
   };
 
   custom.services.caddy.hosts.immich = {
-    upstream = "http://127.0.0.1:${portsCfg.immich.portStr}";
+    upstream = portsCfg.immich.loopbackUrl;
   };
 
   virtualisation.quadlet = {
@@ -151,7 +151,7 @@ in
             (containerLib.mkUserVolume externalStoreRoot "/data")
           ];
           publishPorts = [
-            "127.0.0.1:${portsCfg.immich.portStr}:2283"
+            "${portsCfg.immich.loopbackAddr}:2283"
           ];
           inherit networks;
           inherit (containerLib.containerIds) user;

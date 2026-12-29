@@ -27,7 +27,7 @@ in
     };
 
     services.caddy.hosts.recyclarr = {
-      upstream = "http://127.0.0.1:${portsCfg.recyclarr.portStr}";
+      upstream = portsCfg.recyclarr.loopbackUrl;
     };
   };
 
@@ -68,8 +68,8 @@ in
         (containerLib.mkUserVolume "${storeRoot}/data" "/data")
       ];
       publishPorts = [
-        "127.0.0.1:${portsCfg.recyclarr.portStr}:7982"
-        "127.0.0.1:${portsCfg.recyclarr-management.portStr}:7983"
+        "${portsCfg.recyclarr.loopbackAddr}:7982"
+        "${portsCfg.recyclarr-management.loopbackAddr}:7983"
       ];
       inherit (containerLib.containerIds) user;
     };

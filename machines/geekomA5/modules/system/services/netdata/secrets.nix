@@ -110,7 +110,7 @@ in
           }
           {
             name = "Gluetun";
-            url = "http://127.0.0.1:${portsCfg.gluetun-health.portStr}";
+            url = portsCfg.gluetun-health.loopbackUrl;
           }
           {
             name = "Grist";
@@ -181,7 +181,7 @@ in
           }
           {
             name = "Recyclarr";
-            url = "http://127.0.0.1:${portsCfg.recyclarr-management.portStr}/livez";
+            url = "${portsCfg.recyclarr-management.loopbackUrl}/livez";
           }
           {
             name = "SABnzbd";

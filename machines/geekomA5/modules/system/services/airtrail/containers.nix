@@ -24,7 +24,7 @@ in
     };
 
     services.caddy.hosts.airtrail = {
-      upstream = "http://127.0.0.1:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
     };
   };
 
@@ -78,7 +78,7 @@ in
           volumes = [
             (containerLib.mkUserVolume "${storeRoot}/server/uploads" "/app/uploads")
           ];
-          publishPorts = [ "127.0.0.1:${portsCfg.portStr}:3000" ];
+          publishPorts = [ "${portsCfg.loopbackAddr}:3000" ];
           inherit networks;
           inherit (containerLib.containerIds) user;
         };

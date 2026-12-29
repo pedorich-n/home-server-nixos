@@ -22,7 +22,7 @@ in
     };
 
     services.caddy.hosts.n8n = {
-      upstream = "http://127.0.0.1:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
     };
   };
 
@@ -90,7 +90,7 @@ in
             })
           ];
 
-          publishPorts = [ "127.0.0.1:${portsCfg.portStr}:5678" ];
+          publishPorts = [ "${portsCfg.loopbackAddr}:5678" ];
         };
       };
 

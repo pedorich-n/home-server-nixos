@@ -31,7 +31,7 @@ in
     };
 
     services.caddy.hosts.chat = {
-      upstream = "http://127.0.0.1:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
     };
   };
 
@@ -165,7 +165,7 @@ in
             "/run/user/${toString config.users.users.podman-runner.uid}/podman/podman.sock:/run/podman.sock"
           ];
 
-          publishPorts = [ "127.0.0.1:${portsCfg.portStr}:3080" ];
+          publishPorts = [ "${portsCfg.loopbackAddr}:3080" ];
           inherit networks;
         };
 

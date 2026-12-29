@@ -38,7 +38,7 @@ in
           admin_ak=$(tr -d '\n' < ${config.sops.secrets."rustfs/admin/access_key".path})
           admin_sk=$(tr -d '\n' < ${config.sops.secrets."rustfs/admin/secret_key".path})
 
-          rc alias set rustfs_local "http://127.0.0.1:${config.custom.networking.ports.tcp.rustfs.portStr}" "$admin_ak" "$admin_sk"
+          rc alias set rustfs_local "${config.custom.networking.ports.tcp.rustfs.loopbackUrl}" "$admin_ak" "$admin_sk"
 
           mkdir -p ${mirrorDir}
           rc mirror --overwrite --remove rustfs_local/grist ${mirrorDir}

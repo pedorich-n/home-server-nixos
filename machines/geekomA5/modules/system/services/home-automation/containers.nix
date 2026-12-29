@@ -20,7 +20,7 @@ in
     };
 
     services.caddy.hosts.homeassistant = {
-      upstream = "http://127.0.0.1:${portsCfg.homeassistant.portStr}";
+      upstream = portsCfg.homeassistant.loopbackUrl;
     };
   };
 
@@ -72,7 +72,7 @@ in
               containerGid = 0;
             })
           ];
-          publishPorts = [ "127.0.0.1:${portsCfg.homeassistant.portStr}:8123" ];
+          publishPorts = [ "${portsCfg.homeassistant.loopbackAddr}:8123" ];
           stopTimeout = 90;
           inherit networks;
         };

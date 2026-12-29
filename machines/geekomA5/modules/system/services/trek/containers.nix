@@ -18,7 +18,7 @@ in
     };
 
     services.caddy.hosts.trek = {
-      upstream = "http://127.0.0.1:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
       # See https://github.com/mauriceboe/TREK/wiki/Reverse-Proxy#caddy
       extraConfig = ''
         request_body max_size 500mb
@@ -73,7 +73,7 @@ in
           containerGid = 1000;
         })
       ];
-      publishPorts = [ "127.0.0.1:${portsCfg.portStr}:3000" ];
+      publishPorts = [ "${portsCfg.loopbackAddr}:3000" ];
     };
   };
 

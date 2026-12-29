@@ -17,7 +17,7 @@ in
     };
 
     services.caddy.hosts.papra = {
-      upstream = "http://127.0.0.1:${portsCfg.portStr}";
+      upstream = portsCfg.loopbackUrl;
     };
   };
 

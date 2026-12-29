@@ -7,7 +7,7 @@ let
   portsCfg = config.custom.networking.ports.tcp;
   cfg = config.custom.services.caddy.metrics;
 
-  host = "http://127.0.0.1:${portsCfg.caddy-metrics.portStr}";
+  host = portsCfg.caddy-metrics.loopbackUrl;
 in
 {
   options.custom.services.caddy.metrics = {

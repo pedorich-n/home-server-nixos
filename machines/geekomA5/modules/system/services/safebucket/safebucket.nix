@@ -59,7 +59,7 @@ in
       DATABASE__TYPE = "sqlite";
 
       CACHE__TYPE = "redis";
-      CACHE__REDIS__HOSTS = "127.0.0.1:${portsCfg.redis-safebucket.portStr}";
+      CACHE__REDIS__HOSTS = portsCfg.redis-safebucket.loopbackAddr;
 
       EVENTS__TYPE = "memory";
       EVENTS__QUEUES__NOTIFICATIONS__NAME = "safebucket-notifications";

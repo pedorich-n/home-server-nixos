@@ -100,7 +100,7 @@ in
 
     services.caddy.hosts = {
       qbittorrent = {
-        upstream = "http://127.0.0.1:${portsCfg.qbittorrent.portStr}";
+        upstream = portsCfg.qbittorrent.loopbackUrl;
         auth = "authelia";
         routes = [
           {
@@ -110,13 +110,13 @@ in
         ];
       };
       shelfmark = {
-        upstream = "http://127.0.0.1:${portsCfg.shelfmark.portStr}";
+        upstream = portsCfg.shelfmark.loopbackUrl;
       };
       audiobookshelf = {
-        upstream = "http://127.0.0.1:${portsCfg.audiobookshelf.portStr}";
+        upstream = portsCfg.audiobookshelf.loopbackUrl;
       };
       mousehole = {
-        upstream = "http://127.0.0.1:${portsCfg.mousehole.portStr}";
+        upstream = portsCfg.mousehole.loopbackUrl;
         auth = "authelia";
         routes = [
           {
@@ -126,7 +126,7 @@ in
         ];
       };
       calibre = {
-        upstream = "http://127.0.0.1:${portsCfg.calibre.portStr}";
+        upstream = portsCfg.calibre.loopbackUrl;
       };
     };
   };
@@ -223,10 +223,10 @@ in
             "${./gluetun/config.toml}:/gluetun/auth/config.toml"
           ];
           publishPorts = [
-            "127.0.0.1:${portsCfg.qbittorrent.portStr}:8080" # Qbittorrent Web UI
-            "127.0.0.1:${portsCfg.mousehole.portStr}:5010" # Mousehole Web UI
-            "127.0.0.1:${portsCfg.gluetun-health.portStr}:9999" # Gluetun health-check endpoint
-            "127.0.0.1:${portsCfg.gluetun-control.portStr}:8000" # Gluetun control API
+            "${portsCfg.qbittorrent.loopbackAddr}:8080" # Qbittorrent Web UI
+            "${portsCfg.mousehole.loopbackAddr}:5010" # Mousehole Web UI
+            "${portsCfg.gluetun-health.loopbackAddr}:9999" # Gluetun health-check endpoint
+            "${portsCfg.gluetun-control.loopbackAddr}:8000" # Gluetun control API
           ];
           inherit networks;
         };
@@ -329,7 +329,7 @@ in
             (containerLib.mkUserMediaVolume "${externalStoreRoot}/media/audiobooks" "/audiobooks")
             (containerLib.mkUserMediaVolume "${externalStoreRoot}/media/podcasts" "/podcasts")
           ];
-          publishPorts = [ "127.0.0.1:${portsCfg.audiobookshelf.portStr}:8080" ];
+          publishPorts = [ "${portsCfg.audiobookshelf.loopbackAddr}:8080" ];
           inherit networks;
           inherit (containerLib.containerIds) user;
         };
@@ -396,7 +396,7 @@ in
             (containerLib.mkUserVolume "${storeRoot}/shelfmark/config" "/config")
             (containerLib.mkUserMediaVolume externalStoreRoot "/data")
           ];
-          publishPorts = [ "127.0.0.1:${portsCfg.shelfmark.portStr}:8084" ];
+          publishPorts = [ "${portsCfg.shelfmark.loopbackAddr}:8084" ];
           inherit networks;
         };
 
@@ -438,7 +438,7 @@ in
               hostGroup = config.users.groups.media.gid;
             })
           ];
-          publishPorts = [ "127.0.0.1:${portsCfg.calibre.portStr}:8083" ];
+          publishPorts = [ "${portsCfg.calibre.loopbackAddr}:8083" ];
           inherit networks;
         };
       };

@@ -24,7 +24,7 @@ in
     };
 
     services.caddy.hosts.trawl = {
-      upstream = "http://127.0.0.1:${portsCfg.trawl.portStr}";
+      upstream = portsCfg.trawl.loopbackUrl;
     };
   };
 
@@ -39,8 +39,8 @@ in
 
       containerConfig = {
         publishPorts = [
-          "127.0.0.1:${portsCfg.trawl.portStr}:8191" # API, dashboard, MCP, etc
-          "127.0.0.1:${portsCfg."trawl-mitm".portStr}:8192" # MITM forward proxy for Prowlarr
+          "${portsCfg.trawl.loopbackAddr}:8191" # API, dashboard, MCP, etc
+          "${portsCfg."trawl-mitm".loopbackAddr}:8192" # MITM forward proxy for Prowlarr
         ];
         environments = {
           LOG_LEVEL = "info";

@@ -11,7 +11,7 @@
 
     file = pkgs.writers.writeTOML "calendar-sync-config.toml" {
       caldav = {
-        url = "http://127.0.0.1:${config.custom.networking.ports.tcp.radicale.portStr}";
+        url = config.custom.networking.ports.tcp.radicale.loopbackUrl;
         user = config.sops.placeholder."lldap/users/service_calendar_sync/username";
         password = config.sops.placeholder."lldap/users/service_calendar_sync/password";
       };

@@ -33,7 +33,7 @@ in
 
     services.caddy.hosts = {
       jellyfin = {
-        upstream = "http://127.0.0.1:${portsCfg.jellyfin.portStr}";
+        upstream = portsCfg.jellyfin.loopbackUrl;
       };
     };
   };
