@@ -87,6 +87,10 @@ in
     group = "media";
     dataDir = storageLib.storePath "media-library/lidarr";
 
+    environmentFiles = [
+      config.sops.secrets."media-library/lidarr.env".path
+    ];
+
     settings = {
       app = {
         instanceName = "Lidarr";
