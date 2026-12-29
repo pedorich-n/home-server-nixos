@@ -9,7 +9,7 @@
 let
   portsCfg = config.custom.networking.ports.tcp.sabnzbd;
 
-  usenetRoot = "/mnt/external/data-library/downloads/usenet";
+  usenetRoot = "${storageLib.externalDataset "data-library"}/downloads/usenet";
 in
 {
 

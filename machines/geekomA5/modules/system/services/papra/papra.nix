@@ -7,6 +7,7 @@
 }:
 let
   portsCfg = config.custom.networking.ports.tcp.papra;
+  dbPath = storageLib.storePath "papra/data/db.sqlite";
 in
 {
   custom = {
@@ -35,7 +36,7 @@ in
       PORT = portsCfg.port;
       APP_BASE_URL = networkingLib.mkLocalUrl "papra";
 
-      DATABASE_URL = "file:/mnt/store/papra/data/db.sqlite";
+      DATABASE_URL = "file:${dbPath}";
 
       DOCUMENT_STORAGE_DRIVER = "filesystem";
       DOCUMENT_STORAGE_FILESYSTEM_ROOT = storageLib.externalDataset "papra-library";
