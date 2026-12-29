@@ -101,7 +101,6 @@ let
         "authelia/oidc/shelfmark/client_secret_hashed"
         "authelia/oidc/trek/client_id"
         "authelia/oidc/trek/client_secret_hashed"
-        "authelia/redis/password"
         "authelia/session_secret"
         "authelia/smtp/password"
         "authelia/smtp/username"
@@ -171,19 +170,20 @@ let
 
   redisSecrets =
     let
-      secrets = [
+      services = [
         "authelia"
         "safebucket"
       ];
-
-      mkSecret = service: {
+    in
+    mapMergeAttrsList (
+      service:
+      lib.optionalAttrs config.services.redis.servers.${service}.enable {
         "redis/${service}/password" = {
           owner = config.services.redis.servers.${service}.user;
           group = config.services.redis.servers.${service}.group;
         };
-      };
-    in
-    mapMergeAttrsList mkSecret secrets;
+      }
+    ) services;
 
   mbsyncSecrets =
     let
@@ -354,7 +354,6 @@ in
           key = "";
         };
         "homeassistant/api/key" = { };
-        "immich/api/immich-go/key" = { };
         "jellyfin/api/restic_key" = { };
         "mosquitto/users/homeassistant/password" = { };
         "mosquitto/users/iot-device/password" = { };
@@ -378,7 +377,6 @@ in
           sopsFile = sopsFilePathFor "renovate/github_renovate_app.pem";
           format = "binary";
         };
-        "tailscale/oauth_clients/server/id" = { };
         "tailscale/oauth_clients/server/secret" = { };
         "telegram-airtable-lessons/calendar_loader.toml" = {
           sopsFile = sopsFilePathFor "telegram-airtable-lessons/calendar_loader.toml";

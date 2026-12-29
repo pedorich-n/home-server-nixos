@@ -46,6 +46,9 @@ in
       serviceConfig = {
         RuntimeDirectory = "authelia-main";
         RuntimeDirectoryMode = "0750";
+        LoadCredential = [
+          "redisPassword:${config.sops.secrets."redis/authelia/password".path}"
+        ];
         SupplementaryGroups = [
           config.services.redis.servers.authelia.group
         ];
@@ -74,7 +77,7 @@ in
 
       environmentVariables = {
         X_AUTHELIA_CONFIG_FILTERS = "template";
-        AUTHELIA_SESSION_REDIS_PASSWORD_FILE = config.sops.secrets."authelia/redis/password".path;
+        AUTHELIA_SESSION_REDIS_PASSWORD_FILE = "%d/redisPassword";
       };
 
       settings = {
