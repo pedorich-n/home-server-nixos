@@ -3,13 +3,13 @@
   networkingLib,
   autheliaLib,
   systemdLib,
+  storageLib,
   lib,
   pkgs-unstable,
   ...
 }:
 let
   portsCfg = config.custom.networking.ports.tcp;
-  cfg = config.services.safebucket;
 in
 {
 
@@ -27,6 +27,7 @@ in
     (systemdLib.requisiteAfter [
       config.systemd.services.authelia-main.name
     ])
+    (systemdLib.writableMountConditions [ storageLib.store ])
   ];
 
   services.safebucket = {
@@ -34,7 +35,7 @@ in
 
     package = pkgs-unstable.safebucket;
 
-    dataDir = "/var/lib/safebucket";
+    dataDir = storageLib.storePath "safebucket";
 
     environment = {
       APP__LOG_LEVEL = "info";
@@ -54,7 +55,6 @@ in
       STORAGE__S3__FORCE_PATH_STYLE = true;
 
       DATABASE__TYPE = "sqlite";
-      DATABASE__SQLITE__PATH = "${cfg.dataDir}/safebucket.db";
 
       CACHE__TYPE = "redis";
       CACHE__REDIS__HOSTS = "127.0.0.1:${portsCfg.redis-safebucket.portStr}";
