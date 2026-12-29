@@ -37,14 +37,8 @@ in
       ];
 
       # Required to bind ports 80 & 443.
-      CapabilityBoundingSet = [
-        "CAP_NET_ADMIN"
-        "CAP_NET_BIND_SERVICE"
-      ];
-      AmbientCapabilities = [
-        "CAP_NET_ADMIN"
-        "CAP_NET_BIND_SERVICE"
-      ];
+      CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+      AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
     };
   };
 
