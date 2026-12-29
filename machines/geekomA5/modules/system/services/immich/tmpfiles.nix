@@ -27,7 +27,7 @@ in
     "90-immich-create" = tmpfilesLib.createFoldersUsingDefaultRule foldersToCreate;
     "91-immich-library-set" = {
       "${externalRoot}" = {
-        "z" = tmpfilesLib.mkDefaultTmpDirectory "";
+        "z" = tmpfilesLib.defaultDirRule;
       };
     };
   };

@@ -5,32 +5,23 @@
 }:
 {
   _module.args.tmpfilesLib = rec {
-    mkDefaultTmpFile = argument: {
-      user = config.users.users.user.name;
-      group = config.users.users.user.group;
-      mode = "0644";
-      inherit argument;
-    };
-
-    mkDefaultTmpDirectory = argument: {
+    defaultDirRule = {
       user = config.users.users.user.name;
       group = config.users.users.user.group;
       mode = "0755";
-      inherit argument;
     };
 
-    mkDefaultMediaTmpDirectory = argument: {
+    defaultMediaDirRule = {
       user = config.users.users.user.name;
       group = config.users.groups.media.name;
       mode = "0775";
-      inherit argument;
     };
 
-    applyRuleToFolders = rule: folders: lib.foldl' (acc: folder: acc // { "${folder}" = rule; }) { } folders;
+    applyRuleToFolders = rule: folders: lib.genAttrs folders (_: rule);
 
     #LINK - See https://www.freedesktop.org/software/systemd/man/tmpfiles.d.html
 
-    createFoldersUsingDefaultRule = folders: applyRuleToFolders { "d" = mkDefaultTmpDirectory ""; } folders;
-    createFoldersUsingDefaultMediaRule = folders: applyRuleToFolders { "d" = mkDefaultMediaTmpDirectory ""; } folders;
+    createFoldersUsingDefaultRule = folders: applyRuleToFolders { "d" = defaultDirRule; } folders;
+    createFoldersUsingDefaultMediaRule = folders: applyRuleToFolders { "d" = defaultMediaDirRule; } folders;
   };
 }
