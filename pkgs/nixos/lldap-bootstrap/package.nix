@@ -8,15 +8,8 @@
   lib,
 }:
 stdenvNoCC.mkDerivation {
-  pname = "lldap-bootrstrap";
+  pname = "lldap-bootstrap";
   inherit (lldap) version src;
-
-  propagatedBuildDependencies = [
-    jq
-    curl
-    jo
-    lldap
-  ];
 
   nativeBuildInputs = [ makeWrapper ];
 
@@ -39,5 +32,9 @@ stdenvNoCC.mkDerivation {
 
   '';
 
-  meta.mainPackage = "lldap-bootstrap";
+  meta = {
+    description = "Bootstrap script for LLDAP";
+    inherit (lldap.meta) license;
+    mainProgram = "lldap-bootstrap";
+  };
 }
