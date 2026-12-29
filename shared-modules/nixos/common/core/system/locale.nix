@@ -12,7 +12,7 @@
       "LC_NUMERIC" = lib.mkDefault "C"; # Dot, no digit grouping
     };
 
-    supportedLocales = lib.mkDefault [
+    supportedLocales = [
       "en_US.UTF-8/UTF-8"
       "en_GB.UTF-8/UTF-8"
     ];
