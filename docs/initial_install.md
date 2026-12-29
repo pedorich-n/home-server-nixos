@@ -14,10 +14,10 @@
 4. Boot from the USB
 > [!CAUTION]
 > This will erase the disk and create new partitions. DATA WILL BE LOST
-4. Run `nix run github:nix-community/nixos-anywhere -- --extra-files "<path-to-keys>" --flake ".#<machine>" root@nixos`
-5. System should reboot into a newly installed profile
-6. From now on `deploy-rs` can be used to deploy from another machine
-7. Remove the generated secrets from this machine's temporary directory
+5. Run `nix run github:nix-community/nixos-anywhere -- --extra-files "<path-to-keys>" --flake ".#<machine>" root@nixos`
+6. System should reboot into a newly installed profile
+7. From now on `deploy-rs` can be used to deploy from another machine
+8. Remove the generated secrets from this machine's temporary directory
 
 ### Notes:
 
@@ -48,6 +48,6 @@
 9. Add the `ssh-ed25519 ...` key to `.sops.yaml` in the `home-server-nixos-secrets` repo under `age:`
 10. Encrypt secrets & push the changes
 11. Fetch new secrets in this repo `nix flake update home-server-nixos-secrets`
-12. Deploy the actual NixOS configuration using `deploy-rs`: `nix run .#deploy-<machine>` or `just deploy-<machine>`
+12. Deploy the actual NixOS configuration using `deploy-rs`: `nix run .#deploy-nixos -- <machine>`
 13. Reboot
-14. Machine should run now custom NixOS configuration
+14. The machine should now run the custom NixOS configuration

@@ -7,13 +7,15 @@ Base list can be collected using this command:
 ```shell
 
 gh api --paginate --slurp "/user/repos?affiliation=owner,collaborator,organization_member&per_page=100" \
-| jq '[.[][]]
-    | map({
+| jq '[.[][]
+    | select(.fork | not)
+    | {
         source: .full_name,
         owner: .owner.login,
         name: .name,
         private: .private
-      })' \
+      }]
+    | sort_by(.source)' \
 > mirror-repos.json
 
 ```

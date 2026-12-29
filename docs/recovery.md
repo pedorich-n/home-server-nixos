@@ -17,7 +17,7 @@ There are multiple ways to get out of this situation. One of them is to boot fro
 
 ## nixos-enter
 
-1. Generate custom bootable ISO: `nix run .#build-iso-minimal` or `just build-iso`
+1. Generate custom bootable ISO: `nix run .#build-iso -- minimal` or `just build-iso`
 2. Burn the ISO onto USB using [Rufus](https://rufus.ie/en/)(dd mode)
 3. Boot a live OS
 4. Mount machine's partitions under `/mnt`:
