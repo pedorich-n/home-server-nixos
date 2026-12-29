@@ -3,6 +3,7 @@ resource "random_id" "tunnel_secret" {
   byte_length = 35
 }
 
+#LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
 resource "cloudflare_zero_trust_tunnel_cloudflared" "n8n" {
   account_id    = local.cf_account_id
   name          = "N8N"
@@ -39,6 +40,7 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "n8n" {
   }
 }
 
+#LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
 resource "cloudflare_zero_trust_tunnel_cloudflared" "safebucket" {
   account_id    = local.cf_account_id
   name          = "Safebucket"
@@ -66,6 +68,7 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "safebucket" {
   }
 }
 
+#LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
 resource "cloudflare_zero_trust_tunnel_cloudflared" "searxng" {
   account_id    = local.cf_account_id
   name          = "Searxng"

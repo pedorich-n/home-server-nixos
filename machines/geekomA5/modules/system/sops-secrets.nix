@@ -202,16 +202,22 @@ let
     };
 
   cloudflaredSecrets = {
+    #LINK - terraform/cloudflare/credentials.tf
+    #LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
     "cloudflared/n8n_tunnel_credentials" = {
       sopsFile = sopsFilePathFor "cloudflared/n8n_credentials_json.txt";
       format = "binary";
     };
 
+    #LINK - terraform/cloudflare/credentials.tf
+    #LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
     "cloudflared/safebucket_tunnel_credentials" = {
       sopsFile = sopsFilePathFor "cloudflared/safebucket_credentials_json.txt";
       format = "binary";
     };
 
+    #LINK - terraform/cloudflare/credentials.tf
+    #LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
     "cloudflared/searxng_mcp_tunnel_credentials" = {
       sopsFile = sopsFilePathFor "cloudflared/searxng_mcp_credentials_json.txt";
       format = "binary";

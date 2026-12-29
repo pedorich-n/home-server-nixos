@@ -19,6 +19,8 @@ resource "cloudflare_zero_trust_access_service_token" "main" {
   duration   = "${24 * 365 * 2}h" # 2 years
 }
 
+#LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
+#LINK - machines/geekomA5/modules/system/sops-secrets.nix
 resource "onepassword_item" "n8n_token" {
   vault    = module.onepassword.vault_homelab.uuid
   title    = "Cloudflare_Tunnel_N8N"
@@ -293,6 +295,8 @@ resource "onepassword_item" "cloudflare_obsidian_vault" {
   }
 }
 
+#LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
+#LINK - machines/geekomA5/modules/system/sops-secrets.nix
 resource "onepassword_item" "safebucket_token" {
   vault    = module.onepassword.vault_homelab.uuid
   title    = "Cloudflare_Tunnel_Safebucket"
@@ -327,6 +331,8 @@ resource "onepassword_item" "safebucket_token" {
   }
 }
 
+#LINK - machines/geekomA5/modules/system/services/cloudflared/cloudflraded.nix
+#LINK - machines/geekomA5/modules/system/sops-secrets.nix
 resource "onepassword_item" "searxng_token" {
   vault    = module.onepassword.vault_homelab.uuid
   title    = "Cloudflare_Tunnel_Searxng_MCP"
