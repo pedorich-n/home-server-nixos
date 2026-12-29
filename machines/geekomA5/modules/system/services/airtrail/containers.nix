@@ -40,7 +40,7 @@ in
         containerConfig = {
           environmentFiles = [ config.sops.secrets."airtrail/postgresql.env".path ];
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/postgresql" "/var/lib/postgresql")
+            (containerLib.mkUserVolume "${storeRoot}/postgresql" "/var/lib/postgresql")
           ];
           inherit networks;
           inherit (containerLib.containerIds) user;
@@ -76,7 +76,7 @@ in
             OAUTH_ROLE_MAPPINGS = "${autheliaLib.groups.Admins}=Administrator,${autheliaLib.groups.Users}=User";
           };
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/server/uploads" "/app/uploads")
+            (containerLib.mkUserVolume "${storeRoot}/server/uploads" "/app/uploads")
           ];
           publishPorts = [ "127.0.0.1:${portsCfg.portStr}:3000" ];
           inherit networks;

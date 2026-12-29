@@ -24,25 +24,6 @@ let
   };
 
   networks = [ "immich-internal.network" ];
-
-  mkMappedVolumeForUserContainerRoot =
-    hostPath: containerPath:
-    containerLib.mkIdMappedVolume {
-      inherit hostPath containerPath;
-      uidMappings = [
-        {
-          idNamespace = 0;
-          idHost = config.users.users.user.uid;
-        }
-      ];
-
-      gidMappings = [
-        {
-          idNamespace = 0;
-          idHost = config.users.groups.${config.users.users.user.group}.gid;
-        }
-      ];
-    };
 in
 {
   custom.networking.ports.tcp = {
@@ -69,7 +50,7 @@ in
           environments = sharedEnvs;
           environmentFiles = [ config.sops.secrets."immich/postgresql.env".path ];
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/postgresql" "/var/lib/postgresql/data")
+            (containerLib.mkUserVolume "${storeRoot}/postgresql" "/var/lib/postgresql/data")
           ];
           shmSize = "128m";
           inherit networks;
@@ -84,7 +65,7 @@ in
 
         containerConfig = {
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/redis" "/data")
+            (containerLib.mkUserVolume "${storeRoot}/redis" "/data")
           ];
           inherit networks;
           inherit (containerLib.containerIds) user;
@@ -104,7 +85,12 @@ in
             # Looks like this container doesn't work properly with both `user` and `userns` set.
             # It spits "permission denied" errors when it tries to write to download ML models.
             # So I'll just leave it running as root inside the container and map volume for root.
-            (mkMappedVolumeForUserContainerRoot "${storeRoot}/machine-learning/model-cache" "/cache")
+            (containerLib.mkUserVolumeWith {
+              hostPath = "${storeRoot}/machine-learning/model-cache";
+              containerPath = "/cache";
+              containerUid = 0;
+              containerGid = 0;
+            })
           ];
           inherit networks;
           # inherit (containerLib.containerIds) user;
@@ -159,10 +145,10 @@ in
           volumes = [
             "/etc/localtime:/etc/localtime:ro"
             "${./helmet.json}:/etc/immich/helmet.json:ro"
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/cache/server" "/cache")
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/cache/thumbnails" "/data/thumbs")
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/cache/profile" "/data/profile")
-            (containerLib.mkMappedVolumeForUser externalStoreRoot "/data")
+            (containerLib.mkUserVolume "${storeRoot}/cache/server" "/cache")
+            (containerLib.mkUserVolume "${storeRoot}/cache/thumbnails" "/data/thumbs")
+            (containerLib.mkUserVolume "${storeRoot}/cache/profile" "/data/profile")
+            (containerLib.mkUserVolume externalStoreRoot "/data")
           ];
           publishPorts = [
             "127.0.0.1:${portsCfg.immich.portStr}:2283"

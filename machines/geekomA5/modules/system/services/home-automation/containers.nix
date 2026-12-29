@@ -10,25 +10,6 @@ let
 
   networks = [ "home-automation-internal.network" ];
 
-  mkMappedVolumeForUserContainerRoot =
-    hostPath: containerPath:
-    containerLib.mkIdMappedVolume {
-      inherit hostPath containerPath;
-      uidMappings = [
-        {
-          idNamespace = 0;
-          idHost = config.users.users.user.uid;
-        }
-      ];
-
-      gidMappings = [
-        {
-          idNamespace = 0;
-          idHost = config.users.groups.${config.users.users.user.group}.gid;
-        }
-      ];
-    };
-
   portsCfg = config.custom.networking.ports.tcp;
 in
 {
@@ -70,10 +51,26 @@ in
             TZ = "${config.time.timeZone}";
           };
           addCapabilities = [ "NET_RAW" ];
+          # Home Assistant runs as root in the container, so map container root to the host user.
           volumes = [
-            (mkMappedVolumeForUserContainerRoot "${storeRoot}/homeassistant" "/config")
-            (mkMappedVolumeForUserContainerRoot "${storeRoot}/homeassistant/local" "/.local")
-            (mkMappedVolumeForUserContainerRoot config.sops.secrets."home-automation/homeassistant_secrets.yaml".path "/config/secrets.yaml")
+            (containerLib.mkUserVolumeWith {
+              hostPath = "${storeRoot}/homeassistant";
+              containerPath = "/config";
+              containerUid = 0;
+              containerGid = 0;
+            })
+            (containerLib.mkUserVolumeWith {
+              hostPath = "${storeRoot}/homeassistant/local";
+              containerPath = "/.local";
+              containerUid = 0;
+              containerGid = 0;
+            })
+            (containerLib.mkUserVolumeWith {
+              hostPath = config.sops.secrets."home-automation/homeassistant_secrets.yaml".path;
+              containerPath = "/config/secrets.yaml";
+              containerUid = 0;
+              containerGid = 0;
+            })
           ];
           publishPorts = [ "127.0.0.1:${portsCfg.homeassistant.portStr}:8123" ];
           stopTimeout = 90;

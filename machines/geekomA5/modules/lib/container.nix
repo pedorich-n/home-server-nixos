@@ -17,13 +17,13 @@
       uid = 1100;
       gid = 1100;
 
-      PUID = builtins.toString uid;
-      PGID = builtins.toString gid;
+      PUID = toString uid;
+      PGID = toString gid;
 
-      user = "${builtins.toString uid}:${builtins.toString gid}";
+      user = "${toString uid}:${toString gid}";
     };
 
-    mkIdMappedVolume = {
+    mkVolumeWithIdmap = {
       # Inspired by https://github.com/viperML/wrapper-manager/blob/c936f9203217e654a6074d206505c16432edbc70/default.nix
       evalMountBuilder =
         args:
@@ -36,40 +36,37 @@
       __functor = self: args: (self.evalMountBuilder args).config.result.mountString;
     };
 
-    mkMappedVolumeForUser =
-      hostPath: containerPath:
-      mkIdMappedVolume {
+    mkUserVolumeWith =
+      {
+        hostPath,
+        containerPath,
+        containerUid ? containerIds.uid,
+        containerGid ? containerIds.gid,
+        hostGid ? config.users.groups.${config.users.users.user.group}.gid,
+      }:
+      mkVolumeWithIdmap {
         inherit hostPath containerPath;
         uidMappings = [
           {
-            idNamespace = containerIds.uid;
+            idNamespace = containerUid;
             idHost = config.users.users.user.uid;
           }
         ];
         gidMappings = [
           {
-            idNamespace = containerIds.gid;
-            idHost = config.users.groups.${config.users.users.user.group}.gid;
+            idNamespace = containerGid;
+            idHost = hostGid;
           }
         ];
       };
 
-    mkMappedVolumeForUserMedia =
+    mkUserVolume = hostPath: containerPath: mkUserVolumeWith { inherit hostPath containerPath; };
+
+    mkUserMediaVolume =
       hostPath: containerPath:
-      mkIdMappedVolume {
+      mkUserVolumeWith {
         inherit hostPath containerPath;
-        uidMappings = [
-          {
-            idNamespace = containerIds.uid;
-            idHost = config.users.users.user.uid;
-          }
-        ];
-        gidMappings = [
-          {
-            idNamespace = containerIds.gid;
-            idHost = config.users.groups.media.gid;
-          }
-        ];
+        hostGid = config.users.groups.media.gid;
       };
   };
 }

@@ -65,8 +65,8 @@ in
             NODE_OPTIONS = "--network-family-autoselection-attempt-timeout=5000";
           };
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/multi-scrobbler/config" "/config")
-            (containerLib.mkMappedVolumeForUser config.sops.templates."music-history/multiscrobbler/config.json".path "/config/config.json")
+            (containerLib.mkUserVolume "${storeRoot}/multi-scrobbler/config" "/config")
+            (containerLib.mkUserVolume config.sops.templates."music-history/multiscrobbler/config.json".path "/config/config.json")
           ];
           publishPorts = [ "127.0.0.1:${portsCfg.multiscrobbler.portStr}:9078" ];
           inherit networks;
@@ -98,7 +98,7 @@ in
           environmentFiles = [ config.sops.secrets."music-history/koito.env".path ];
           publishPorts = [ "127.0.0.1:${portsCfg.koito.portStr}:4110" ];
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/koito" "/etc/config")
+            (containerLib.mkUserVolume "${storeRoot}/koito" "/etc/config")
           ];
           inherit networks;
           inherit (containerLib.containerIds) user;

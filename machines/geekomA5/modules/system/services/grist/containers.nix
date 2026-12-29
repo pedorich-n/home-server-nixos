@@ -68,7 +68,7 @@ in
       };
       environmentFiles = [ config.sops.secrets."grist/main.env".path ];
       volumes = [
-        (containerLib.mkMappedVolumeForUser "${storeRoot}/persist" "/persist")
+        (containerLib.mkUserVolume "${storeRoot}/persist" "/persist")
       ];
       publishPorts = [ "127.0.0.1:${portsCfg.portStr}:8484" ];
       inherit (containerLib.containerIds) user;

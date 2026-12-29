@@ -22,27 +22,6 @@ let
     inherit networkingLib;
     mcpServersCfg = config.custom.managed-files.mcp-servers;
   };
-
-  # LibreChat runs as 1000:1000 in the container, with no real way to remap it,
-  # so we need to map the volume with the correct permissions.
-  mkMappedVolumeForCustom =
-    hostPath: containerPath:
-    containerLib.mkIdMappedVolume {
-      inherit hostPath containerPath;
-      uidMappings = [
-        {
-          idNamespace = 1000;
-          idHost = config.users.users.user.uid;
-        }
-      ];
-
-      gidMappings = [
-        {
-          idNamespace = 1000;
-          idHost = config.users.groups.${config.users.users.user.group}.gid;
-        }
-      ];
-    };
 in
 {
   custom = {
@@ -69,7 +48,7 @@ in
           stopTimeout = 60;
 
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/mongodb" "/data/db")
+            (containerLib.mkUserVolume "${storeRoot}/mongodb" "/data/db")
           ];
           inherit networks;
           inherit (containerLib.containerIds) user;
@@ -88,7 +67,7 @@ in
         containerConfig = {
           environmentFiles = [ config.sops.secrets."librechat/postgresql.env".path ];
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/postgresql" "/var/lib/postgresql/data")
+            (containerLib.mkUserVolume "${storeRoot}/postgresql" "/var/lib/postgresql/data")
           ];
           inherit networks;
           inherit (containerLib.containerIds) user;
@@ -161,10 +140,27 @@ in
             config.sops.secrets."librechat/apis.env".path
             config.sops.secrets."librechat/mcps.env".path
           ];
+          # LibreChat runs as 1000:1000 in the container, with no real way to remap it,
+          # so we need to map the volumes with the correct permissions.
           volumes = [
-            (mkMappedVolumeForCustom "${storeRoot}/server/images" "/app/client/public/images")
-            (mkMappedVolumeForCustom "${storeRoot}/server/uploads" "/app/uploads")
-            (mkMappedVolumeForCustom "${storeRoot}/server/logs" "/app/logs")
+            (containerLib.mkUserVolumeWith {
+              hostPath = "${storeRoot}/server/images";
+              containerPath = "/app/client/public/images";
+              containerUid = 1000;
+              containerGid = 1000;
+            })
+            (containerLib.mkUserVolumeWith {
+              hostPath = "${storeRoot}/server/uploads";
+              containerPath = "/app/uploads";
+              containerUid = 1000;
+              containerGid = 1000;
+            })
+            (containerLib.mkUserVolumeWith {
+              hostPath = "${storeRoot}/server/logs";
+              containerPath = "/app/logs";
+              containerUid = 1000;
+              containerGid = 1000;
+            })
             "${settings}:/app/librechat.yaml:ro"
             "/run/user/${toString config.users.users.podman-runner.uid}/podman/podman.sock:/run/podman.sock"
           ];

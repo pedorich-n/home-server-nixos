@@ -64,7 +64,7 @@ in
         # Firefox uses /dev/shm heavily; without this, browser tabs crash silently.
         shmSize = "1gb";
         volumes = [
-          (containerLib.mkMappedVolumeForUser storeRoot "/data")
+          (containerLib.mkUserVolume storeRoot "/data")
         ];
         inherit (containerLib.containerIds) user;
       };

@@ -64,8 +64,8 @@ in
       environmentFiles = [ config.sops.secrets."media-library/recyclarr.env".path ];
       volumes = [
         "${recyclarrConfig}:/config:ro"
-        (containerLib.mkMappedVolumeForUser "${storeRoot}/state" "/state")
-        (containerLib.mkMappedVolumeForUser "${storeRoot}/data" "/data")
+        (containerLib.mkUserVolume "${storeRoot}/state" "/state")
+        (containerLib.mkUserVolume "${storeRoot}/data" "/data")
       ];
       publishPorts = [
         "127.0.0.1:${portsCfg.recyclarr.portStr}:7982"

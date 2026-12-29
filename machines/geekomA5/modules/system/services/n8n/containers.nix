@@ -13,31 +13,6 @@ let
   portsCfg = config.custom.networking.ports.tcp.n8n;
 
   networks = [ "n8n-internal.network" ];
-
-  # The image runs as node (1000:1000). Map that id to the host user, and the
-  # gid to `media` for the one mount shared with other services.
-  mkMappedVolume =
-    gidHost: hostPath: containerPath:
-    containerLib.mkIdMappedVolume {
-      inherit hostPath containerPath;
-      uidMappings = [
-        {
-          idNamespace = 1000;
-          idHost = config.users.users.user.uid;
-        }
-      ];
-      gidMappings = [
-        {
-          idNamespace = 1000;
-          idHost = gidHost;
-        }
-      ];
-    };
-
-  gids = {
-    users = config.users.groups.${config.users.users.user.group}.gid;
-    media = config.users.groups.media.gid;
-  };
 in
 {
   custom = {
@@ -97,9 +72,22 @@ in
             config.sops.secrets."n8n/main.env".path
           ];
 
+          # The image runs as node (1000:1000). Map that id to the host user, and the
+          # gid to `media` for the one mount shared with other services.
           volumes = [
-            (mkMappedVolume gids.users "${storeRoot}/home" "/home/node")
-            (mkMappedVolume gids.media config.custom.manual-backup.root "/manual-backup")
+            (containerLib.mkUserVolumeWith {
+              hostPath = "${storeRoot}/home";
+              containerPath = "/home/node";
+              containerUid = 1000;
+              containerGid = 1000;
+            })
+            (containerLib.mkUserVolumeWith {
+              hostPath = config.custom.manual-backup.root;
+              containerPath = "/manual-backup";
+              containerUid = 1000;
+              containerGid = 1000;
+              hostGid = config.users.groups.media.gid;
+            })
           ];
 
           publishPorts = [ "127.0.0.1:${portsCfg.portStr}:5678" ];

@@ -30,13 +30,13 @@ let
 
   # The image's s6 init runs as root, chowns its volumes, and then drops permissions to PUID/GUID.
   # So we need to idmap volumes for both users
-  mkMappedVolumeForCalibre =
+  mkCalibreVolume =
     {
       hostPath,
       containerPath,
       hostGroup,
     }:
-    containerLib.mkIdMappedVolume {
+    containerLib.mkVolumeWithIdmap {
       inherit hostPath containerPath;
 
       uidMappings = [
@@ -249,8 +249,8 @@ in
             UMASK = "002"; # 664 for files, 775 for dirs
           };
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/qbittorrent/config" "/config")
-            (containerLib.mkMappedVolumeForUserMedia "${externalStoreRoot}/downloads/torrent" "/data/downloads/torrent")
+            (containerLib.mkUserVolume "${storeRoot}/qbittorrent/config" "/config")
+            (containerLib.mkUserMediaVolume "${externalStoreRoot}/downloads/torrent" "/data/downloads/torrent")
             "${./qbittorrent/auto_unrar.sh}:/opt/scripts/auto_unrar.sh"
           ];
           networks = [ containers.gluetun.ref ];
@@ -287,7 +287,7 @@ in
             MOUSEHOLE_HTTPS_ONLY_COOKIES = "true";
           };
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/mousehole" "/var/lib/mousehole")
+            (containerLib.mkUserVolume "${storeRoot}/mousehole" "/var/lib/mousehole")
           ];
           networks = [ containers.gluetun.ref ];
           inherit (containerLib.containerIds) user;
@@ -324,10 +324,10 @@ in
             PORT = "8080";
           };
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/audiobookshelf/config" "/config")
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/audiobookshelf/metadata" "/metadata")
-            (containerLib.mkMappedVolumeForUserMedia "${externalStoreRoot}/media/audiobooks" "/audiobooks")
-            (containerLib.mkMappedVolumeForUserMedia "${externalStoreRoot}/media/podcasts" "/podcasts")
+            (containerLib.mkUserVolume "${storeRoot}/audiobookshelf/config" "/config")
+            (containerLib.mkUserVolume "${storeRoot}/audiobookshelf/metadata" "/metadata")
+            (containerLib.mkUserMediaVolume "${externalStoreRoot}/media/audiobooks" "/audiobooks")
+            (containerLib.mkUserMediaVolume "${externalStoreRoot}/media/podcasts" "/podcasts")
           ];
           publishPorts = [ "127.0.0.1:${portsCfg.audiobookshelf.portStr}:8080" ];
           inherit networks;
@@ -393,8 +393,8 @@ in
           };
           environmentFiles = [ config.sops.secrets."data-library/shelfmark.env".path ];
           volumes = [
-            (containerLib.mkMappedVolumeForUser "${storeRoot}/shelfmark/config" "/config")
-            (containerLib.mkMappedVolumeForUserMedia externalStoreRoot "/data")
+            (containerLib.mkUserVolume "${storeRoot}/shelfmark/config" "/config")
+            (containerLib.mkUserMediaVolume externalStoreRoot "/data")
           ];
           publishPorts = [ "127.0.0.1:${portsCfg.shelfmark.portStr}:8084" ];
           inherit networks;
@@ -422,17 +422,17 @@ in
           };
           environmentFiles = [ config.sops.secrets."data-library/calibre.env".path ];
           volumes = [
-            (mkMappedVolumeForCalibre {
+            (mkCalibreVolume {
               hostPath = "${storeRoot}/calibre/config";
               containerPath = "/config";
               hostGroup = config.users.groups.${config.users.users.user.group}.gid;
             })
-            (mkMappedVolumeForCalibre {
+            (mkCalibreVolume {
               hostPath = "${externalStoreRoot}/media/books";
               containerPath = "/calibre-library";
               hostGroup = config.users.groups.media.gid;
             })
-            (mkMappedVolumeForCalibre {
+            (mkCalibreVolume {
               hostPath = "${externalStoreRoot}/ingest/books";
               containerPath = "/cwa-book-ingest";
               hostGroup = config.users.groups.media.gid;

@@ -42,7 +42,7 @@ let
       idCount,
       idRelative,
     }:
-    "${if idRelative then "@" else ""}${builtins.toString idHost}-${builtins.toString idNamespace}-${builtins.toString idCount}";
+    "${if idRelative then "@" else ""}${toString idHost}-${toString idNamespace}-${toString idCount}";
 
 in
 {
