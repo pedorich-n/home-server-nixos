@@ -3,6 +3,7 @@
   lib,
   storageLib,
   systemdLib,
+  utils,
   ...
 }:
 let
@@ -35,8 +36,32 @@ let
       };
     };
 
-  storeAfter = "mnt-store.mount";
-  externalAfter = "zfs-mount.service";
+  storeMount = {
+    path = storageLib.store;
+    afterUnit = "${utils.escapeSystemdPath storageLib.store}.mount";
+  };
+
+  externalMount = {
+    path = storageLib.external;
+    afterUnit = "zfs-mount.service";
+  };
+
+  mkTmpfilesService =
+    mount: extraConfig:
+    lib.mkMerge [
+      (mkMountTmpfilesService mount)
+      extraConfig
+    ];
+
+  setupExtra = {
+    wantedBy = [ "multi-user.target" ];
+  };
+
+  resetupExtra = {
+    requiredBy = [ "sysinit-reactivation.target" ];
+    before = [ "sysinit-reactivation.target" ];
+    restartTriggers = [ config.environment.etc."tmpfiles.d".source ];
+  };
 
   tmpfilesExcludes = lib.concatMapStringsSep " " (path: "--exclude-prefix=${path}") [
     "/dev"
@@ -62,48 +87,9 @@ in
       TimeoutStartSec = "2min";
     };
 
-    systemd-tmpfiles-setup-store = lib.mkMerge [
-      (mkMountTmpfilesService {
-        path = storageLib.store;
-        afterUnit = storeAfter;
-      })
-      {
-        wantedBy = [ "multi-user.target" ];
-      }
-    ];
-
-    systemd-tmpfiles-setup-external = lib.mkMerge [
-      (mkMountTmpfilesService {
-        path = storageLib.external;
-        afterUnit = externalAfter;
-      })
-      {
-        wantedBy = [ "multi-user.target" ];
-      }
-    ];
-
-    systemd-tmpfiles-resetup-store = lib.mkMerge [
-      (mkMountTmpfilesService {
-        path = storageLib.store;
-        afterUnit = storeAfter;
-      })
-      {
-        requiredBy = [ "sysinit-reactivation.target" ];
-        before = [ "sysinit-reactivation.target" ];
-        restartTriggers = [ config.environment.etc."tmpfiles.d".source ];
-      }
-    ];
-
-    systemd-tmpfiles-resetup-external = lib.mkMerge [
-      (mkMountTmpfilesService {
-        path = storageLib.external;
-        afterUnit = externalAfter;
-      })
-      {
-        requiredBy = [ "sysinit-reactivation.target" ];
-        before = [ "sysinit-reactivation.target" ];
-        restartTriggers = [ config.environment.etc."tmpfiles.d".source ];
-      }
-    ];
+    systemd-tmpfiles-setup-store = mkTmpfilesService storeMount setupExtra;
+    systemd-tmpfiles-setup-external = mkTmpfilesService externalMount setupExtra;
+    systemd-tmpfiles-resetup-store = mkTmpfilesService storeMount resetupExtra;
+    systemd-tmpfiles-resetup-external = mkTmpfilesService externalMount resetupExtra;
   };
 }
