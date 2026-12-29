@@ -81,7 +81,6 @@ let
         "grist"
         "homeassistant"
         "immich"
-        "jellyfin"
         "librechat"
         "olivetin"
         "papra"
