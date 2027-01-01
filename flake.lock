@@ -361,16 +361,16 @@
     "home-server-nixos-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1798785258,
-        "narHash": "sha256-E2co/0eiStFyyduZhiqMzWZNz/ATp1OqYUk3U2tsuTA=",
-        "ref": "refs/heads/immich-memories",
-        "rev": "9b04c43e0d4d4be0aa994f8f330a5ef7b8402e2e",
-        "revCount": 286,
+        "lastModified": 1798804917,
+        "narHash": "sha256-W/qfFweXb5LHMdRs+ux3HGJZnrCZPVkz0+6rs/RijN0=",
+        "ref": "refs/heads/main",
+        "rev": "c407a56a2f667788c85fd1c56a11865752efda64",
+        "revCount": 287,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-server-nixos-secrets"
       },
       "original": {
-        "ref": "refs/heads/immich-memories",
+        "ref": "refs/heads/main",
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-server-nixos-secrets"
       }
