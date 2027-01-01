@@ -74,38 +74,6 @@
         "url": "ssh://git@github.com/pedorich-n/book-sync"
       }
     },
-    "bun2nix": {
-      "inputs": {
-        "flake-parts": [
-          "home-manager-config",
-          "llm-agents",
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "home-manager-config",
-          "llm-agents",
-          "nixpkgs"
-        ],
-        "systems": [
-          "home-manager-config",
-          "llm-agents",
-          "systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796115573,
-        "narHash": "sha256-WsJzXRbsQNd/p5IKTpVQ0iNlmpqLNLBGm0MOUcigFgE=",
-        "owner": "Mic92",
-        "repo": "bun2nix",
-        "rev": "3dd3c3385f34f20f597bb284916f5691c17e6cc5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Mic92",
-        "repo": "bun2nix",
-        "type": "github"
-      }
-    },
     "calendar-sync": {
       "inputs": {
         "flake-parts": [
@@ -334,8 +302,8 @@
           "home-manager"
         ],
         "home-manager-config-secrets": "home-manager-config-secrets",
-        "jail-nix": "jail-nix",
-        "llm-agents": "llm-agents",
+        "jail-nix": [],
+        "llm-agents": [],
         "nix-vscode-extensions": [],
         "nixpkgs": [
           "nixpkgs-unstable"
@@ -343,8 +311,10 @@
         "nur": [
           "nur"
         ],
-        "plasma-manager": "plasma-manager",
-        "quadlet-nix": "quadlet-nix",
+        "plasma-manager": [],
+        "quadlet-nix": [
+          "quadlet-nix"
+        ],
         "rust-overlay": [],
         "sops-nix": [
           "sops-nix"
@@ -400,51 +370,6 @@
         "ref": "refs/heads/main",
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-server-nixos-secrets"
-      }
-    },
-    "jail-nix": {
-      "locked": {
-        "lastModified": 1797799096,
-        "narHash": "sha256-tXIEupsqU8WvrsqpSAULnq6Z+GT84kPxWXkGTBsoT2g=",
-        "owner": "~alexdavid",
-        "repo": "jail.nix",
-        "rev": "5e2e48e5217ded4e2ca139f9669731c391dabac6",
-        "type": "sourcehut"
-      },
-      "original": {
-        "owner": "~alexdavid",
-        "repo": "jail.nix",
-        "type": "sourcehut"
-      }
-    },
-    "llm-agents": {
-      "inputs": {
-        "bun2nix": "bun2nix",
-        "flake-parts": [
-          "home-manager-config",
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "home-manager-config",
-          "nixpkgs"
-        ],
-        "systems": [
-          "home-manager-config",
-          "systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798776771,
-        "narHash": "sha256-e4+iEKRHdc422ZxXpDYOyH3MiCwhgU0jB6FvkTGEX1o=",
-        "owner": "numtide",
-        "repo": "llm-agents.nix",
-        "rev": "0ba35a7cc90bde0fface5ade51b481387d23dcc6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "llm-agents.nix",
-        "type": "github"
       }
     },
     "nix-github-actions": {
@@ -548,31 +473,6 @@
         "type": "github"
       }
     },
-    "plasma-manager": {
-      "inputs": {
-        "home-manager": [
-          "home-manager-config",
-          "home-manager"
-        ],
-        "nixpkgs": [
-          "home-manager-config",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797184887,
-        "narHash": "sha256-Z0iM55+w5aV4in4HWxaW59f2GmDpcpD6imwwUJmgbzg=",
-        "owner": "nix-community",
-        "repo": "plasma-manager",
-        "rev": "d6a5bbf2124e734318b295fc6ed482611bf210dc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "plasma-manager",
-        "type": "github"
-      }
-    },
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
@@ -634,21 +534,6 @@
         "type": "github"
       }
     },
-    "quadlet-nix_2": {
-      "locked": {
-        "lastModified": 1796575557,
-        "narHash": "sha256-f/TfjgSAk5hwm/vLku7p2yYzXLBvrc8o3WuEcasPr60=",
-        "owner": "SEIAROTg",
-        "repo": "quadlet-nix",
-        "rev": "b1ab23cc9daa0e293318516fc7b85a226e2dc1e7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SEIAROTg",
-        "repo": "quadlet-nix",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "airtable-telegram-bot": "airtable-telegram-bot",
@@ -671,7 +556,7 @@
         "nur": "nur",
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
-        "quadlet-nix": "quadlet-nix_2",
+        "quadlet-nix": "quadlet-nix",
         "sops-nix": "sops-nix",
         "systems": "systems",
         "uv2nix": "uv2nix"
