@@ -53,6 +53,12 @@ registry = 'ghcr.io'
 version = 'v4.0.1'
 versioning = 'semver'
 
+[immich-memories]
+image = 'sam-dumont/immich-memories'
+registry = 'ghcr.io'
+version = '1.2.1'
+versioning = 'semver'
+
 [immich-postgresql]
 digest = 'sha256:a1c18549fff597b92a7b7dbe25aac3f0a284195b2ca49d89a5fb15a1a226e0c3'
 image = 'immich-app/postgres'
