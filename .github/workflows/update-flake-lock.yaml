@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   update-flake-lock:
-    uses: pedorich-n/github-workflows/.github/workflows/update-flake-lock.yaml@8bed9a7971789e6670e57dc23d7fabfb36221326 # main
+    uses: pedorich-n/github-workflows/.github/workflows/update-flake-lock.yaml@c1052eb166cba1aa922bd3e55aa88cdb3549ac0f # main
     with:
       app_client_id: ${{ vars.APP_CLIENT_ID }}
       app_owner: ${{ github.repository_owner }}
