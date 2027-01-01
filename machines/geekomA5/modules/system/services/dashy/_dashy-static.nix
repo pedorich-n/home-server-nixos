@@ -81,6 +81,11 @@ let
             slug = "immich";
           })
           (mkEntry {
+            slug = "immich-memories";
+            title = "Immich Memories";
+            icon = "https://raw.githubusercontent.com/sam-dumont/immich-memories/0eadeaa21f2ca638647422170c316a690500bc97/docs-site/static/img/logo.svg";
+          })
+          (mkEntry {
             slug = "koito";
           })
           (mkEntry {
