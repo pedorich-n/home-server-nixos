@@ -108,10 +108,10 @@ version = 'latest'
 versioning = 'docker'
 
 [librechat-postgresql]
-digest = 'sha256:becac1db6f17dc1570335730f92a0c7670cf5b039722527c5850b8cae7670a3d'
+digest = 'sha256:a5d6858530e7969de86f546e075b1abb7fb875d002a7b3053154576ab7811a1a'
 image = 'pgvector/pgvector'
 registry = 'docker.io'
-version = '0.8.7-pg15-trixie'
+version = '1.0.0-pg15-trixie'
 versioning = 'regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-pg15-trixie$'
 
 [mousehole]
