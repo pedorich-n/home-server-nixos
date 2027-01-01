@@ -361,11 +361,11 @@
     "home-server-nixos-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1798524563,
-        "narHash": "sha256-90JFd4oHUa+rfVQCGV54PF2MKHtPEkTbIfVhbi/nP0w=",
+        "lastModified": 1798804917,
+        "narHash": "sha256-W/qfFweXb5LHMdRs+ux3HGJZnrCZPVkz0+6rs/RijN0=",
         "ref": "refs/heads/main",
-        "rev": "fb08e4a213b1c4cd01f84638e62d8ae5cd0730ad",
-        "revCount": 283,
+        "rev": "c407a56a2f667788c85fd1c56a11865752efda64",
+        "revCount": 287,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-server-nixos-secrets"
       },

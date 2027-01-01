@@ -273,6 +273,15 @@ in
             };
           })
           (mkOidcProviderPrivate {
+            name = "immich_memories";
+            redirectUris = [
+              "${networkingLib.mkLocalUrl "immich-memories"}/auth/callback"
+            ];
+            extraArgs = {
+              claims_policy = "userinfo_in_id_token";
+            };
+          })
+          (mkOidcProviderPrivate {
             name = "librechat";
             redirectUris = [
               "${networkingLib.mkLocalUrl "chat"}/oauth/openid/callback"
