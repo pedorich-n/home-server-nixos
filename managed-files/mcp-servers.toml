@@ -1,17 +1,17 @@
 [fetch]
 datasource = 'pypi'
 package = 'mcp-server-fetch'
-version = '2026.11.27'
+version = '2026.12.25'
 versioning = 'pep440'
 
 [n8n]
 datasource = 'npm'
 package = 'n8n-mcp'
-version = '2.107.0'
+version = '2.109.0'
 versioning = 'semver'
 
 [nixos]
 datasource = 'pypi'
 package = 'mcp-nixos'
-version = '3.1.1'
+version = '3.2.4'
 versioning = 'semver'
