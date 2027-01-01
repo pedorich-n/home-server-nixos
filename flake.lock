@@ -324,11 +324,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798805097,
-        "narHash": "sha256-bgPdxAYI5zp1k7l05+sNDrr0JiXSt7QGnjifTvlndgs=",
+        "lastModified": 1798806316,
+        "narHash": "sha256-CEehTEL3uJLRPaGTGJNY6B1B1fcsxlgEuZfL2+7+sdk=",
         "ref": "refs/heads/main",
-        "rev": "567d733eb1d7eed93183f1cf95bad1d3cc149edc",
-        "revCount": 631,
+        "rev": "4940c2419061acc466442716ac6bd62eaca28703",
+        "revCount": 632,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config"
