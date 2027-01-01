@@ -50,7 +50,7 @@ in
 
       containerConfig = {
         environments = {
-          TZ = "${config.time.timeZone}";
+          TZ = config.time.timeZone;
           IMMICH_URL = networkingLib.mkLocalUrl "immich";
 
           IMMICH_MEMORIES_DEPLOYMENT_TIER = "gpu";
@@ -67,6 +67,9 @@ in
           IMMICH_MEMORIES_AUTH__PUBLIC_URL = networkingLib.mkLocalUrl "immich-memories";
           IMMICH_MEMORIES_AUTH__TRUSTED_PROXIES = builtins.toJSON [ gateway ];
           IMMICH_MEMORIES_SERVER__SECURE_COOKIES = "true";
+
+          IMMICH_MEMORIES_UPLOAD__ALBUM_NAME = "Memories";
+          IMMICH_MEMORIES_UPLOAD__FILM_TAGS = "true";
 
           IMMICH_MEMORIES_NO_SURVEY = "1";
         };
