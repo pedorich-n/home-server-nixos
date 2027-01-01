@@ -22,11 +22,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797339060,
-        "narHash": "sha256-EBnMji8U2erxaLNq+7xf/K93dc5bUzV2FUjFET/Qxgw=",
+        "lastModified": 1798804511,
+        "narHash": "sha256-ii0ehkzgCvMEoXdXXT1b0Bk1gb7H7QSwNlFtZ24ITMg=",
         "ref": "refs/heads/main",
-        "rev": "403ee0d342205ca5e4d43cfd13623f3882f1b4a9",
-        "revCount": 193,
+        "rev": "d295b714c2a69d530dd1cb6c385653c81737c4da",
+        "revCount": 197,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/airtable-telegram-lessons"
@@ -59,11 +59,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797338990,
-        "narHash": "sha256-9zpBXZq85aeO+B9u8sN9WEktXMH96+EmVskQWCxjE/E=",
+        "lastModified": 1798804621,
+        "narHash": "sha256-K4ux5f01SA5t+41uDAnr3kWK5+gSjXBbkkesQDigAWE=",
         "ref": "refs/heads/main",
-        "rev": "8cefba909c7685653bb6f56861d61b614d2b517f",
-        "revCount": 75,
+        "rev": "efceefea4d70b74daf62d9c54ac81826c41e9a7d",
+        "revCount": 77,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/book-sync"
@@ -290,11 +290,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797339022,
-        "narHash": "sha256-FdZN1M/Xnz8ITdcXegziApyqTK3ja4/mQmkRCG3o4Gk=",
+        "lastModified": 1798804608,
+        "narHash": "sha256-jNu2idbiF6tJXw/Kgu7UZh9RhSLojKIC13j0cycpeaQ=",
         "ref": "refs/heads/main",
-        "rev": "214189ff1337c36c1f96fac428665e61e24f0dca",
-        "revCount": 79,
+        "rev": "01e8c6de402cda92e2070265c4c65f3155c8f48b",
+        "revCount": 81,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/geekdo-sync"
@@ -344,6 +344,7 @@
           "nur"
         ],
         "plasma-manager": "plasma-manager",
+        "quadlet-nix": "quadlet-nix",
         "rust-overlay": [],
         "sops-nix": [
           "sops-nix"
@@ -353,11 +354,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798787910,
-        "narHash": "sha256-LR505iaavd0pJWOAtaHQPMBzQogvlKiDbLzG44hSFcU=",
+        "lastModified": 1798805097,
+        "narHash": "sha256-bgPdxAYI5zp1k7l05+sNDrr0JiXSt7QGnjifTvlndgs=",
         "ref": "refs/heads/main",
-        "rev": "c3241601e67a4277b504866a09fb9bbb119febc0",
-        "revCount": 629,
+        "rev": "567d733eb1d7eed93183f1cf95bad1d3cc149edc",
+        "revCount": 631,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config"
@@ -370,11 +371,11 @@
     "home-manager-config-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797078615,
-        "narHash": "sha256-RESmBhq17zplbkCnimvQxuFTPF/GnovPWj4+KaIESD4=",
+        "lastModified": 1798804962,
+        "narHash": "sha256-hUVHvRumMu+Aj4sdkqDWUDToIwv0DgEZfHzWE4RjYes=",
         "ref": "refs/heads/main",
-        "rev": "6480b3616f0cbb331694d6db1bee60d4f0b233db",
-        "revCount": 14,
+        "rev": "64d44f91db797628bf0ec6205374f062ee348596",
+        "revCount": 18,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config-secrets"
       },
@@ -534,11 +535,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798797772,
-        "narHash": "sha256-n043YZ6KpRBDvHv2shXeMGdcJxtwo/VBf/HtgCjU1yY=",
+        "lastModified": 1798805161,
+        "narHash": "sha256-UajGWGcwUy1Pd7pGa0SV9uJ2wb09y/L3ASd/M44s0bA=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "ebc446b6dd8355fece81022d868600c70c413cb6",
+        "rev": "6ee982d819c1a74a7f34ae4496c911dfb083e63b",
         "type": "github"
       },
       "original": {
@@ -633,6 +634,21 @@
         "type": "github"
       }
     },
+    "quadlet-nix_2": {
+      "locked": {
+        "lastModified": 1796575557,
+        "narHash": "sha256-f/TfjgSAk5hwm/vLku7p2yYzXLBvrc8o3WuEcasPr60=",
+        "owner": "SEIAROTg",
+        "repo": "quadlet-nix",
+        "rev": "b1ab23cc9daa0e293318516fc7b85a226e2dc1e7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SEIAROTg",
+        "repo": "quadlet-nix",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "airtable-telegram-bot": "airtable-telegram-bot",
@@ -655,7 +671,7 @@
         "nur": "nur",
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
-        "quadlet-nix": "quadlet-nix",
+        "quadlet-nix": "quadlet-nix_2",
         "sops-nix": "sops-nix",
         "systems": "systems",
         "uv2nix": "uv2nix"
