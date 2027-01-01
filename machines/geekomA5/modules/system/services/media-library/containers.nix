@@ -58,7 +58,7 @@ in
         SONARR_URL = "http://host.containers.internal:${portsCfg.sonarr.portStr}";
 
         RECYCLARR_AUTH_OIDC_ISSUER = autheliaLib.issuerUrl;
-        RECYCLARR_AUTH_OIDC_REDIRECT_URL = "${networkingLib.mkLocalUrl "recyclarr"}/api/v1/auth/oidc/callback";
+        RECYCLARR_AUTH_OIDC_REDIRECT_URL = "${networkingLib.mkLocalUrl "recyclarr"}/auth/oidc/callback";
         RECYCLARR_AUTH_OIDC_AUTO_REDIRECT = "true";
       };
       environmentFiles = [ config.sops.secrets."media-library/recyclarr.env".path ];

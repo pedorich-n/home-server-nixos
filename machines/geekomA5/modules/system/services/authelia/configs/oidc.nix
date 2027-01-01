@@ -319,7 +319,7 @@ in
           (mkOidcProviderPrivate {
             name = "recyclarr";
             redirectUris = [
-              "${networkingLib.mkLocalUrl "recyclarr"}/api/v1/auth/oidc/callback"
+              "${networkingLib.mkLocalUrl "recyclarr"}/auth/oidc/callback"
             ];
             authorizationPolicy = "admins";
           })
