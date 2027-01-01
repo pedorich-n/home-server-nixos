@@ -20,31 +20,31 @@ version = '3.0.1'
 versioning = 'semver'
 
 [calibre]
-digest = 'sha256:55cfbd9b040d94fb61cd2a6f4b75ac03417c4cc9361ce2d22a029e9caf863787'
+digest = 'sha256:1f962f3715873cf0fff7e1cdff104f4f6923e3f603aac2e71e884e1396a5714c'
 image = 'new-usemame/calibre-web-nextgen'
 registry = 'ghcr.io'
-version = 'v4.1.97'
+version = 'v4.1.131'
 versioning = 'semver'
 
 [gluetun]
-digest = 'sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027'
+digest = 'sha256:b395fc6795b153dbbbee49e30a44b3684dc111e924d4ccdf0b48d9c42a40a3f6'
 image = 'qmcgaw/gluetun'
 registry = 'docker.io'
-version = 'v3.41.3'
+version = 'v3.41.4'
 versioning = 'semver'
 
 [grist]
-digest = 'sha256:5a64d8ab13357582e7846a0fb12b18b23f3273416a62b524d73f174b4353d827'
+digest = 'sha256:5fb4d7cd35879ab25355e61035b7786cf1a94102e374d16a6eb40b787a00a953'
 image = 'gristlabs/grist'
 registry = 'docker.io'
-version = '1.7.23'
+version = '1.7.24'
 versioning = 'semver'
 
 [homeassistant]
-digest = 'sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae'
+digest = 'sha256:c3df3045f5b54ba0d889fe0f584284fb0c0feb249e2cfd93c1908e831d6cbfea'
 image = 'homeassistant/home-assistant'
 registry = 'docker.io'
-version = '2026.12.3'
+version = '2026.12.4'
 versioning = 'regex:^(?<major>\d{4})\.(?<minor>\d+)\.(?<patch>\d+)$'
 
 [immich-machine-learning]
@@ -81,10 +81,10 @@ version = 'v0.3.3'
 versioning = 'semver'
 
 [librechat-server]
-digest = 'sha256:4a3967a47031c1fdba8302a6a341be7671101e40b617f7934ba25aac69fcea2b'
+digest = 'sha256:dbaab12c2c7708d8cf0e30c8ee93d151d795f53af85cc86477296edb993f88f6'
 image = 'librechat-ai/librechat'
 registry = 'ghcr.io'
-version = 'v0.8.9'
+version = 'v0.9.0'
 versioning = 'semver'
 
 [librechat-mongodb]
@@ -123,31 +123,31 @@ version = '0.21.7'
 versioning = 'semver'
 
 [n8n]
-digest = 'sha256:8a9a8078a143bbd0ef31110b55d3cd4c3733fab5b475e18c36bca11b29974278'
+digest = 'sha256:592fd649373ab832def7de269a7cbfa9b623c49172ce686d4cd995463b4b2335'
 image = 'n8nio/n8n'
 registry = 'docker.io'
-version = '3.8.2'
+version = '3.8.6'
 versioning = 'semver'
 
 [n8n-runners]
-digest = 'sha256:74e458147924b05a106cdb1071e8c302c237ed00ce5dc6e346ef12a058141c33'
+digest = 'sha256:bc02f07ddeaeb471713a997392c05f718c8fbce0aefd3db48856ec89f9e52283'
 image = 'n8nio/runners'
 registry = 'docker.io'
-version = '3.8.2'
+version = '3.8.6'
 versioning = 'semver'
 
 [shelfmark]
-digest = 'sha256:3c48526d7db3e028130854b0d77fb16102e64afd873a90ce308c0319312c0701'
+digest = 'sha256:59a26be8102b90ac8d3d18169786d85b88f1f31e3ba7699330f1bc9b7d308ded'
 image = 'calibrain/shelfmark-lite'
 registry = 'ghcr.io'
-version = 'v1.9.1'
+version = 'v1.9.2'
 versioning = 'semver'
 
 [trawl]
-digest = 'sha256:136c163a887756d53dfd6e80763e2e8a449c1ec5dacfec5652cc4b25443e7047'
+digest = 'sha256:f58efbca5a9e01510d97533ed3eacd8bbea638c41cfef316fc4a8f03ea0a3559'
 image = 'germondai/trawl'
 registry = 'ghcr.io'
-version = '2.0.1'
+version = '2.1.0'
 versioning = 'semver'
 
 [qbittorrent]
@@ -159,22 +159,22 @@ versioning = 'regex:^v?(?<major>5)\.(?<minor>2)\.(?<patch>\d+)?$'
 # Looks like the versioning scheme was different in the past, because there are tags like 20.04.1, which with semver comparison would be considered newer than 5.1.2.
 
 [recyclarr]
-digest = 'sha256:943f593c32a28ef808a29e376adee475ec3fd17bfa85289285e3c5c18a4a1d9b'
+digest = 'sha256:0e9c10b044b092ec5e00bd0fc6b0a31e7b9db6c3d107865cb11cd4564d9a8b6d'
 image = 'recyclarr/recyclarr'
 registry = 'ghcr.io'
-version = '9.2.0'
+version = '9.4.0'
 versioning = 'semver'
 
 [searxng]
-digest = 'sha256:9efabcf4302db415ea9fcd42450ac1e1d670356f07a879b45769f816bdd2fa60'
+digest = 'sha256:3acf92d20ca26cbeb1763c996aab1d231721b33bd7b2ff46320609b880edc9f6'
 image = 'searxng/searxng'
 registry = 'docker.io'
-version = '2026.12.25-f37dc91c1'
+version = '2026.12.29-520f91eae'
 versioning = 'regex:^(?<major>\d{4})\.(?<minor>\d{1,2})\.(?<patch>\d{1,2})-(?<build>[a-z0-9]+)$'
 
 [trek]
-digest = 'sha256:f65ad939cf6edc8528b5648bd065e554b252fc23a0664494fb891ecddceccf7d'
+digest = 'sha256:80696f66e6df61a52632dfaac8f6b73053c6186943adb7e3d173de2af96669c7'
 image = 'mauriceboe/trek'
 registry = 'docker.io'
-version = '5.3.0'
+version = '5.3.1'
 versioning = 'semver'
