@@ -277,6 +277,9 @@ in
             redirectUris = [
               "${networkingLib.mkLocalUrl "immich-memories"}/auth/callback"
             ];
+            extraArgs = {
+              claims_policy = "userinfo_in_id_token";
+            };
           })
           (mkOidcProviderPrivate {
             name = "librechat";
