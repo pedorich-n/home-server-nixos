@@ -81,6 +81,7 @@ let
         "grist"
         "homeassistant"
         "immich"
+        "immich_memories"
         "librechat"
         "olivetin"
         "papra"
