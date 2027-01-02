@@ -55,12 +55,15 @@
         nixpkgs.follows = "nixpkgs-unstable";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        flake-utils.follows = "flake-utils";
         home-manager.follows = "home-manager";
+        quadlet-nix.follows = "quadlet-nix";
         nur.follows = "nur";
         sops-nix.follows = "sops-nix";
         nix-vscode-extensions.follows = "";
         rust-overlay.follows = "";
+        llm-agents.follows = "";
+        plasma-manager.follows = "";
+        jail-nix.follows = "";
       };
     };
 
